@@ -58,9 +58,10 @@ img{max-width:100%;height:auto}
 .k-cab-fila{display:flex;align-items:center;gap:.5rem;max-width:1100px;margin:0 auto}
 .k-marca{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.1rem;color:var(--tinta);text-decoration:none;margin-right:auto;min-width:0}
 .k-marca svg{width:30px;height:30px;flex:none;color:var(--acento)}
-.k-marca span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-marca span{overflow:hidden;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .k-estado{font-size:.8rem;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:28vw;flex:0 1 auto}
 .k-marca{flex:1 1 auto}
+@media (max-width:520px){.k-marca{font-size:1rem}.k-estado{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .k-cuerpo{display:flex;max-width:1100px;margin:0 auto}
 .k-nav{display:flex;gap:.3rem}
 .k-nav a{display:flex;align-items:center;gap:.45rem;text-decoration:none;color:var(--tinta);border-radius:10px;padding:.5rem .7rem;min-height:48px;border:2px solid transparent}

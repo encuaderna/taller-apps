@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión 37cd02aa68 */
-const CACHE = "taller-apps-37cd02aa68";
+/* Generado por herramientas/armar_sw.py. Versión 24ed9072a3 */
+const CACHE = "taller-apps-24ed9072a3";
 const ARCHIVOS = ["./",
   "./index.html",
   "./kit/fonts/atkinson-hyperlegible-latin-400-italic.woff2",
