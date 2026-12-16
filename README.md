@@ -1,0 +1,17 @@
+# Apps del taller
+
+Apps libres para aprender oficios textiles y de encuadernación. Cada app:
+
+- funciona en celular, tablet y computador, y **sin internet** después de la primera visita;
+- guarda los datos **solo en el dispositivo** (sin cuentas, publicidad ni seguimiento);
+- está en español latinoamericano, inglés y portugués de Brasil;
+- trae modo oscuro, contraste suave o alto, letra para dislexia (OpenDyslexic), letra legible (Atkinson Hyperlegible), tamaño de texto, espacio entre líneas y modo enfoque.
+
+## Estructura
+
+- `index.html`: página de inicio con todas las apps.
+- `kit/`: base común (estilos, accesibilidad, idiomas, guardado, copia de seguridad, privacidad) y fuentes con licencia SIL OFL.
+- `telares/`: Guía de Telares y Tejidos.
+- `sw.js`: guarda los archivos para uso sin internet. Se genera con `python3 herramientas/armar_sw.py` después de cada cambio.
+
+Las ilustraciones de `telares/img/` se generaron con IA en la versión anterior de la app y son referenciales.
