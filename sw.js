@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión 24ed9072a3 */
-const CACHE = "taller-apps-24ed9072a3";
+/* Generado por herramientas/armar_sw.py. Versión 33194969d4 */
+const CACHE = "taller-apps-33194969d4";
 const ARCHIVOS = ["./",
   "./index.html",
   "./kit/fonts/atkinson-hyperlegible-latin-400-italic.woff2",
@@ -18,9 +18,7 @@ const ARCHIVOS = ["./",
   "./telares/img/calcetines.jpg",
   "./telares/img/carton.jpg",
   "./telares/img/circular.jpg",
-  "./telares/img/clavijas.jpg",
   "./telares/img/huck.jpg",
-  "./telares/img/mapuche.jpg",
   "./telares/img/peine.jpg",
   "./telares/index.html",
   "./telares/manifest.webmanifest"];

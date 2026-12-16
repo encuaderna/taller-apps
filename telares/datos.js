@@ -110,7 +110,7 @@
       proyectos: ["tapizgeo"]
     },
     {
-      id: "mapuche", nivel: 3, portabilidad: 1, tamano: 3, fabMin: 300, icono: "mapuche", calc: "bastidor", img: "img/mapuche.jpg",
+      id: "mapuche", nivel: 3, portabilidad: 1, tamano: 3, fabMin: 300, icono: "mapuche", calc: "bastidor",
       nombre: T("Telar mapuche (witral)", "Mapuche loom (witral)", "Tear mapuche (witral)"),
       tipo: T("Telar vertical de cuatro palos", "Vertical four-pole loom", "Tear vertical de quatro varas"),
       desc: T("Telar vertical tradicional del pueblo mapuche, formado por dos palos verticales y dos horizontales amarrados. Con él se tejen mantas, fajas y piezas con diseños de gran significado.", "The traditional vertical loom of the Mapuche people, made of two vertical and two horizontal poles lashed together. It is used for blankets, sashes and pieces with meaningful designs.", "Tear vertical tradicional do povo mapuche, feito de duas varas verticais e duas horizontais amarradas. Com ele se tecem mantas, faixas e peças com desenhos de grande significado."),
@@ -149,7 +149,7 @@
       proyectos: ["cinta"]
     },
     {
-      id: "clavijas", nivel: 1, portabilidad: 2, tamano: 3, fabMin: 120, icono: "clavijas", calc: "clavijas", img: "img/clavijas.jpg",
+      id: "clavijas", nivel: 1, portabilidad: 2, tamano: 3, fabMin: 120, icono: "clavijas", calc: "clavijas",
       nombre: T("Telar de clavijas para mantas", "Peg loom for blankets", "Tear de pinos para mantas"),
       tipo: T("Tabla con clavijas", "Board with pegs", "Tábua com pinos"),
       desc: T("Una tabla con agujeros y clavijas que tienen un ojo en la base. La urdimbre pasa por las clavijas y se teje con mecha gruesa alrededor de ellas.", "A board with holes and pegs that have an eye at the base. The warp runs through the pegs and you weave thick roving around them.", "Uma tábua com furos e pinos que têm um olho na base. O urdume passa pelos pinos e tece-se com mecha grossa ao redor deles."),
