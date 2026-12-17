@@ -110,7 +110,7 @@
       proyectos: ["tapizgeo"]
     },
     {
-      id: "mapuche", nivel: 3, portabilidad: 1, tamano: 3, fabMin: 300, icono: "mapuche", calc: "bastidor",
+      id: "mapuche", nivel: 3, portabilidad: 1, tamano: 3, fabMin: 300, icono: "mapuche", calc: "witral",
       nombre: T("Telar mapuche (witral)", "Mapuche loom (witral)", "Tear mapuche (witral)"),
       tipo: T("Telar vertical de cuatro palos", "Vertical four-pole loom", "Tear vertical de quatro varas"),
       desc: T("Telar vertical tradicional del pueblo mapuche, formado por dos palos verticales y dos horizontales amarrados. Con él se tejen mantas, fajas y piezas con diseños de gran significado.", "The traditional vertical loom of the Mapuche people, made of two vertical and two horizontal poles lashed together. It is used for blankets, sashes and pieces with meaningful designs.", "Tear vertical tradicional do povo mapuche, feito de duas varas verticais e duas horizontais amarradas. Com ele se tecem mantas, faixas e peças com desenhos de grande significado."),

@@ -25,7 +25,7 @@
       ilus_ia: "Ilustración de referencia generada con IA en la versión anterior de la app.",
       calc: "Calculadora de medidas", calc_ayuda: "Escribe el tamaño de la pieza que quieres tejer. Los resultados son estimaciones.",
       ancho: "Ancho de la pieza (cm)", alto_p: "Alto o largo de la pieza (cm)", diametro: "Diámetro (cm)", n_tablillas: "Número de tablillas", contorno: "Contorno del tubo (cm)",
-      r_carton: "Cartón: {a} × {b} cm", r_ranuras: "Ranuras: {n} arriba y {n} abajo", r_urd: "Hilo de urdimbre: {m} m aprox.",
+      densidad: "Hilos de urdimbre por cm", w_ayuda: "El witral se teje con la urdimbre apretada: haz una muestra y cuenta los hilos en 1 cm. Todas las medidas son una estimación.", w_trav: "Travesaños (palos horizontales): 2 de {a} cm o más (dejan {s} cm por lado para amarrar)", w_vert: "Palos verticales: 2 de {l} cm o más", w_dist: "Distancia interior entre travesaños: {d} cm (largo de la pieza + {x} cm para terminar)", w_hilos: "Hilos de urdimbre: {n} ({v} vueltas en ocho)", w_varillas: "Varillas para la calada: 2 de {a} cm", w_amarras: "Amarras: 4, una en cada esquina, con cordel resistente", r_carton: "Cartón: {a} × {b} cm", r_ranuras: "Ranuras: {n} arriba y {n} abajo", r_urd: "Hilo de urdimbre: {m} m aprox.",
       r_listones: "Listón de 2 × 2 cm: 2 piezas de {a} cm y 2 de {b} cm (total {t} cm)", r_clavos: "Clavos: {n} (dos filas alternadas arriba y abajo)",
       r_rayos: "Rayos (número impar): {n}", r_peine: "Peine de {a} cm: {n} palitos con ojal", r_hilos: "Hilos de urdimbre: {n}",
       r_largo_urd: "Largo de cada hilo: {l} cm (incluye {d} cm de desperdicio)", r_clavijas: "Clavijas: {n} · Tabla de {a} cm",
@@ -88,7 +88,7 @@
       ilus_ia: "Reference illustration generated with AI in the previous version of the app.",
       calc: "Size calculator", calc_ayuda: "Enter the size of the piece you want to weave. Results are estimates.",
       ancho: "Piece width (cm)", alto_p: "Piece height or length (cm)", diametro: "Diameter (cm)", n_tablillas: "Number of tablets", contorno: "Tube circumference (cm)",
-      r_carton: "Cardboard: {a} × {b} cm", r_ranuras: "Notches: {n} at top and {n} at bottom", r_urd: "Warp yarn: about {m} m",
+      densidad: "Warp ends per cm", w_ayuda: "The witral is woven with a dense warp: make a sample and count the ends in 1 cm. All sizes are estimates.", w_trav: "Crossbars (horizontal poles): 2 of {a} cm or more ({s} cm per side for lashing)", w_vert: "Upright poles: 2 of {l} cm or more", w_dist: "Inside distance between crossbars: {d} cm (piece length + {x} cm to finish)", w_hilos: "Warp ends: {n} ({v} figure-eight turns)", w_varillas: "Shed rods: 2 of {a} cm", w_amarras: "Lashings: 4, one at each corner, with strong cord", r_carton: "Cardboard: {a} × {b} cm", r_ranuras: "Notches: {n} at top and {n} at bottom", r_urd: "Warp yarn: about {m} m",
       r_listones: "2 × 2 cm batten: 2 pieces of {a} cm and 2 of {b} cm (total {t} cm)", r_clavos: "Nails: {n} (two staggered rows top and bottom)",
       r_rayos: "Spokes (odd number): {n}", r_peine: "Heddle {a} cm wide: {n} sticks with holes", r_hilos: "Warp ends: {n}",
       r_largo_urd: "Length of each end: {l} cm (includes {d} cm loom waste)", r_clavijas: "Pegs: {n} · Board {a} cm",
@@ -151,7 +151,7 @@
       ilus_ia: "Ilustração de referência gerada com IA na versão anterior do app.",
       calc: "Calculadora de medidas", calc_ayuda: "Digite o tamanho da peça que quer tecer. Os resultados são estimativas.",
       ancho: "Largura da peça (cm)", alto_p: "Altura ou comprimento da peça (cm)", diametro: "Diâmetro (cm)", n_tablillas: "Número de cartões", contorno: "Circunferência do tubo (cm)",
-      r_carton: "Papelão: {a} × {b} cm", r_ranuras: "Fendas: {n} em cima e {n} embaixo", r_urd: "Fio de urdume: cerca de {m} m",
+      densidad: "Fios de urdume por cm", w_ayuda: "O witral é tecido com urdume apertado: faça uma amostra e conte os fios em 1 cm. Todas as medidas são estimativas.", w_trav: "Travessas (varas horizontais): 2 de {a} cm ou mais ({s} cm de cada lado para amarrar)", w_vert: "Varas verticais: 2 de {l} cm ou mais", w_dist: "Distância interna entre as travessas: {d} cm (comprimento da peça + {x} cm para arrematar)", w_hilos: "Fios do urdume: {n} ({v} voltas em oito)", w_varillas: "Varetas para a cala: 2 de {a} cm", w_amarras: "Amarrações: 4, uma em cada canto, com cordão resistente", r_carton: "Papelão: {a} × {b} cm", r_ranuras: "Fendas: {n} em cima e {n} embaixo", r_urd: "Fio de urdume: cerca de {m} m",
       r_listones: "Sarrafo de 2 × 2 cm: 2 peças de {a} cm e 2 de {b} cm (total {t} cm)", r_clavos: "Pregos: {n} (duas fileiras alternadas em cima e embaixo)",
       r_rayos: "Raios (número ímpar): {n}", r_peine: "Pente de {a} cm: {n} palitos com furo", r_hilos: "Fios do urdume: {n}",
       r_largo_urd: "Comprimento de cada fio: {l} cm (inclui {d} cm de perda)", r_clavijas: "Pinos: {n} · Tábua de {a} cm",
@@ -290,6 +290,7 @@
     if (tipo === "circular") campos = campo("cd", t("diametro"), c.d || 15);
     else if (tipo === "tablillas") campos = campo("cn", t("n_tablillas"), c.n || 12) + campo("cl", t("alto_p"), c.l || 100);
     else if (tipo === "calcetines") campos = campo("cc", t("contorno"), c.c || 28);
+    else if (tipo === "witral") campos = campo("ca", t("ancho"), c.a || 40) + campo("cl", t("alto_p"), c.l || 120) + campo("cdn", t("densidad"), c.dn || 6) + '<p class="peq suave" style="grid-column:1/-1">' + t("w_ayuda") + "</p>";
     else if (tipo === "clavijas") campos = campo("ca", t("ancho"), c.a || 70) + campo("cl", t("alto_p"), c.l || 100);
     else campos = campo("ca", t("ancho"), c.a || (tipo === "peine" ? 25 : 20)) + campo("cl", t("alto_p"), c.l || (tipo === "peine" ? 160 : 25));
     return '<section class="tarjeta" aria-labelledby="hc"><h2 id="hc">' + ic("regla", 'style="width:22px;height:22px;vertical-align:-4px"') + " " + t("calc") + '</h2><p class="peq suave">' + t("calc_ayuda") + '</p><div class="rejilla" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">' + campos + '</div><div id="calc-res" class="nota ok" style="margin-top:1rem" aria-live="polite"></div></section>';
@@ -304,6 +305,11 @@
     } else if (tipo === "bastidor") {
       const a = v("ca"), l = v("cl"), wi = a + 6, hi = l + 12, n = Math.ceil(a / 0.5) + 1;
       out.push(t("r_listones", { a: num(wi + 4), b: num(hi), t: num(2 * (wi + 4) + 2 * hi) }), t("r_clavos", { n: n * 2 }), t("r_hilos", { n }), t("r_urd", { m: num(n * (hi + 2) * 1.1 / 100, 1) })); guardar({ a, l });
+    } else if (tipo === "witral") {
+      const a = v("ca"), l = v("cl"), dn = v("cdn") || 6, x = 10, s = 15, d = l + x;
+      let n = Math.ceil(a * dn); if (n % 2) n++;
+      out.push(t("w_dist", { d: num(d), x }), t("w_trav", { a: num(a + 2 * s + 10), s }), t("w_vert", { l: num(d + 2 * s + 10) }), t("w_hilos", { n, v: n / 2 }), t("r_urd", { m: num(n * (d + 10) * 1.1 / 100, 1) }), t("w_varillas", { a: num(a + 10) }), t("w_amarras"));
+      guardar({ a, l, dn });
     } else if (tipo === "circular") {
       const d = v("cd"); let n = Math.max(11, Math.round(Math.PI * d / 2)); if (n % 2 === 0) n++;
       out.push(t("r_rayos", { n }), t("r_urd", { m: num((n * d / 2 + 30) * 1.1 / 100, 1) })); guardar({ d });
