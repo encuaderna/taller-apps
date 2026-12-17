@@ -1,0 +1,22 @@
+/* CajaLibro Fácil: estilos propios */
+.cl-tipo{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;cursor:pointer;font:inherit;color:inherit;min-height:9rem}
+.cl-tipo[aria-checked="true"]{outline:3px solid var(--acento);background:var(--acento-claro)}
+.cl-tipo:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--acento)}
+tr[data-fila]:hover{background:var(--acento-claro)}
+tr[data-fila]:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.cl-plantilla{overflow:auto;padding:.5rem 0}
+.cl-hoja{position:relative;background:#fff;color:#000;box-shadow:0 1px 4px rgba(0,0,0,.25);margin:0 auto 1rem;flex:none}
+.cl-trozo{position:absolute;box-sizing:border-box;border:0.3mm solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font:3mm/1.3 sans-serif;overflow:hidden}
+.cl-trozo span{padding:1mm}
+@media print{
+  html.cl-imprimiendo #k-vista > *:not(.cl-plantilla),html.cl-imprimiendo #k-aviso-enfoque{display:none!important}
+  html.cl-imprimiendo main.k-main,html.cl-imprimiendo .k-cuerpo,html.cl-imprimiendo #k-vista{padding:0!important;margin:0!important;display:block!important;max-width:none!important}
+  html.cl-imprimiendo .cl-plantilla{overflow:visible;padding:0}
+  html.cl-imprimiendo .cl-hoja{box-shadow:none;margin:0;break-after:page}
+  html.cl-imprimiendo .cl-hoja:last-child{break-after:auto}
+  html.cl-imprimiendo body{padding:0;margin:0}
+  html:not(.cl-imprimiendo) .cl-plantilla{display:none}
+  details.tarjeta{display:none}
+}
+@media (max-width:600px){.cl-desc{display:none}}

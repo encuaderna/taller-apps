@@ -1,6 +1,14 @@
-/* Generado por herramientas/armar_sw.py. Versión 5d38a9fe87 */
-const CACHE = "taller-apps-5d38a9fe87";
+/* Generado por herramientas/armar_sw.py. Versión 56be901e6f */
+const CACHE = "taller-apps-56be901e6f";
 const ARCHIVOS = ["./",
+  "./cajalibro/app.js",
+  "./cajalibro/cajalibro.css",
+  "./cajalibro/datos.js",
+  "./cajalibro/icon-192.png",
+  "./cajalibro/icon-512.png",
+  "./cajalibro/icon.svg",
+  "./cajalibro/index.html",
+  "./cajalibro/manifest.webmanifest",
   "./encuadernacion/app.js",
   "./encuadernacion/datos.js",
   "./encuadernacion/icon-192.png",
