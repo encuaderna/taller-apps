@@ -12,6 +12,7 @@ Apps libres para aprender oficios textiles y de encuadernación. Cada app:
 - `index.html`: página de inicio con todas las apps.
 - `kit/`: base común (estilos, accesibilidad, idiomas, guardado, copia de seguridad, privacidad) y fuentes con licencia SIL OFL.
 - `telares/`: Guía de Telares y Tejidos.
+- `maqueteo/`: Maqueteo Pro (texto pegado → libro con portadas, índice, capítulos, notas y folio; PDF por impresión y Word .docx generados en el navegador). Incluye la tipografía EB Garamond (SIL OFL, `maqueteo/fonts/`).
 - `encuadernacion/`: Encuadernación Artesanal (calculadora de cortes con diagrama, pasos con temporizador, proyectos, costos, reparaciones, plantilla de perforación).
 - `sw.js`: guarda los archivos para uso sin internet. Se genera con `python3 herramientas/armar_sw.py` después de cada cambio.
 
@@ -19,4 +20,4 @@ Las ilustraciones de `telares/img/` se generaron con IA en la versión anterior 
 
 ## Licencia
 
-CC BY-NC-SA 4.0 (ver `LICENSE`): se puede copiar y adaptar sin fines comerciales, citando la fuente y compartiendo con la misma licencia. Las fuentes de `kit/fonts/` mantienen su licencia SIL OFL 1.1.
+CC BY-NC-SA 4.0 (ver `LICENSE`): se puede copiar y adaptar sin fines comerciales, citando la fuente y compartiendo con la misma licencia. Las fuentes de `kit/fonts/` y `maqueteo/fonts/` mantienen su licencia SIL OFL 1.1.

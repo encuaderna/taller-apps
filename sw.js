@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión 61a127eba9 */
-const CACHE = "taller-apps-61a127eba9";
+/* Generado por herramientas/armar_sw.py. Versión 5d38a9fe87 */
+const CACHE = "taller-apps-5d38a9fe87";
 const ARCHIVOS = ["./",
   "./encuadernacion/app.js",
   "./encuadernacion/datos.js",
@@ -16,6 +16,20 @@ const ARCHIVOS = ["./",
   "./kit/fonts/opendyslexic-latin-700-normal.woff2",
   "./kit/kit.css",
   "./kit/kit.js",
+  "./maqueteo/app.js",
+  "./maqueteo/docx.js",
+  "./maqueteo/fonts/ebg-i-latin.woff2",
+  "./maqueteo/fonts/ebg-i-latinext.woff2",
+  "./maqueteo/fonts/ebg-latin.woff2",
+  "./maqueteo/fonts/ebg-latinext.woff2",
+  "./maqueteo/icon-192.png",
+  "./maqueteo/icon-512.png",
+  "./maqueteo/icon.svg",
+  "./maqueteo/index.html",
+  "./maqueteo/libro.css",
+  "./maqueteo/manifest.webmanifest",
+  "./maqueteo/paginar.js",
+  "./maqueteo/procesar.js",
   "./telares/app.js",
   "./telares/datos.js",
   "./telares/icon-192.png",
