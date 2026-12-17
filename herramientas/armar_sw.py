@@ -3,7 +3,7 @@ Uso: python3 herramientas/armar_sw.py   (desde la raíz del repositorio). Ejecut
 import hashlib, pathlib
 raiz = pathlib.Path(__file__).resolve().parent.parent
 incluir = [p for p in sorted(raiz.rglob("*")) if p.is_file() and not any(x.startswith(".") for x in p.relative_to(raiz).parts)
-           and p.relative_to(raiz).parts[0] not in ("herramientas",) and p.name not in ("sw.js", "README.md") and not p.name.endswith(".txt")]
+           and p.relative_to(raiz).parts[0] not in ("herramientas",) and p.name not in ("sw.js", "README.md", "LICENSE") and not p.name.endswith(".txt")]
 h = hashlib.sha1()
 for p in incluir: h.update(p.read_bytes())
 ver = h.hexdigest()[:10]

@@ -66,8 +66,10 @@
         "<b>Si borras los datos del navegador o cambias de equipo, se pierde lo guardado.</b> Descarga una copia de seguridad de vez en cuando.",
         "<b>Una copia de seguridad contiene todo:</b> si la compartes, compartes tus notas y fotos.",
         "<b>En un equipo compartido,</b> quien use el mismo navegador puede ver tus datos. Puedes borrarlos al terminar.",
-        "<b>Al abrir la app por internet,</b> el sitio que la aloja (GitHub) registra datos técnicos de la visita, como la dirección IP, como cualquier página web. Después de la primera visita, la app funciona sin conexión."
+        "<b>Al abrir la app por internet,</b> el sitio que la aloja (GitHub) registra datos técnicos de la visita, como la dirección IP, como cualquier página web. Después de la primera visita, la app funciona sin conexión.",
+        "<b>Si anotas datos de otras personas</b> (por ejemplo, nombres o teléfonos de clientes), cuídalos igual que los tuyos: anota solo lo necesario y bórralo cuando ya no sirva."
       ],
+      licencia: "Licencia", licencia_txt: "Contenido y código bajo licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0): puedes usarlo, copiarlo y adaptarlo sin fines comerciales, citando la fuente y compartiendo con la misma licencia. Las fuentes tipográficas tienen licencia SIL OFL.",
       copia: "Copia de seguridad", copia_bajar: "Descargar copia", copia_subir: "Recuperar desde archivo",
       copia_ayuda: "Un archivo .json con todo lo que guardaste en esta app.",
       copia_ok: "Copia descargada.", copia_cargada: "Datos recuperados.", copia_mala: "Ese archivo no es una copia de esta app.",
@@ -103,8 +105,10 @@
         "<b>If you clear your browser data or change devices, what you saved is lost.</b> Download a backup now and then.",
         "<b>A backup contains everything:</b> if you share it, you share your notes and photos.",
         "<b>On a shared device,</b> anyone using the same browser can see your data. You can delete it when you finish.",
-        "<b>When you open the app online,</b> the site that hosts it (GitHub) logs technical data about the visit, such as the IP address, like any website. After the first visit, the app works offline."
+        "<b>When you open the app online,</b> the site that hosts it (GitHub) logs technical data about the visit, such as the IP address, like any website. After the first visit, the app works offline.",
+        "<b>If you record other people's data</b> (for example, client names or phone numbers), protect it as you would your own: write down only what you need and delete it when no longer useful."
       ],
+      licencia: "Licence", licencia_txt: "Content and code under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence (CC BY-NC-SA 4.0): you may use, copy and adapt it for non-commercial purposes, crediting the source and sharing under the same licence. Typefaces are under the SIL OFL licence.",
       copia: "Backup", copia_bajar: "Download backup", copia_subir: "Restore from file",
       copia_ayuda: "A .json file with everything you saved in this app.",
       copia_ok: "Backup downloaded.", copia_cargada: "Data restored.", copia_mala: "That file is not a backup of this app.",
@@ -140,8 +144,10 @@
         "<b>Se você apagar os dados do navegador ou trocar de aparelho, o que salvou se perde.</b> Baixe uma cópia de segurança de vez em quando.",
         "<b>Uma cópia de segurança contém tudo:</b> se você compartilhá-la, compartilha suas notas e fotos.",
         "<b>Em um aparelho compartilhado,</b> quem usar o mesmo navegador pode ver seus dados. Você pode apagá-los ao terminar.",
-        "<b>Ao abrir o app pela internet,</b> o site que o hospeda (GitHub) registra dados técnicos da visita, como o endereço IP, como qualquer página. Depois da primeira visita, o app funciona sem conexão."
+        "<b>Ao abrir o app pela internet,</b> o site que o hospeda (GitHub) registra dados técnicos da visita, como o endereço IP, como qualquer página. Depois da primeira visita, o app funciona sem conexão.",
+        "<b>Se você anotar dados de outras pessoas</b> (por exemplo, nomes ou telefones de clientes), cuide deles como dos seus: anote só o necessário e apague quando não servir mais."
       ],
+      licencia: "Licença", licencia_txt: "Conteúdo e código sob a licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 (CC BY-NC-SA 4.0): você pode usar, copiar e adaptar sem fins comerciais, citando a fonte e compartilhando com a mesma licença. As fontes tipográficas têm licença SIL OFL.",
       copia: "Cópia de segurança", copia_bajar: "Baixar cópia", copia_subir: "Recuperar de um arquivo",
       copia_ayuda: "Um arquivo .json com tudo o que você salvou neste app.",
       copia_ok: "Cópia baixada.", copia_cargada: "Dados recuperados.", copia_mala: "Esse arquivo não é uma cópia deste app.",
@@ -340,7 +346,8 @@
       '<p style="margin-top:.8rem"><button class="btn" data-acc="priv">' + ic("candado") + t("privacidad_ver") + "</button></p>" +
       '<p><button class="btn peligro" data-acc="borrar">' + ic("basura") + t("borrar_todo") + "</button></p></fieldset>" +
       '<p class="peq suave"><b>' + t("atajos") + ":</b> " + t("atajos_lista") + "</p>" +
-      '<p class="peq suave">' + t("instalar") + "</p>";
+      '<p class="peq suave">' + t("instalar") + "</p>" +
+      '<p class="peq suave"><b>' + t("licencia") + ":</b> " + t("licencia_txt") + ' <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.' + (lang === "pt" ? "pt-br" : lang) + '" rel="license">CC BY-NC-SA 4.0</a></p>';
   }
   function abrirAjustes() {
     dialogo({ titulo: t("ajustes"), html: htmlAjustes(), alAbrir: d => {
@@ -414,6 +421,7 @@
       '<div class="tarjeta"><div class="fila" style="gap:.7rem;margin-bottom:.6rem"><span style="width:48px;height:48px;color:var(--acento)">' + APP.icono + "</span><h1 style='margin:0'>" + esc(L(APP.nombre)) + "</h1></div>" +
       "<p><b>" + t("bienvenida_titulo") + ".</b> " + esc(L(APP.lema)) + "</p>" +
       (APP.dedicatoria ? '<p class="suave"><i>' + esc(L(APP.dedicatoria)) + "</i></p>" : "") +
+      '<p class="peq suave">' + t("licencia") + ': <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.' + (lang === "pt" ? "pt-br" : lang) + '" rel="license">CC BY-NC-SA 4.0</a></p>' +
       "<p>" + t("bienvenida_acc") + "</p><ul>" + items + "</ul>" +
       '<p class="nota ok">' + ic("candado", 'style="width:20px;height:20px;vertical-align:-4px"') + " " + t("bienvenida_priv") + ' <button class="btn chico" id="k-b-priv">' + t("privacidad_ver") + "</button></p>" +
       '<span class="etiqueta">' + t("idioma") + "</span>" + opciones("lang", IDIOMAS.map(l => [l, NOMBRE_IDIOMA[l]]), lang) +

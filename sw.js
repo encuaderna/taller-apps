@@ -1,6 +1,13 @@
-/* Generado por herramientas/armar_sw.py. Versión c5ec84c302 */
-const CACHE = "taller-apps-c5ec84c302";
+/* Generado por herramientas/armar_sw.py. Versión 61a127eba9 */
+const CACHE = "taller-apps-61a127eba9";
 const ARCHIVOS = ["./",
+  "./encuadernacion/app.js",
+  "./encuadernacion/datos.js",
+  "./encuadernacion/icon-192.png",
+  "./encuadernacion/icon-512.png",
+  "./encuadernacion/icon.svg",
+  "./encuadernacion/index.html",
+  "./encuadernacion/manifest.webmanifest",
   "./index.html",
   "./kit/fonts/atkinson-hyperlegible-latin-400-italic.woff2",
   "./kit/fonts/atkinson-hyperlegible-latin-400-normal.woff2",
