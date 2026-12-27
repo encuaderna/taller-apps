@@ -83,6 +83,9 @@ textarea.mq-editor{min-height:55vh;font-family:var(--fuente);font-size:1rem;line
 .mq-orn{display:flex;flex-wrap:wrap;gap:.4rem}
 .mq-orn button{min-width:6.5rem}
 .mq-orn img{width:70px;height:14px;display:block;margin:auto}
+.mq-estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
+.mq-estilo{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.3rem;white-space:normal;height:auto;padding:.8rem 1rem}
+.mq-estilo[aria-pressed=true]{outline:3px solid var(--acento);outline-offset:1px;background:var(--acento-claro)}
 [data-tema="oscuro"] .mq-orn img{filter:invert(1)}
 .mq-rev{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start;border-top:1px solid var(--borde);padding:.6rem 0}
 .mq-rev div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
@@ -106,3 +109,17 @@ textarea.mq-editor{min-height:55vh;font-family:var(--fuente);font-size:1rem;line
   #mq-print.mq-crema .mq-pagina{background:#fff}
 }
 .mq-barra-vista select{width:auto;max-width:100%}
+
+/* ----- Estilo clásico de encuadernación ----- */
+.mq-texto.mq-centrar{display:flex;flex-direction:column;justify-content:center}
+.mq-clasico .mq-c-cap{font-family:var(--f-cap);font-weight:700;text-align:center;font-size:calc(var(--tam) * 2.286);line-height:1.15;padding-top:calc(var(--tam) * 2.286);margin-bottom:calc(var(--tam) * 4);text-wrap:balance}
+.mq-clasico .mq-c-media{font-family:var(--f-tit);font-weight:700;font-size:calc(var(--tam) * 2.667);line-height:1.15;text-wrap:balance}
+.mq-clasico .mq-c-portada{font-family:var(--f-tit);font-weight:700;display:flex;flex-direction:column;align-items:center}
+.mq-clasico .mq-c-tit{font-size:calc(var(--tam) * 4.571);line-height:1.1;margin-bottom:calc(var(--tam) * 1.714);text-wrap:balance}
+.mq-clasico .mq-c-subt{font-weight:400;font-style:italic;font-size:calc(var(--tam) * 1.4);margin-bottom:calc(var(--tam) * 1.714)}
+.mq-clasico .mq-c-aut{font-size:calc(var(--tam) * 2.095);line-height:1.2}
+.mq-clasico .mq-texto p.mq-c-pub,.mq-clasico .mq-texto p.mq-c-sub{text-indent:0;text-align:center;text-align-last:center;font-size:calc(var(--tam) * .857);line-height:1.2;hyphens:manual}
+.mq-clasico .mq-texto p.mq-c-sub{margin-bottom:1em}
+.mq-clasico .mq-c-cita{font-family:var(--f-cuerpo);font-style:italic;font-size:var(--tam);line-height:var(--il);max-width:85%}
+.mq-clasico .mq-texto p.mq-c-ap-tit{text-indent:0;text-align:center;text-align-last:center;font-family:var(--f-cap);font-weight:700;font-size:calc(var(--tam) * 1.143);padding-top:calc(var(--tam) * 2.857);break-after:avoid}
+.mq-clasico .mq-texto p.mq-c-ap-sub{text-indent:0;text-align:left;font-weight:700;font-style:italic;padding-top:calc(var(--tam) * 1.143)}

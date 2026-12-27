@@ -21,7 +21,9 @@
   const CAMPO = { fandom: "fandom", fandoms: "fandom", relationship: "relaciones", relationships: "relaciones", character: "personajes", characters: "personajes", "additional tags": "etiquetas", language: "idioma", series: "serie", published: "publicado", rating: "clasificacion", "archive warning": "advertencias", "archive warnings": "advertencias" };
   const CAP = /^(?:#{1,3}\s*)?((?:chapter|cap[ií]tulo|cap\.|part|parte|book|libro|livro)\s+(?:[0-9]+|[ivxlcdm]+\b|one|two|three|four|five|six|seven|eight|nine|ten|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|um|dois|três|quatro)|prologue|pr[oó]logo|epilogue|ep[ií]logo|interlude|interludio|afterword)\b\s*[:.\-–—]?\s*(.*)$/i;
   const MD = /^#{1,2}\s+(\S.{0,90})$/;
-  const SEP = /^(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:~\s*){3,}|(?:=\s*){3,}|(?:_\s*){3,}|(?:·\s*){3,}|(?:•\s*){3,}|(?:#\s*){3,}|—{2,}|o0o|oOo|0o0|xXx|xxx|⁂|❦|§)$/i;
+  const SERIE = /^(?:«\s*previous work\s*)?part\s+\d+\s+of\s/i; // «Part 2 of …» de una serie, no un capítulo
+  const esCap = l => CAP.test(l) && !SERIE.test(l);
+  const SEP = /^(?:(?:\*\s*)+|(?:[-–—]\s*)+|(?:~\s*)+|\.{1,3}|…|\.::\.|✶|(?:=\s*){3,}|(?:_\s*){3,}|(?:·\s*){3,}|(?:•\s*){3,}|(?:#\s*){3,}|—{2,}|o0o|oOo|0o0|xXx|xxx|⁂|❦|§)$/i;
 
   function canonUrl(s) {
     return String(s || "").replace(/(?:https?:\/\/)?(?:www\.)?archiveofourown\.org\/works\/(\d+)(?:\/chapters\/(\d+))?[^\s)]*/gi, (m, w, c) => "https://archiveofourown.org/works/" + w + (c ? "/chapters/" + c : ""));
@@ -95,7 +97,7 @@
     /* 1. Cabecera de metadatos (solo en las primeras líneas) */
     let i = 0, finCab = -1;
     const limiteCab = Math.min(lineas.length, 400);
-    const posPrimerCap = lineas.findIndex(l => CAP.test(l.trim()) || /^(chapter text|work text:?)$/i.test(l.trim()));
+    const posPrimerCap = lineas.findIndex(l => esCap(l.trim()) || /^(chapter text|work text:?)$/i.test(l.trim()));
     if (op.limpiar) {
       let clave = null;
       for (i = 0; i < limiteCab && (posPrimerCap < 0 || i < posPrimerCap); i++) {
@@ -111,7 +113,7 @@
       if (finCab >= 0) {
         let j = finCab + 1; while (j < lineas.length && !lineas[j].trim()) j++;
         const cand = [];
-        while (j < lineas.length && cand.length < 3) { const l = lineas[j].trim(); if (!l) { j++; continue; } if (/^(summary|notes)\s*:?$/i.test(l) || CAP.test(l)) break; cand.push(j); j++; }
+        while (j < lineas.length && cand.length < 3) { const l = lineas[j].trim(); if (!l) { j++; continue; } if (/^(summary|notes)\s*:?$/i.test(l) || esCap(l)) break; cand.push(j); j++; }
         if (cand.length) { meta.titulo = lineas[cand[0]].trim(); lineas[cand[0]] = ""; }
         if (cand.length > 1) { let a = lineas[cand[1]].trim(); if (/^by$/i.test(a) && cand[2] != null) { a = lineas[cand[2]].trim(); lineas[cand[2]] = ""; } meta.autor = a.replace(/^by\s+/i, ""); lineas[cand[1]] = ""; }
       }
@@ -127,7 +129,7 @@
       }
       return out;
     };
-    const primerCap = lineas.findIndex(l => CAP.test(l.trim()) || MD.test(l.trim()));
+    const primerCap = lineas.findIndex(l => esCap(l.trim()) || MD.test(l.trim()));
     if (op.limpiar) {
       const hastaObra = primerCap >= 0 ? primerCap : Math.min(lineas.length, 80);
       const tieneEtiq = lineas.slice(0, hastaObra).some(l => /^(summary|notes)\s*:?$/i.test(l.trim()));
@@ -143,7 +145,7 @@
         if (/^(chapter|cap[ií]tulo)\s+\d+\s+of\s+\d+$/i.test(l) || /^chapters?:\s*\d+\s*\/\s*[\d?]+$/i.test(l)) continue;
         const po = l.match(/posted originally on the archive of our own at\s+(\S+)/i); if (po) { enlace = enlace || canonUrl(po[1]); continue; }
       }
-      const mc = l.length <= 120 ? l.match(CAP) : null, mm = !mc && l.length <= 94 ? l.match(MD) : null;
+      const mc = l.length <= 120 && !SERIE.test(l) ? l.match(CAP) : null, mm = !mc && l.length <= 94 ? l.match(MD) : null;
       if (mc || mm) {
         if (actual.lineas.some(x => x.trim()) || actual.etiqueta || actual.titulo) caps.push(actual);
         if (mc) { const etiq = l.replace(/^#{1,3}\s*/, "").slice(0, l.replace(/^#{1,3}\s*/, "").length - mc[2].length).replace(/\s*[:.\-–—]\s*$/, "").trim(); actual = { etiqueta: etiq, titulo: mc[2].trim(), lineas: [] }; }
@@ -204,6 +206,9 @@
   function parseStats(v, meta) {
     const p = v.match(/published:\s*(\d{4})/i); if (p) meta.anio = p[1];
     const w = v.match(/words:\s*([\d,.]+)/i); if (w) meta.palabrasOrig = w[1];
+    const c = v.match(/completed:\s*(\d{4})/i); if (c) meta.completado = c[1];
+    const h = v.match(/hits:\s*([\d,.]+)/i); if (h) meta.visitas = h[1];
+    const k = v.match(/kudos:\s*([\d,.]+)/i); if (k) meta.kudos = k[1];
   }
   /* Une líneas en párrafos: si el texto usa líneas en blanco entre párrafos, une los saltos simples */
   function parrafos(ls) {

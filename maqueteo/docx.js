@@ -53,11 +53,12 @@
         '<w:footerReference w:type="default" r:id="rFImp"/><w:footerReference w:type="even" r:id="rFPar"/><w:footerReference w:type="first" r:id="rFImp"/>'
       : '<w:headerReference w:type="default" r:id="rHVac"/><w:headerReference w:type="even" r:id="rHVac"/><w:headerReference w:type="first" r:id="rHVac"/>' +
         '<w:footerReference w:type="default" r:id="rFVac"/><w:footerReference w:type="even" r:id="rFVac"/><w:footerReference w:type="first" r:id="rFVac"/>';
-    const sectPr = (tipo, impar, centrado) => "<w:sectPr>" + refs(tipo) + tipoInicio(impar) +
+    const cl = f.estilo === "clasico";
+    const sectPr = (tipo, impar, centrado, numPag) => "<w:sectPr>" + refs(tipo) + tipoInicio(impar) +
       '<w:pgSz w:w="' + tw(f.ancho) + '" w:h="' + tw(f.alto) + '"/>' +
       '<w:pgMar w:top="' + tw(f.mSup) + '" w:right="' + tw(f.mExt) + '" w:bottom="' + tw(f.mInf) + '" w:left="' + tw(f.mInt) + '" w:header="' + tw(f.mSup * 0.45) + '" w:footer="' + tw(f.mInf * 0.35) + '" w:gutter="0"/>' +
-      (centrado ? '<w:vAlign w:val="center"/>' : "") + (tipo === "libro" ? "<w:titlePg/>" : "") + "</w:sectPr>";
-    const cerrarSeccion = (tipo, impar, centrado) => { if (!cuerpo.length) cuerpo.push("<w:p/>"); secciones.push({ xml: cuerpo, sp: sectPr(tipo, impar, centrado) }); cuerpo = []; };
+      (numPag || "") + (centrado ? '<w:vAlign w:val="center"/>' : "") + (tipo === "libro" ? "<w:titlePg/>" : "") + "</w:sectPr>";
+    const cerrarSeccion = (tipo, impar, centrado, numPag) => { if (!cuerpo.length) cuerpo.push("<w:p/>"); secciones.push({ xml: cuerpo, sp: sectPr(tipo, impar, centrado, numPag) }); cuerpo = []; };
 
     const notas = lista => {
       if (!lista || !lista.length) return;
@@ -66,6 +67,7 @@
       if (f.notasEstilo !== "B" && lista.length === 1) cuerpo[cuerpo.length - 1] = cuerpo[cuerpo.length - 1].replace('<w:pBdr><w:top w:val="dotted" w:sz="6" w:space="6" w:color="555555"/></w:pBdr>', '<w:pBdr><w:top w:val="dotted" w:sz="6" w:space="6" w:color="555555"/><w:bottom w:val="dotted" w:sz="6" w:space="6" w:color="555555"/></w:pBdr>');
     };
     const imagenSep = () => {
+      if (f.sep === "tres") return run("***");
       const im = extra.sep; if (!im) return run("*\u2003*\u2003*");
       const cx = emu(im.anchoMm), cy = emu(im.altoMm), id = imgId++;
       return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + id + '" name="Separador ' + id + '"/>' +
@@ -82,6 +84,24 @@
     };
 
     /* Preliminares */
+    const conTitulo = libro.capitulos.filter(c => c.titulo || c.etiqueta);
+    const hayApendice = f.apendice && f.notas === "apendice" && (libro.capitulos.some(c => c.notasIni.length || c.notasFin.length || c.resumen.length) || meta.notasObra);
+    if (cl) {
+      if (f.cortesia) { cuerpo.push("<w:p/>"); cerrarSeccion("vacio", false); }
+      if (f.mediaPortada) { cuerpo.push(par("MediaPortada", run(meta.titulo || ""))); cerrarSeccion("vacio", true, true); }
+      if (f.portada) {
+        cuerpo.push(par("PortadaTitulo", run(meta.titulo || "")));
+        if (meta.subtitulo) cuerpo.push(par("PortadaSub", run(meta.subtitulo)));
+        cuerpo.push(par("PortadaAutor", run(meta.autor || "")));
+        cerrarSeccion("vacio", true, true);
+      }
+      if (f.interior) {
+        MQ.lineasPublicacion(meta, lb, f).forEach(l => cuerpo.push(par("Publicacion", l ? run(l) : "")));
+        if (meta.resumen) { cuerpo.push(par("Publicacion", "")); cuerpo.push(par("Publicacion", run("***"))); cuerpo.push(par("Publicacion", "")); texto(meta.resumen).forEach(r => cuerpo.push(par("Publicacion", runs(r)))); }
+        cerrarSeccion("vacio", false, true);
+      }
+      if (meta.cita) { String(meta.cita).split(/\n+/).forEach(l => cuerpo.push(par("Cita", run(l)))); cerrarSeccion("vacio", true, true); }
+    } else {
     if (f.cortesia) { cuerpo.push("<w:p/>"); cerrarSeccion("vacio", false); }
     if (f.mediaPortada) { cuerpo.push(par("MediaPortada", run(meta.titulo || ""))); cerrarSeccion("vacio", true, false); }
     if (f.portada) {
@@ -102,17 +122,17 @@
         cerrarSeccion("vacio", true);
       }
     }
-    const conTitulo = libro.capitulos.filter(c => c.titulo || c.etiqueta);
-    const hayApendice = f.apendice && f.notas === "apendice" && (libro.capitulos.some(c => c.notasIni.length || c.notasFin.length || c.resumen.length) || meta.notasObra);
     if (f.indice && (conTitulo.length > 1 || hayApendice)) {
       cuerpo.push(par("IndiceTitulo", run(lb.indice)));
       cuerpo.push('<w:p><w:pPr><w:pStyle w:val="Indice"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-1" \\h \\z </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' +
         run(extra.avisoIndice || "") + '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>');
       cerrarSeccion("vacio", true);
     }
+    }
     /* Capítulos */
-    libro.capitulos.forEach(c => {
-      if (c.titulo || c.etiqueta) {
+    libro.capitulos.forEach((c, ci) => {
+      if (cl) cuerpo.push(par("Capitulo", run([c.etiqueta, c.titulo].filter(Boolean).join(": "))));
+      else if (c.titulo || c.etiqueta) {
         const contenido = (c.etiqueta ? run(c.etiqueta, "<w:smallCaps/>") : "") + (c.etiqueta && c.titulo ? "<w:r><w:br/></w:r>" : "") + (c.titulo ? run(c.titulo, '<w:sz w:val="' + Math.round(sz * 1.7) + '"/>') : "");
         cuerpo.push(par("Capitulo", contenido));
       } else cuerpo.push(par("Capitulo", ""));
@@ -124,9 +144,19 @@
         else cuerpo.push(par("Normal", runs(b.runs)));
       }
       if (f.notas === "capitulo") notas(c.notasFin);
-      cerrarSeccion("libro", f.capImpar);
+      cerrarSeccion("libro", f.capImpar || (cl && ci === 0), false, cl && ci === 0 ? '<w:pgNumType w:start="1"/>' : "");
     });
-    if (hayApendice) {
+    if (hayApendice && cl) {
+      cuerpo.push(par("MediaPortada", run(lb.apendice))); cerrarSeccion("vacio", true, true);
+      cuerpo.push(par("Capitulo", run(lb.notasAutor))); cuerpo.push(par("Subtitulo", run(lb.coleccion)));
+      if (meta.notasObra) { cuerpo.push(par("ApendiceTitulo", run(lb.notasObra))); texto(meta.notasObra).forEach(r => cuerpo.push(par("Apendice", runs(r)))); }
+      libro.capitulos.forEach(c => {
+        if (!(c.notasIni.length || c.notasFin.length || c.resumen.length)) return;
+        cuerpo.push(par("ApendiceTitulo", run([c.etiqueta, c.titulo].filter(Boolean).join(": "))));
+        [[c.resumen, lb.resumen], [c.notasIni, lb.notasIniC], [c.notasFin, lb.notasFinC]].forEach(([l, et]) => { if (l.length) { cuerpo.push(par("ApendiceSub", run(et))); l.forEach(r => cuerpo.push(par("Apendice", runs(r)))); } });
+      });
+      cerrarSeccion("libro", true, false, '<w:pgNumType w:fmt="lowerRoman" w:start="1"/>');
+    } else if (hayApendice) {
       cuerpo.push(par("Capitulo", run(lb.notas, '<w:sz w:val="' + Math.round(sz * 1.7) + '"/>')));
       if (meta.notasObra) { cuerpo.push(par("ApendiceTitulo", run(lb.notasObra))); texto(meta.notasObra).forEach(r => cuerpo.push(par("Apendice", runs(r)))); }
       libro.capitulos.forEach(c => {
@@ -146,18 +176,33 @@
     const alin = f.justificar ? "both" : "left";
     const est = (id, nombre, ppr, rpr, extraS) => '<w:style w:type="paragraph" w:styleId="' + id + '"' + (id === "Normal" ? ' w:default="1"' : "") + '><w:name w:val="' + nombre + '"/>' + (id !== "Normal" ? '<w:basedOn w:val="Normal"/>' : "") + (extraS || "") + "<w:pPr>" + (ppr || "") + "</w:pPr><w:rPr>" + (rpr || "") + "</w:rPr></w:style>";
     const pequeno = Math.round(sz * 0.9);
-    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + ">" +
+    const k = f.cuerpo / 10.5, pt = n => Math.round(n * k * 2), tp = n => Math.round(n * k * 20);
+    const clasicos = cl ? {
+      Capitulo: est("Capitulo", "heading 1", '<w:keepNext/><w:spacing w:before="' + tp(24) + '" w:after="' + tp(42) + '" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/><w:ind w:firstLine="0"/><w:outlineLvl w:val="0"/>', fnt(F(f.fCapitulos)) + '<w:b/><w:sz w:val="' + pt(24) + '"/><w:szCs w:val="' + pt(24) + '"/>', '<w:next w:val="PrimerParrafo"/><w:qFormat/>'),
+      MediaPortada: est("MediaPortada", "Media portada", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:line="240" w:lineRule="auto"/>', fnt(F(f.fTitulos)) + '<w:b/><w:sz w:val="' + pt(28) + '"/>'),
+      PortadaTitulo: est("PortadaTitulo", "heading 2", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + tp(48) + '" w:after="' + tp(18) + '" w:line="240" w:lineRule="auto"/>', fnt(F(f.fTitulos)) + '<w:b/><w:sz w:val="' + pt(48) + '"/>'),
+      PortadaAutor: est("PortadaAutor", "heading 3", '<w:jc w:val="center"/><w:ind w:firstLine="0"/>', fnt(F(f.fTitulos)) + '<w:b/><w:sz w:val="' + pt(22) + '"/>'),
+      ApendiceTitulo: est("ApendiceTitulo", "heading 4", '<w:keepNext/><w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + tp(30) + '" w:after="0"/>', fnt(F(f.fCapitulos)) + '<w:b/><w:sz w:val="' + pt(12) + '"/>'),
+      ApendiceSub: est("ApendiceSub", "heading 5", '<w:keepNext/><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:before="' + tp(12) + '"/>', '<w:b/><w:i/>'),
+      Apendice: est("Apendice", "Apéndice", '')
+    } : {};
+    const estC = (id, ...a) => clasicos[id] || est(id, ...a);
+    const stylesExtra = cl ? est("PortadaSub", "Portada subtítulo", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="' + tp(18) + '"/>', fnt(F(f.fTitulos)) + '<w:i/><w:sz w:val="' + pt(15) + '"/>') +
+      est("Publicacion", "Subtitle", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>', '<w:sz w:val="' + pt(9) + '"/>') +
+      est("Subtitulo", "Subtítulo", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="' + tp(12) + '" w:line="240" w:lineRule="auto"/>', '<w:sz w:val="' + pt(9) + '"/>') +
+      est("Cita", "Cita", '<w:jc w:val="center"/><w:ind w:firstLine="0"/>', '<w:i/>') : "";
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + ">" + stylesExtra +
       '<w:docDefaults><w:rPrDefault><w:rPr>' + fnt(F(f.fCuerpo)) + '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/><w:lang w:val="' + ({ es: "es-419", en: "en-US", pt: "pt-BR" }[f.idiomaLibro] || "es-419") + '"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="' + linea + '" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
       est("Normal", "Normal", '<w:jc w:val="' + alin + '"/><w:ind w:firstLine="' + tw(f.sangria) + '"/><w:widowControl/>') +
       est("PrimerParrafo", "Primer párrafo", '<w:ind w:firstLine="0"/>') +
-      est("Capitulo", "heading 1", '<w:keepNext/><w:pageBreakBefore w:val="0"/><w:spacing w:before="' + tw((f.alto - f.mSup - f.mInf) * 0.18) + '" w:after="' + Math.round(linea * 2) + '" w:line="' + Math.round(240 * 1.2) + '" w:lineRule="auto"/><w:jc w:val="center"/><w:ind w:firstLine="0"/><w:outlineLvl w:val="0"/>', fnt(F(f.fCapitulos)), '<w:next w:val="PrimerParrafo"/><w:qFormat/>') +
+      estC("Capitulo", "heading 1", '<w:keepNext/><w:pageBreakBefore w:val="0"/><w:spacing w:before="' + tw((f.alto - f.mSup - f.mInf) * 0.18) + '" w:after="' + Math.round(linea * 2) + '" w:line="' + Math.round(240 * 1.2) + '" w:lineRule="auto"/><w:jc w:val="center"/><w:ind w:firstLine="0"/><w:outlineLvl w:val="0"/>', fnt(F(f.fCapitulos)), '<w:next w:val="PrimerParrafo"/><w:qFormat/>') +
       est("Separador", "Separador de escena", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + linea + '" w:after="' + linea + '"/>') +
       est("NotaA", "Nota del autor A", '<w:jc w:val="center"/><w:ind w:left="' + tw(12.7) + '" w:right="' + tw(12.7) + '" w:firstLine="0"/><w:spacing w:before="60" w:after="60"/>', fnt(F(f.fNotas)) + '<w:i/><w:sz w:val="' + Math.round(sz * 0.905) + '"/>') +
       est("NotaBEtiqueta", "Nota del autor B etiqueta", '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="777777"/></w:pBdr><w:ind w:left="' + tw(6.35) + '" w:right="' + tw(6.35) + '" w:firstLine="0"/><w:spacing w:before="' + linea + '"/>', '<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:b/><w:sz w:val="18"/>') +
       est("NotaB", "Nota del autor B", '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="777777"/></w:pBdr><w:ind w:left="' + tw(6.35) + '" w:right="' + tw(6.35) + '" w:firstLine="0"/><w:jc w:val="both"/>', fnt(F(f.fNotas)) + '<w:sz w:val="18"/>') +
-      est("MediaPortada", "Media portada", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + tw((f.alto - f.mSup - f.mInf) * 0.28) + '"/>', fnt(F(f.fTitulos)) + '<w:smallCaps/><w:sz w:val="' + Math.round(sz * 1.4) + '"/>') +
-      est("PortadaTitulo", "Portada título", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="480" w:line="' + Math.round(240 * 1.15) + '" w:lineRule="auto"/>', fnt(F(f.fTitulos)) + '<w:sz w:val="' + Math.round(sz * 2.4) + '"/>') +
-      est("PortadaAutor", "Portada autor", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="240"/>', fnt(F(f.fTitulos)) + '<w:smallCaps/><w:sz w:val="' + Math.round(sz * 1.3) + '"/>') +
+      estC("MediaPortada", "Media portada", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + tw((f.alto - f.mSup - f.mInf) * 0.28) + '"/>', fnt(F(f.fTitulos)) + '<w:smallCaps/><w:sz w:val="' + Math.round(sz * 1.4) + '"/>') +
+      estC("PortadaTitulo", "Portada título", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="480" w:line="' + Math.round(240 * 1.15) + '" w:lineRule="auto"/>', fnt(F(f.fTitulos)) + '<w:sz w:val="' + Math.round(sz * 2.4) + '"/>') +
+      estC("PortadaAutor", "Portada autor", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="240"/>', fnt(F(f.fTitulos)) + '<w:smallCaps/><w:sz w:val="' + Math.round(sz * 1.3) + '"/>') +
       est("PortadaAnio", "Portada año", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="720"/>', fnt(F(f.fTitulos))) +
       est("InteriorTitulo", "Interior título", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="360"/>', fnt(F(f.fTitulos)) + '<w:smallCaps/><w:sz w:val="' + Math.round(sz * 1.3) + '"/>') +
       est("InteriorEtiqueta", "Interior etiqueta", '<w:keepNext/><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:before="200"/>', '<w:smallCaps/><w:sz w:val="' + pequeno + '"/>') +
@@ -165,9 +210,9 @@
       est("IndiceTitulo", "Índice título", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + tw((f.alto - f.mSup - f.mInf) * 0.12) + '" w:after="480"/>', fnt(F(f.fCapitulos)) + '<w:sz w:val="' + Math.round(sz * 1.5) + '"/>') +
       est("Indice", "Índice", '<w:jc w:val="left"/><w:ind w:firstLine="0"/>') +
       est("TOC1", "toc 1", '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' + anchoTxt + '"/></w:tabs><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:after="80"/>') +
-      est("ApendiceTitulo", "Apéndice título", '<w:keepNext/><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:before="' + linea + '" w:after="60"/>', '<w:smallCaps/>') +
-      est("ApendiceSub", "Apéndice subtítulo", '<w:keepNext/><w:ind w:firstLine="0"/><w:spacing w:before="60"/>', '<w:sz w:val="' + pequeno + '"/>') +
-      est("Apendice", "Apéndice", '<w:jc w:val="' + alin + '"/><w:ind w:firstLine="0"/><w:spacing w:after="80"/>', fnt(F(f.fNotas)) + '<w:sz w:val="' + pequeno + '"/>') +
+      estC("ApendiceTitulo", "Apéndice título", '<w:keepNext/><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:before="' + linea + '" w:after="60"/>', '<w:smallCaps/>') +
+      estC("ApendiceSub", "Apéndice subtítulo", '<w:keepNext/><w:ind w:firstLine="0"/><w:spacing w:before="60"/>', '<w:sz w:val="' + pequeno + '"/>') +
+      estC("Apendice", "Apéndice", '<w:jc w:val="' + alin + '"/><w:ind w:firstLine="0"/><w:spacing w:after="80"/>', fnt(F(f.fNotas)) + '<w:sz w:val="' + pequeno + '"/>') +
       est("Cabecera", "Cabecera", '<w:jc w:val="center"/><w:ind w:firstLine="0"/>', fnt(F(f.fFolio)) + '<w:smallCaps/><w:spacing w:val="20"/><w:sz w:val="' + pequeno + '"/>') +
       est("Pie", "Pie", '<w:ind w:firstLine="0"/>', fnt(F(f.fFolio)) + '<w:sz w:val="' + pequeno + '"/>') +
       "</w:styles>";

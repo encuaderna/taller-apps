@@ -20,7 +20,7 @@
       sin_guardar: "● Sin guardar", atajos: "Atajos", atajos_lista: ["Ctrl + S: guardar una versión en el historial", "Alt + E: editor", "Alt + P: vista previa", "Alt + R: revisar", "En la vista previa: ← y → cambian de página; Re Pág y Av Pág, de capítulo", "Alt + D, F, C, T y ±: letra, enfoque, contraste, tema y tamaño"],
       // detalles
       d_titulo: "Título", d_subtitulo: "Subtítulo (opcional)", d_autor: "Autor o autora", d_anio: "Año", d_fandom: "Fandom", d_relaciones: "Relaciones o parejas", d_personajes: "Personajes",
-      d_resumen: "Resumen", d_enlace: "Enlace original", d_notasObra: "Notas de la obra", d_idioma: "Idioma del libro", d_idioma_ayuda: "Para «Índice», «Notas» y otras palabras impresas.",
+      d_resumen: "Resumen", d_enlace: "Enlace original", d_notasObra: "Notas de la obra", d_cita: "Cita o dedicatoria (página propia)", d_maquetado: "Maquetado por", d_encuadernado: "Impreso y encuadernado por", d_completado: "Año en que se terminó", d_clasificacion: "Clasificación", d_serie: "Serie y parte", d_idioma: "Idioma del libro", d_idioma_ayuda: "Para «Índice», «Notas» y otras palabras impresas.",
       completar: "Completar con lo detectado", nada_detectado: "No se detectaron detalles nuevos.",
       // formato
       g_pagina: "Página", g_texto: "Texto", g_fuentes: "Tipografías", g_capital: "Letra capital", g_notas: "Notas del autor", g_sep: "Separador de escenas", g_partes: "Partes del libro", g_limpieza: "Limpieza y correcciones", g_plantillas: "Plantillas de formato",
@@ -34,7 +34,7 @@
       capital: "Usar letra capital al inicio de cada capítulo", cap_lineas: "Alto en líneas", cap_sep: "Separación del texto (mm)",
       notas_pos: "Dónde van", notas_cap: "Al inicio y final de cada capítulo", notas_ap: "Juntas en un apéndice al final", notas_omitir: "No incluirlas",
       estilo_a: "Estilo A: sutil (cursiva, centrada, líneas punteadas)", estilo_b: "Estilo B: recuadro gris con etiqueta",
-      sep_tipo: "Adorno", sep_rombos: "Rombos", sep_filete: "Filete", sep_estrellas: "Asteriscos dibujados", sep_hoja: "Hoja", sep_asteriscos: "* * * (texto)", sep_imagen: "Imagen propia",
+      sep_tipo: "Adorno", sep_rombos: "Rombos", sep_filete: "Filete", sep_estrellas: "Asteriscos dibujados", sep_hoja: "Hoja", sep_asteriscos: "* * * (texto)", sep_imagen: "Imagen propia", sep_tres: "*** (texto)", g_estilo: "Estilo del libro", estilo_moderno: "Moderno", estilo_moderno_d: "El de siempre: adornos, índice, cabeceras con título y autoría.", estilo_clasico: "Clásico de encuadernación", estilo_clasico_d: "Capítulos en negrita, página de publicación, cita, notas al final en un apéndice con números romanos, sin cabeceras. Márgenes para coser.", estilo_aplicado: "Estilo clásico aplicado. Puedes volver al moderno cuando quieras.", estilo_vuelto: "Volviste al estilo moderno.",
       sep_subir: "Subir imagen", sep_orient: "Orientación de la imagen", horizontal: "Horizontal", vertical: "Vertical", sep_tam: "Tamaño del lado largo (mm)", sep_ayuda: "Se mantiene la proporción. El texto deja una línea en blanco antes y después.",
       p_cortesia: "Página de cortesía (en blanco) al inicio", p_media: "Anteportada (solo título)", p_portada: "Portada completa (título, autoría, año)", p_interior: "Página de detalles (fandom, relaciones, resumen, enlace)",
       p_indice: "Índice", p_apendice: "Apéndice de notas (si las notas van al final)", p_cortesiaFinal: "Página de cortesía al final", cap_impar: "Cada capítulo empieza en página impar (derecha)",
@@ -80,7 +80,7 @@
       privado_txt: "The text is processed on your device and is not sent to any server. Respect authors’ rights: print for personal use and ask for permission when needed.",
       sin_guardar: "● Not saved", atajos: "Shortcuts", atajos_lista: ["Ctrl + S: save a version to history", "Alt + E: editor", "Alt + P: preview", "Alt + R: review", "In preview: ← and → turn pages; Page Up and Page Down jump chapters", "Alt + D, F, C, T and ±: typeface, focus, contrast, theme and size"],
       d_titulo: "Title", d_subtitulo: "Subtitle (optional)", d_autor: "Author", d_anio: "Year", d_fandom: "Fandom", d_relaciones: "Relationships", d_personajes: "Characters",
-      d_resumen: "Summary", d_enlace: "Original link", d_notasObra: "Work notes", d_idioma: "Book language", d_idioma_ayuda: "For “Contents”, “Notes” and other printed words.",
+      d_resumen: "Summary", d_enlace: "Original link", d_notasObra: "Work notes", d_cita: "Quote or dedication (own page)", d_maquetado: "Typeset by", d_encuadernado: "Printed and bound by", d_completado: "Year completed", d_clasificacion: "Rating", d_serie: "Series and part", d_idioma: "Book language", d_idioma_ayuda: "For “Contents”, “Notes” and other printed words.",
       completar: "Fill in what was detected", nada_detectado: "No new details detected.",
       g_pagina: "Page", g_texto: "Text", g_fuentes: "Typefaces", g_capital: "Drop cap", g_notas: "Author’s notes", g_sep: "Scene break", g_partes: "Parts of the book", g_limpieza: "Clean-up and corrections", g_plantillas: "Format templates",
       tamano: "Page size", personalizado: "Custom", ancho: "Width (mm)", alto: "Height (mm)", m_sup: "Top margin (mm)", m_inf: "Bottom margin (mm)", m_int: "Inner margin, spine (mm)", m_ext: "Outer margin (mm)",
@@ -93,7 +93,7 @@
       capital: "Use a drop cap at the start of each chapter", cap_lineas: "Height in lines", cap_sep: "Gap from the text (mm)",
       notas_pos: "Where they go", notas_cap: "At the start and end of each chapter", notas_ap: "Together in an appendix at the end", notas_omitir: "Leave them out",
       estilo_a: "Style A: subtle (italic, centred, dotted lines)", estilo_b: "Style B: grey box with label",
-      sep_tipo: "Ornament", sep_rombos: "Diamonds", sep_filete: "Flourish", sep_estrellas: "Drawn asterisks", sep_hoja: "Leaf", sep_asteriscos: "* * * (text)", sep_imagen: "My own image",
+      sep_tipo: "Ornament", sep_rombos: "Diamonds", sep_filete: "Flourish", sep_estrellas: "Drawn asterisks", sep_hoja: "Leaf", sep_asteriscos: "* * * (text)", sep_imagen: "My own image", sep_tres: "*** (text)", g_estilo: "Book style", estilo_moderno: "Modern", estilo_moderno_d: "The usual one: ornaments, contents, running heads with title and author.", estilo_clasico: "Classic bookbinding", estilo_clasico_d: "Bold chapter headings, publication page, quote, notes at the end in an appendix with Roman numerals, no running heads. Margins for sewing.", estilo_aplicado: "Classic style applied. You can go back to modern at any time.", estilo_vuelto: "Back to the modern style.",
       sep_subir: "Upload image", sep_orient: "Image orientation", horizontal: "Horizontal", vertical: "Vertical", sep_tam: "Long side size (mm)", sep_ayuda: "Proportions are kept. The text leaves a blank line before and after.",
       p_cortesia: "Blank flyleaf at the start", p_media: "Half title (title only)", p_portada: "Full title page (title, author, year)", p_interior: "Details page (fandom, relationships, summary, link)",
       p_indice: "Table of contents", p_apendice: "Notes appendix (if notes go at the end)", p_cortesiaFinal: "Blank flyleaf at the end", cap_impar: "Each chapter starts on an odd (right-hand) page",
@@ -135,7 +135,7 @@
       privado_txt: "O texto é processado no seu aparelho e não é enviado a nenhum servidor. Respeite os direitos de autoria: imprima para uso pessoal e peça permissão quando for o caso.",
       sin_guardar: "● Não salvo", atajos: "Atalhos", atajos_lista: ["Ctrl + S: salvar uma versão no histórico", "Alt + E: editor", "Alt + P: prévia", "Alt + R: revisar", "Na prévia: ← e → mudam de página; Page Up e Page Down, de capítulo", "Alt + D, F, C, T e ±: letra, foco, contraste, tema e tamanho"],
       d_titulo: "Título", d_subtitulo: "Subtítulo (opcional)", d_autor: "Autor ou autora", d_anio: "Ano", d_fandom: "Fandom", d_relaciones: "Relacionamentos", d_personajes: "Personagens",
-      d_resumen: "Resumo", d_enlace: "Link original", d_notasObra: "Notas da obra", d_idioma: "Idioma do livro", d_idioma_ayuda: "Para «Sumário», «Notas» e outras palavras impressas.",
+      d_resumen: "Resumo", d_enlace: "Link original", d_notasObra: "Notas da obra", d_cita: "Citação ou dedicatória (página própria)", d_maquetado: "Diagramado por", d_encuadernado: "Impresso e encadernado por", d_completado: "Ano de conclusão", d_clasificacion: "Classificação", d_serie: "Série e parte", d_idioma: "Idioma do livro", d_idioma_ayuda: "Para «Sumário», «Notas» e outras palavras impressas.",
       completar: "Completar com o detectado", nada_detectado: "Nenhum detalhe novo detectado.",
       g_pagina: "Página", g_texto: "Texto", g_fuentes: "Tipografias", g_capital: "Letra capitular", g_notas: "Notas do autor", g_sep: "Separador de cenas", g_partes: "Partes do livro", g_limpieza: "Limpeza e correções", g_plantillas: "Modelos de formato",
       tamano: "Tamanho da página", personalizado: "Personalizado", ancho: "Largura (mm)", alto: "Altura (mm)", m_sup: "Margem superior (mm)", m_inf: "Margem inferior (mm)", m_int: "Margem interna, lombada (mm)", m_ext: "Margem externa (mm)",
@@ -148,7 +148,7 @@
       capital: "Usar letra capitular no início de cada capítulo", cap_lineas: "Altura em linhas", cap_sep: "Distância do texto (mm)",
       notas_pos: "Onde ficam", notas_cap: "No início e no fim de cada capítulo", notas_ap: "Juntas em um apêndice no final", notas_omitir: "Não incluir",
       estilo_a: "Estilo A: discreto (itálico, centralizado, linhas pontilhadas)", estilo_b: "Estilo B: caixa cinza com rótulo",
-      sep_tipo: "Ornamento", sep_rombos: "Losangos", sep_filete: "Filete", sep_estrellas: "Asteriscos desenhados", sep_hoja: "Folha", sep_asteriscos: "* * * (texto)", sep_imagen: "Imagem própria",
+      sep_tipo: "Ornamento", sep_rombos: "Losangos", sep_filete: "Filete", sep_estrellas: "Asteriscos desenhados", sep_hoja: "Folha", sep_asteriscos: "* * * (texto)", sep_imagen: "Imagem própria", sep_tres: "*** (texto)", g_estilo: "Estilo do livro", estilo_moderno: "Moderno", estilo_moderno_d: "O de sempre: ornamentos, sumário, cabeçalhos com título e autoria.", estilo_clasico: "Clássico de encadernação", estilo_clasico_d: "Capítulos em negrito, página de publicação, citação, notas no fim em um apêndice com números romanos, sem cabeçalhos. Margens para costura.", estilo_aplicado: "Estilo clássico aplicado. Você pode voltar ao moderno quando quiser.", estilo_vuelto: "Você voltou ao estilo moderno.",
       sep_subir: "Enviar imagem", sep_orient: "Orientação da imagem", horizontal: "Horizontal", vertical: "Vertical", sep_tam: "Tamanho do lado maior (mm)", sep_ayuda: "A proporção é mantida. O texto deixa uma linha em branco antes e depois.",
       p_cortesia: "Folha de guarda (em branco) no início", p_media: "Falsa folha de rosto (só título)", p_portada: "Folha de rosto completa (título, autoria, ano)", p_interior: "Página de detalhes (fandom, relacionamentos, resumo, link)",
       p_indice: "Sumário", p_apendice: "Apêndice de notas (se as notas forem para o final)", p_cortesiaFinal: "Folha em branco no final", cap_impar: "Cada capítulo começa em página ímpar (direita)",
@@ -242,7 +242,7 @@
     if (!cacheProc || cacheProc.clave !== clave) cacheProc = { clave, r: MQ.procesar(P.texto, opcionesProc(f, false)) };
     return cacheProc.r;
   }
-  function metaFinal() { const d = procesado().meta, m = Object.assign({}, P.meta); ["titulo", "autor"].forEach(k => { if (!m[k] && d[k]) m[k] = d[k]; }); return m; }
+  function metaFinal() { const d = procesado().meta, m = Object.assign({}, P.meta); ["titulo", "autor", "palabrasOrig", "visitas", "kudos"].forEach(k => { if (!m[k] && d[k]) m[k] = d[k]; }); return m; }
   function libro() { const r = procesado(); return { meta: metaFinal(), capitulos: r.capitulos }; }
   const clavePag = () => cacheProc && (cacheProc.clave + JSON.stringify(P.meta) + JSON.stringify(P.formato) + JSON.stringify(K.get("fuentes", []).map(x => x.id)));
 
@@ -296,7 +296,7 @@
       '<section class="tarjeta"><label for="notas">' + t("notas_rapidas") + '<span class="ayuda">' + t("notas_ayuda") + '</span></label><textarea id="notas" rows="4">' + esc(P.notas || "") + "</textarea></section>";
     else if (pestana === "detalles") {
       const c = (k, area) => '<div' + (area ? ' style="grid-column:1/-1"' : "") + '><label for="m-' + k + '">' + t("d_" + k) + "</label>" + (area ? '<textarea id="m-' + k + '" data-m="' + k + '" rows="4">' + esc(P.meta[k] || "") + "</textarea>" : '<input id="m-' + k + '" data-m="' + k + '" value="' + esc(P.meta[k] || "") + '">') + "</div>";
-      cuerpo = '<section class="tarjeta">' + rejilla(c("titulo") + c("subtitulo") + c("autor") + c("anio") + c("fandom") + c("relaciones") + c("personajes") + c("enlace") + c("resumen", true) + c("notasObra", true) +
+      cuerpo = '<section class="tarjeta">' + rejilla(c("titulo") + c("subtitulo") + c("autor") + c("anio") + c("fandom") + c("relaciones") + c("personajes") + c("enlace") + c("serie") + c("completado") + c("clasificacion") + c("maquetado") + c("encuadernado") + c("resumen", true) + c("notasObra", true) + c("cita", true) +
         '<div><label for="f-idiomaLibro">' + t("d_idioma") + '<span class="ayuda">' + t("d_idioma_ayuda") + '</span></label><select id="f-idiomaLibro" data-f="idiomaLibro">' + [["es", "Español"], ["en", "English"], ["pt", "Português"]].map(([v, n]) => '<option value="' + v + '"' + (P.formato.idiomaLibro === v ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>") +
         '<p style="margin-top:1rem"><button class="btn" id="completar">' + t("completar") + "</button></p></section>";
     } else cuerpo = formatoHTML();
@@ -338,7 +338,7 @@
   function autodetectar(forzado) {
     if (!P.texto.trim()) return 0;
     const d = procesado().meta, puestos = [];
-    ["titulo", "autor", "anio", "fandom", "relaciones", "personajes", "resumen", "enlace", "notasObra"].forEach(k => { if (d[k] && !P.meta[k]) { P.meta[k] = d[k]; puestos.push(t("d_" + k).toLowerCase()); } });
+    ["titulo", "autor", "anio", "fandom", "relaciones", "personajes", "resumen", "enlace", "notasObra", "serie", "completado", "clasificacion"].forEach(k => { if (d[k] && !P.meta[k]) { P.meta[k] = d[k]; puestos.push(t("d_" + k).toLowerCase()); } });
     if (puestos.length) { guardarPronto(); K.toast(t("detectados", { l: puestos.join(", ") })); }
     return puestos.length + (forzado ? 0 : 0);
   }
@@ -360,11 +360,11 @@
     const capital = casilla("capital", t("capital"), true) + (f.capital ? rejilla(campoNum("capLineas", t("cap_lineas"), 1, 2, 5) + campoNum("capSep", t("cap_sep"), 0.5, 0, 10)) : "");
     const notas = rejilla(selector("notas", t("notas_pos"), [["capitulo", t("notas_cap")], ["apendice", t("notas_ap")], ["omitir", t("notas_omitir")]], true) +
       (f.notas === "capitulo" ? selector("notasEstilo", "A / B", [["A", t("estilo_a")], ["B", t("estilo_b")]]) : ""));
-    const orn = ["rombos", "filete", "estrellas", "hoja", "asteriscos", "imagen"].map(k => '<button type="button" class="btn chico" data-sep="' + k + '" aria-pressed="' + (f.sep === k) + '">' +
+    const orn = ["rombos", "filete", "estrellas", "hoja", "asteriscos", "tres", "imagen"].map(k => '<button type="button" class="btn chico" data-sep="' + k + '" aria-pressed="' + (f.sep === k) + '">' +
       (MQ.ORNAMENTOS[k] ? '<img alt="" src="' + MQ.svgUrl(MQ.ORNAMENTOS[k]) + '">' : k === "imagen" && f.sepImagen ? '<img alt="" style="object-fit:contain" src="' + f.sepImagen + '">' : "") + t("sep_" + k) + "</button>").join("");
     const sep = '<span class="etiqueta">' + t("sep_tipo") + '</span><div class="mq-orn">' + orn + "</div>" +
       (f.sep === "imagen" ? '<p><button class="btn" id="subir-sep">' + ic("foto") + t("sep_subir") + "</button></p>" : "") +
-      (f.sep !== "asteriscos" ? rejilla((f.sep === "imagen" ? selector("sepOrient", t("sep_orient"), [["h", t("horizontal")], ["v", t("vertical")]]) : "") + campoNum("sepTam", t("sep_tam"), 0.5, 2, 60)) : "") + '<p class="peq suave">' + t("sep_ayuda") + "</p>";
+      (f.sep !== "asteriscos" && f.sep !== "tres" ? rejilla((f.sep === "imagen" ? selector("sepOrient", t("sep_orient"), [["h", t("horizontal")], ["v", t("vertical")]]) : "") + campoNum("sepTam", t("sep_tam"), 0.5, 2, 60)) : "") + '<p class="peq suave">' + t("sep_ayuda") + "</p>";
     const partes = ["cortesia", "mediaPortada", "portada", "interior", "indice", "apendice", "cortesiaFinal"].map(k => casilla(k, t("p_" + (k === "mediaPortada" ? "media" : k)))).join("") +
       casilla("capImpar", t("cap_impar")) + casilla("folio", t("folio")) + rejilla(selector("numeros", t("numeros"), [["centro", t("centro")], ["exterior", t("exterior")]]));
     const limpieza = casilla("limpiar", t("l_limpiar")) + casilla("tipografia", t("l_tipo")) + casilla("hp", t("l_hp")) +
@@ -373,9 +373,10 @@
     const plantillas = '<div class="fila"><input id="pl-nombre" aria-label="' + t("plantilla_nombre") + '" placeholder="' + t("plantilla_nombre") + '" style="max-width:18rem"><button class="btn" id="pl-guardar">' + t("guardar_plantilla") + "</button></div>" +
       (pls.length ? pls.map(p => '<p class="entre"><span>' + esc(p.nombre) + '</span><span class="fila"><button class="btn chico" data-pl-aplicar="' + p.id + '">' + t("aplicar") + '</button><button class="btn chico icono" data-pl-borrar="' + p.id + '" aria-label="' + t("eliminar") + '">' + ic("basura") + "</button></span></p>").join("") : '<p class="suave">' + t("sin_plantillas") + "</p>") +
       '<p><button class="btn chico" id="restablecer">' + t("restablecer") + "</button></p>";
+    const estilo = '<div class="mq-estilos">' + ["moderno", "clasico"].map(k => '<button type="button" class="btn mq-estilo" data-estilo="' + k + '" aria-pressed="' + ((f.estilo || "moderno") === k) + '"><b>' + t("estilo_" + k) + '</b><span class="peq">' + t("estilo_" + k + "_d") + "</span></button>").join("") + "</div>";
     const ab = abiertos;
-    return '<form id="formato" onsubmit="return false">' + grupo(t("g_pagina"), pagina, ab.has(0)) + grupo(t("g_texto"), texto, ab.has(1)) + grupo(t("g_fuentes"), fuentes, ab.has(2)) + grupo(t("g_capital"), capital, ab.has(3)) +
-      grupo(t("g_notas"), notas, ab.has(4)) + grupo(t("g_sep"), sep, ab.has(5)) + grupo(t("g_partes"), partes, ab.has(6)) + grupo(t("g_limpieza"), limpieza, ab.has(7)) + grupo(t("g_plantillas"), plantillas, ab.has(8)) + "</form>";
+    return '<form id="formato" onsubmit="return false">' + grupo(t("g_estilo"), estilo, ab.has(0)) + grupo(t("g_pagina"), pagina, ab.has(1)) + grupo(t("g_texto"), texto, ab.has(2)) + grupo(t("g_fuentes"), fuentes, ab.has(3)) + grupo(t("g_capital"), capital, ab.has(4)) +
+      grupo(t("g_notas"), notas, ab.has(5)) + grupo(t("g_sep"), sep, ab.has(6)) + grupo(t("g_partes"), partes, ab.has(7)) + grupo(t("g_limpieza"), limpieza, ab.has(8)) + grupo(t("g_plantillas"), plantillas, ab.has(9)) + "</form>";
   }
   const abiertos = new Set([0]);
   function montarFormato(c) {
@@ -390,6 +391,13 @@
       if (k === "tamano" && MQ.TAMANOS[v]) { P.formato.ancho = MQ.TAMANOS[v][0]; P.formato.alto = MQ.TAMANOS[v][1]; }
       guardarPronto();
       if (i.hasAttribute("data-re") || k === "tamano") rehacer();
+    });
+    form.querySelectorAll("[data-estilo]").forEach(b => b.onclick = () => {
+      const nuevo = b.dataset.estilo, f = P.formato; if ((f.estilo || "moderno") === nuevo) return;
+      const claves = Object.keys(MQ.ESTILO_CLASICO);
+      if (nuevo === "clasico") { f.previoModerno = {}; claves.forEach(k => f.previoModerno[k] = f[k]); Object.assign(f, MQ.ESTILO_CLASICO); }
+      else { const pr = f.previoModerno || {}; claves.forEach(k => f[k] = k in pr ? pr[k] : MQ.FORMATO_BASE[k]); delete f.previoModerno; }
+      f.estilo = nuevo; guardarPronto(); K.toast(t(nuevo === "clasico" ? "estilo_aplicado" : "estilo_vuelto")); rehacer();
     });
     form.querySelectorAll("[data-sep]").forEach(b => b.onclick = async () => { P.formato.sep = b.dataset.sep; if (b.dataset.sep === "imagen" && !P.formato.sepImagen) await subirSeparador(); guardarPronto(); rehacer(); });
     const ss = form.querySelector("#subir-sep"); if (ss) ss.onclick = async () => { await subirSeparador(); rehacer(); };
@@ -514,7 +522,7 @@
     return MQ.docx(lib, d.formato, { sep, avisoIndice: t("docx_aviso_indice") });
   }
   async function separadorPNG(f) {
-    if (f.sep === "asteriscos") return null;
+    if (f.sep === "asteriscos" || f.sep === "tres") return null;
     const src = f.sep === "imagen" && f.sepImagen ? f.sepImagen : MQ.svgUrl(MQ.ORNAMENTOS[f.sep] || MQ.ORNAMENTOS.rombos);
     try {
       const img = await cargarImg(src), w0 = img.naturalWidth || 120, h0 = img.naturalHeight || 20, ratio = w0 / h0;

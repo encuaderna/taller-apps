@@ -12,6 +12,7 @@
     times: { nombre: "Times New Roman", css: '"Times New Roman", Times, serif', docx: "Times New Roman" },
     atk: { nombre: "Atkinson Hyperlegible", css: "Atkinson, sans-serif", docx: "Atkinson Hyperlegible" },
     dis: { nombre: "OpenDyslexic", css: "OpenDyslexic, sans-serif", docx: "OpenDyslexic" },
+    sabon: { nombre: "Sabon (si la tienes instalada)", css: '"Sabon Next LT", "Sabon LT", Sabon, "EB Garamond", Garamond, serif', docx: "Sabon Next LT" },
     sans: { nombre: "Arial / Helvetica", css: "Arial, Helvetica, sans-serif", docx: "Arial" }
   };
   let subidas = []; // [{id, nombre}]
@@ -24,9 +25,18 @@
 
   /* Etiquetas del libro según su idioma (no el de la interfaz) */
   const LB = {
-    es: { indice: "Índice", notas: "Notas", notaAutor: "Nota del autor:", fandom: "Fandom", relaciones: "Relaciones", personajes: "Personajes", resumen: "Resumen", enlace: "Enlace original", notasObra: "Notas de la obra", inicio: "Al inicio del capítulo", fin: "Al final del capítulo" },
-    en: { indice: "Contents", notas: "Notes", notaAutor: "Author’s note:", fandom: "Fandom", relaciones: "Relationships", personajes: "Characters", resumen: "Summary", enlace: "Original link", notasObra: "Work notes", inicio: "At the beginning of the chapter", fin: "At the end of the chapter" },
-    pt: { indice: "Sumário", notas: "Notas", notaAutor: "Nota do autor:", fandom: "Fandom", relaciones: "Relacionamentos", personajes: "Personagens", resumen: "Resumo", enlace: "Link original", notasObra: "Notas da obra", inicio: "No início do capítulo", fin: "No fim do capítulo" }
+    es: { indice: "Índice", notas: "Notas", notaAutor: "Nota del autor:", fandom: "Fandom", relaciones: "Relaciones", personajes: "Personajes", resumen: "Resumen", enlace: "Enlace original", notasObra: "Notas de la obra", inicio: "Al inicio del capítulo", fin: "Al final del capítulo",
+      apendice: "Apéndice", notasAutor: "Notas del autor", coleccion: "Notas y resúmenes de la obra original, ordenados por capítulo.", notasIniC: "Notas", notasFinC: "Notas finales",
+      pub1: "Publicado por primera vez en", pub2: "Terminado en", serie: "Serie", basado: "Basado en", relacion: "Relación", clasif: "Clasificación", palabras: "Palabras", visitas: "Visitas", kudos: "Kudos",
+      maquetado: "Maquetado por", encuadernado: "Impreso y encuadernado a mano por", personal: "Solo para uso personal. Prohibida su venta." },
+    en: { indice: "Contents", notas: "Notes", notaAutor: "Author’s note:", fandom: "Fandom", relaciones: "Relationships", personajes: "Characters", resumen: "Summary", enlace: "Original link", notasObra: "Work notes", inicio: "At the beginning of the chapter", fin: "At the end of the chapter",
+      apendice: "Appendix", notasAutor: "Author’s Notes", coleccion: "A collection of notes and summaries from the original work, by chapter.", notasIniC: "Notes", notasFinC: "End Notes",
+      pub1: "First published in", pub2: "Completed in", serie: "Series", basado: "Based on", relacion: "Relationship", clasif: "Rating", palabras: "Words", visitas: "Hits", kudos: "Kudos",
+      maquetado: "Typeset by", encuadernado: "Printed and handbound by", personal: "For personal use only. Not for resale." },
+    pt: { indice: "Sumário", notas: "Notas", notaAutor: "Nota do autor:", fandom: "Fandom", relaciones: "Relacionamentos", personajes: "Personagens", resumen: "Resumo", enlace: "Link original", notasObra: "Notas da obra", inicio: "No início do capítulo", fin: "No fim do capítulo",
+      apendice: "Apêndice", notasAutor: "Notas do autor", coleccion: "Notas e resumos da obra original, organizados por capítulo.", notasIniC: "Notas", notasFinC: "Notas finais",
+      pub1: "Publicado pela primeira vez em", pub2: "Concluído em", serie: "Série", basado: "Baseado em", relacion: "Relacionamento", clasif: "Classificação", palabras: "Palavras", visitas: "Visitas", kudos: "Kudos",
+      maquetado: "Diagramado por", encuadernado: "Impresso e encadernado à mão por", personal: "Somente para uso pessoal. Proibida a venda." }
   };
 
   /* Ornamentos para separar escenas (dibujos propios, SVG) */
@@ -49,8 +59,36 @@
     sep: "rombos", sepImagen: "", sepOrient: "h", sepTam: 22,
     cortesia: true, mediaPortada: true, portada: true, interior: true, indice: true, apendice: true, cortesiaFinal: true,
     numeros: "centro", folio: true, capImpar: true, papel: "blanco", multiplo: 0,
-    limpiar: true, tipografia: true, hp: false, terminos: "", idiomaLibro: "es"
+    limpiar: true, tipografia: true, hp: false, terminos: "", idiomaLibro: "es", estilo: "moderno"
   };
+  /* Estilo clásico de encuadernación: valores que cambia al elegirlo (el resto queda como está) */
+  const ESTILO_CLASICO = {
+    mSup: 12.7, mInf: 17.8, mInt: 28, mExt: 12.7,
+    cuerpo: 10.5, interlinea: 1.15, sangria: 5.1, justificar: true,
+    fCuerpo: "sabon", fTitulos: "sabon", fCapitulos: "sabon", fNotas: "sabon", fFolio: "sabon",
+    notas: "apendice", sep: "tres", cortesia: false, mediaPortada: true, portada: true, interior: true, indice: false, apendice: true, cortesiaFinal: false,
+    numeros: "centro", folio: false, capImpar: false
+  };
+  const romano = n => { let r = "", x = n; [[1000, "m"], [900, "cm"], [500, "d"], [400, "cd"], [100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]].forEach(([v, l]) => { while (x >= v) { r += l; x -= v; } }); return r; };
+  /* Líneas de la página de publicación (estilo clásico) */
+  function lineasPublicacion(meta, lb, f) {
+    const L = [];
+    if (meta.anio) L.push(lb.pub1 + " " + meta.anio + (meta.completado && meta.completado !== meta.anio ? ". " + lb.pub2 + " " + meta.completado : ""));
+    if (meta.serie) L.push(lb.serie + ": " + meta.serie);
+    L.push("");
+    if (meta.fandom) L.push(lb.basado + " " + meta.fandom);
+    if (meta.relaciones) L.push(lb.relacion + ": " + meta.relaciones);
+    if (meta.clasificacion) L.push(lb.clasif + ": " + meta.clasificacion);
+    const st = [[lb.palabras, meta.palabrasOrig], [lb.visitas, meta.visitas], [lb.kudos, meta.kudos]].filter(([, v]) => v).map(([k, v]) => k + ": " + v);
+    if (st.length) L.push(st.join(" · "));
+    L.push("");
+    if (meta.enlace) L.push(meta.enlace);
+    if (meta.maquetado) L.push(lb.maquetado + " " + meta.maquetado);
+    if (meta.encuadernado) L.push(lb.encuadernado + " " + meta.encuadernado);
+    L.push("", lb.personal);
+    while (L.length && !L[0]) L.shift();
+    return L.filter((x, i) => x || (i > 0 && L[i - 1]));
+  }
 
   /* ---------- HTML de párrafos ---------- */
   function runsHTML(runs) {
@@ -80,10 +118,11 @@
     };
     return Object.entries(v).map(([k, x]) => k + ":" + String(x).replace(/"/g, "'")).join(";");
   }
-  const claseLibro = f => "mq-libro" + (f.papel === "crema" ? " mq-crema" : "");
+  const claseLibro = f => "mq-libro" + (f.papel === "crema" ? " mq-crema" : "") + (f.estilo === "clasico" ? " mq-clasico" : "");
 
   function separadorHTML(f) {
     if (f.sep === "asteriscos") return '<p class="mq-sep">*&#8195;*&#8195;*</p>';
+    if (f.sep === "tres") return '<p class="mq-sep">***</p>';
     const src = f.sep === "imagen" && f.sepImagen ? f.sepImagen : svgUrl(ORNAMENTOS[f.sep] || ORNAMENTOS.rombos);
     return '<p class="mq-sep"><img src="' + src + '" alt=""></p>';
   }
@@ -101,8 +140,9 @@
     const caja = host.querySelector("#mq-medidor");
     const desborda = () => caja.scrollHeight > caja.clientHeight + 0.5;
     const paginas = []; let actual = [];
-    let tipoActual = "cuerpo", cabActual = true;
-    const cerrar = (forzar) => { if (actual.length || forzar) paginas.push({ html: actual.join(""), tipo: tipoActual, cab: cabActual }); actual = []; caja.innerHTML = ""; cabActual = true; };
+    let tipoActual = "cuerpo", cabActual = true, centrarActual = false;
+    const cl = f.estilo === "clasico";
+    const cerrar = (forzar) => { if (actual.length || forzar) paginas.push({ html: actual.join(""), tipo: tipoActual, cab: cabActual, centrar: centrarActual }); actual = []; caja.innerHTML = ""; cabActual = true; };
     const blanca = () => paginas.push({ html: "", tipo: "blanco", cab: false });
     const aRecto = () => { if (paginas.length % 2 === 1) blanca(); };
     let ultimoRespiro = performance.now(), hechos = 0, totalBloques = libro.capitulos.reduce((s, c) => s + c.bloques.length, 0) || 1;
@@ -160,6 +200,22 @@
 
     try {
       /* Páginas preliminares */
+      const conTitulo = libro.capitulos.filter(c => c.titulo || c.etiqueta);
+      const hayApendice = f.apendice && f.notas === "apendice" && (libro.capitulos.some(c => c.notasIni.length || c.notasFin.length || c.resumen.length) || meta.notasObra);
+      if (cl) {
+        // Estilo clásico: anteportada, portada, publicación, cita; el capítulo 1 empieza en página impar
+        if (f.cortesia) { blanca(); blanca(); }
+        if (f.mediaPortada) { aRecto(); pagUnica('<div class="mq-c-media">' + esc(meta.titulo || "") + "</div>"); }
+        if (f.portada) { aRecto(); pagUnica('<div class="mq-c-portada"><div class="mq-c-tit">' + esc(meta.titulo || "") + "</div>" + (meta.subtitulo ? '<div class="mq-c-subt">' + esc(meta.subtitulo) + "</div>" : "") + '<div class="mq-c-aut">' + esc(meta.autor || "") + "</div></div>"); }
+        if (f.interior) {
+          if (paginas.length % 2 === 0) blanca(); // la publicación va al dorso de la portada
+          tipoActual = "front"; cabActual = false; centrarActual = true;
+          lineasPublicacion(meta, lb, f).forEach(l => agregarFijo(l ? '<p class="mq-c-pub">' + esc(l) + "</p>" : '<p class="mq-c-pub">&nbsp;</p>'));
+          if (meta.resumen) { agregarFijo('<p class="mq-c-pub">&nbsp;</p>'); agregarFijo('<p class="mq-c-pub">***</p>'); agregarFijo('<p class="mq-c-pub">&nbsp;</p>'); String(meta.resumen).split(/\n\n+/).forEach(x => agregarParrafo([{ t: x, i: false, b: false }], "mq-c-pub")); }
+          cerrar(); centrarActual = false;
+        }
+        if (meta.cita) { aRecto(); pagUnica('<div class="mq-c-cita">' + String(meta.cita).split(/\n+/).map(esc).join("<br>") + "</div>"); }
+      } else {
       if (f.cortesia) { blanca(); blanca(); }
       if (f.mediaPortada) { aRecto(); pagUnica('<div class="mq-media">' + esc(meta.titulo || "") + "</div>"); }
       if (f.portada) {
@@ -180,14 +236,13 @@
           cerrar();
         }
       }
-      const conTitulo = libro.capitulos.filter(c => c.titulo || c.etiqueta);
-      const hayApendice = f.apendice && f.notas === "apendice" && (libro.capitulos.some(c => c.notasIni.length || c.notasFin.length || c.resumen.length) || meta.notasObra);
       if (f.indice && (conTitulo.length > 1 || hayApendice)) {
         aRecto(); tipoActual = "toc"; cabActual = false;
         agregarFijo('<div class="mq-toc-tit">' + esc(lb.indice) + "</div>");
         libro.capitulos.forEach((c, i) => { if (c.titulo || c.etiqueta) agregarFijo('<p class="mq-toc"><span class="mq-toc-n">' + esc([c.etiqueta, c.titulo].filter(Boolean).join(". ")) + '</span><span class="mq-toc-p">{{P' + i + "}}</span></p>"); });
         if (hayApendice) agregarFijo('<p class="mq-toc"><span class="mq-toc-n">' + esc(lb.notas) + '</span><span class="mq-toc-p">{{PA}}</span></p>');
         cerrar();
+      }
       }
 
       /* Capítulos */
@@ -196,9 +251,10 @@
       for (let ci = 0; ci < libro.capitulos.length; ci++) {
         const c = libro.capitulos[ci];
         if (actual.length) cerrar();
-        if (f.capImpar) aRecto();
+        if (f.capImpar || (cl && ci === 0)) aRecto();
         inicio[ci] = paginas.length; cabActual = false;
-        if (c.titulo || c.etiqueta) agregarFijo('<div class="mq-cap-cab">' + (c.etiqueta ? '<div class="mq-cap-et">' + esc(c.etiqueta) + "</div>" : "") + (c.titulo ? '<div class="mq-cap-tit">' + esc(c.titulo) + "</div>" : "") + "</div>");
+        if (cl) agregarFijo('<div class="mq-c-cap">' + (esc([c.etiqueta, c.titulo].filter(Boolean).join(": ")) || "&nbsp;") + "</div>");
+        else if (c.titulo || c.etiqueta) agregarFijo('<div class="mq-cap-cab">' + (c.etiqueta ? '<div class="mq-cap-et">' + esc(c.etiqueta) + "</div>" : "") + (c.titulo ? '<div class="mq-cap-tit">' + esc(c.titulo) + "</div>" : "") + "</div>");
         else agregarFijo('<div class="mq-cap-cab mq-sin-tit"></div>');
         if (f.notas === "capitulo") { if (c.resumen.length) notaBloques(c.resumen, lb.resumen); if (c.notasIni.length) notaBloques(c.notasIni); }
         let primero = true;
@@ -211,8 +267,19 @@
         cerrar();
       }
       /* Apéndice de notas */
-      let inicioAp = -1;
-      if (hayApendice) {
+      let inicioAp = -1, inicioApTit = -1;
+      if (hayApendice && cl) {
+        aRecto(); inicioApTit = paginas.length; pagUnica('<div class="mq-c-media">' + esc(lb.apendice) + "</div>"); blanca();
+        inicioAp = paginas.length; cabActual = false;
+        agregarFijo('<div class="mq-c-cap">' + esc(lb.notasAutor) + "</div>"); agregarFijo('<p class="mq-c-sub">' + esc(lb.coleccion) + "</p>");
+        if (meta.notasObra) { agregarFijo('<p class="mq-c-ap-tit">' + esc(lb.notasObra) + "</p>"); String(meta.notasObra).split(/\n\n+/).forEach(p => agregarParrafo([{ t: p, i: false, b: false }], "mq-c-ap-p")); }
+        libro.capitulos.forEach(c => {
+          if (!(c.notasIni.length || c.notasFin.length || c.resumen.length)) return;
+          agregarFijo('<p class="mq-c-ap-tit">' + esc([c.etiqueta, c.titulo].filter(Boolean).join(": ")) + "</p>");
+          [[c.resumen, lb.resumen], [c.notasIni, lb.notasIniC], [c.notasFin, lb.notasFinC]].forEach(([l, et]) => { if (!l.length) return; agregarFijo('<p class="mq-c-ap-sub">' + esc(et) + "</p>"); l.forEach(r => agregarParrafo(r, "mq-c-ap-p")); });
+        });
+        cerrar();
+      } else if (hayApendice) {
         if (f.capImpar) aRecto();
         inicioAp = paginas.length; cabActual = false;
         agregarFijo('<div class="mq-cap-cab"><div class="mq-cap-tit">' + esc(lb.notas) + "</div></div>");
@@ -227,14 +294,16 @@
         cerrar();
       }
       if (f.cortesiaFinal) { if (paginas.length % 2 === 1) blanca(); blanca(); blanca(); }
+      if (cl && paginas.length % 2 === 1) blanca();
       const relleno = +f.multiplo || 0;
       if (relleno > 1) while (paginas.length % relleno) blanca();
 
       /* Números del índice */
-      const num = i => String(i + 1);
+      const num = i => cl ? (inicioAp >= 0 && i >= inicioAp ? romano(i - inicioAp + 1) : String(i - (inicio[0] || 0) + 1)) : String(i + 1);
+      if (cl) paginas.forEach((p, i) => { if (i >= (inicio[0] || 0) && i !== inicioApTit) p.num = num(i); });
       paginas.forEach(p => { if (p.tipo === "toc") p.html = p.html.replace(/\{\{P(\d+)\}\}/g, (m, i) => inicio[+i] != null ? num(inicio[+i]) : "").replace("{{PA}}", inicioAp >= 0 ? num(inicioAp) : ""); });
       if (op.progreso) op.progreso(1);
-      return { paginas, inicio, inicioAp, total: paginas.length };
+      return { paginas, inicio, inicioAp, inicioApTit, total: paginas.length };
     } finally { host.remove(); }
   }
 
@@ -243,8 +312,8 @@
     const n = idx + 1, recto = n % 2 === 1;
     const conNum = p.tipo === "cuerpo";
     const cab = f.folio && p.tipo === "cuerpo" && p.cab ? '<div class="mq-cab">' + esc(recto ? (meta.titulo || "") : (meta.autor || "")) + "</div>" : "";
-    const pie = conNum ? '<div class="mq-pie ' + (f.numeros === "exterior" ? (recto ? "der" : "izq") : "") + '">' + n + "</div>" : "";
-    const cuerpo = p.fija ? '<div class="mq-cont mq-fija">' + p.html + "</div>" : '<div class="mq-cont mq-texto">' + p.html + "</div>";
+    const pie = conNum ? '<div class="mq-pie ' + (f.numeros === "exterior" ? (recto ? "der" : "izq") : "") + '">' + (p.num || n) + "</div>" : "";
+    const cuerpo = p.fija ? '<div class="mq-cont mq-fija">' + p.html + "</div>" : '<div class="mq-cont mq-texto' + (p.centrar ? " mq-centrar" : "") + '">' + p.html + "</div>";
     return '<div class="mq-pagina ' + (recto ? "recto" : "verso") + " mq-t-" + p.tipo + '" data-n="' + n + '">' + cab + cuerpo + pie + "</div>";
   }
 
@@ -272,6 +341,6 @@
     return Math.ceil(palabras / (palPorLinea * lineas * 0.93));
   }
 
-  Object.assign(MQ, { FUENTES, fuente, LB, ORNAMENTOS, svgUrl, TAMANOS, FORMATO_BASE, paginar, paginaHTML, imprimir, estimarPaginas, estiloLibro, claseLibro, runsHTML,
+  Object.assign(MQ, { FUENTES, fuente, LB, ORNAMENTOS, svgUrl, TAMANOS, FORMATO_BASE, ESTILO_CLASICO, romano, lineasPublicacion, paginar, paginaHTML, imprimir, estimarPaginas, estiloLibro, claseLibro, runsHTML,
     setSubidas(l) { subidas = l || []; } });
 })();
