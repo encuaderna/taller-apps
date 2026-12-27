@@ -24,7 +24,7 @@
   const SERIE = /^(?:«\s*previous work\s*)?part\s+\d+\s+of\s/i; // «Part 2 of …» de una serie, no un capítulo
   const esCap = l => CAP.test(l) && !SERIE.test(l);
   const IMG = /^\[(?:imagen|image|imagem)\s*:\s*([\w-]+)\s*\]$/i; // marca de imagen insertada desde la app
-  const SEP = /^(?:(?:\*\s*)+|(?:[-–—]\s*)+|(?:~\s*)+|\.{1,3}|…|\.::\.|✶|(?:=\s*){3,}|(?:_\s*){3,}|(?:·\s*){3,}|(?:•\s*){3,}|(?:#\s*){3,}|—{2,}|o0o|oOo|0o0|xXx|xxx|⁂|❦|§)$/i;
+  const SEP = /^(?:(?:\*\s*)+|(?:[-–—]\s*)+|(?:~\s*)+|\.{1,3}|…|\.::\.|✶|(?:=\s*){3,}|(?:_\s*){3,}|(?:·\s*){3,}|(?:•\s*){3,}|(?:#\s*){3,}|—{2,}|o0o|oOo|0o0|xXx|xxx|⁂|❦|§|(?=[^\p{L}\p{N}]*[*~=+#•·◇◆♦❖✧✦☆★♥♡❤°'’])[^\p{L}\p{N}"“”«»()¿?¡!,;:]{3,40})$/iu;
 
   function canonUrl(s) {
     return String(s || "").replace(/(?:https?:\/\/)?(?:www\.)?archiveofourown\.org\/works\/(\d+)(?:\/chapters\/(\d+))?[^\s)]*/gi, (m, w, c) => "https://archiveofourown.org/works/" + w + (c ? "/chapters/" + c : ""));
@@ -236,6 +236,13 @@
     if (typeof DOMParser === "undefined") return "";
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("script,style,noscript,template,head").forEach(n => n.remove());
+    // Une cursivas o negritas pegadas entre sí (<b>a</b><b>b</b> → <b>ab</b>), que algunos editores dejan partidas
+    const igual = (a, b) => { const g = x => ({ EM: "I", STRONG: "B" }[x.tagName] || x.tagName); return g(a) === g(b); };
+    doc.querySelectorAll("i,em,b,strong").forEach(n => {
+      if (!n.parentNode) return;
+      let sig = n.nextSibling;
+      while (sig && sig.nodeType === 1 && /^(I|EM|B|STRONG)$/.test(sig.tagName) && igual(n, sig)) { while (sig.firstChild) n.appendChild(sig.firstChild); const x = sig.nextSibling; sig.remove(); sig = x; }
+    });
     const bloque = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE|SECTION|ARTICLE|TR|DD|DT|PRE|UL|OL|TABLE|HEADER|FOOTER)$/;
     const envolver = (txt, m) => { const x = txt.match(/^(\s*)([\s\S]*?)(\s*)$/); return x[2] ? x[1] + m + x[2] + m + x[3] : txt; };
     function rec(n, est) {
