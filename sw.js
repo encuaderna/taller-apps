@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión 023559958b */
-const CACHE = "taller-apps-023559958b";
+/* Generado por herramientas/armar_sw.py. Versión a1b60a79c1 */
+const CACHE = "taller-apps-a1b60a79c1";
 const ARCHIVOS = ["./",
   "./cajalibro/app.js",
   "./cajalibro/cajalibro.css",
@@ -37,11 +37,14 @@ const ARCHIVOS = ["./",
   "./maqueteo/icon.svg",
   "./maqueteo/impo.js",
   "./maqueteo/imponer.js",
+  "./maqueteo/importar.js",
   "./maqueteo/index.html",
   "./maqueteo/libro.css",
   "./maqueteo/manifest.webmanifest",
   "./maqueteo/paginar.js",
   "./maqueteo/procesar.js",
+  "./maqueteo/vendor/pdfjs/pdf.min.mjs",
+  "./maqueteo/vendor/pdfjs/pdf.worker.min.mjs",
   "./puntocruz/app.js",
   "./puntocruz/datos.js",
   "./puntocruz/dmc.js",

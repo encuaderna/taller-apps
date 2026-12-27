@@ -190,7 +190,13 @@
       fx_md: "Markdown (.md)", fx_md_d: "Texto con marcas simples para cursivas y títulos. Útil en Obsidian u otras apps de notas.",
       fx_json: "Proyecto (.json)", fx_json_d: "Copia completa del proyecto para abrirlo en Maqueteo Pro en otro equipo.",
       fx_nota: "Los formatos de pantalla no llevan tus tipografías subidas: usan la letra del lector. Respeta los derechos de autoría y comparte solo con permiso.",
-      fx_hecho: "Archivo descargado.", ir: "Abrir" },
+      fx_hecho: "Archivo descargado.", ir: "Abrir",
+      subir_fic: "Subir archivo", subir_ayuda: "También puedes subir la fic descargada: EPUB, PDF, HTML, MOBI, AZW3 o texto.", leyendo: "Leyendo el archivo…",
+      subir_reemplazar_tit: "¿Reemplazar el texto?", subir_reemplazar: "El texto actual se cambiará por el del archivo. Antes se guarda una copia en el Historial.", reemplazar: "Reemplazar",
+      subir_ok: "Archivo leído: {c} capítulo(s), {p} palabras.", subir_tit: "Archivo leído",
+      av_pdf: "El PDF solo trae el texto de cada página. Revisa en «Revisar» los capítulos, las notas y los párrafos: a veces un párrafo queda partido o unido con otro. Las cursivas se conservan si el PDF usa letra cursiva. No se traen las imágenes ni los separadores de escena dibujados como línea. Si tienes la fic en EPUB o HTML, el resultado es más fiel.",
+      av_mobi: "Del MOBI y AZW3 se traen el texto, las cursivas y las imágenes. Revisa los capítulos en «Revisar».",
+      err_drm: "El archivo tiene protección (DRM) y no se puede leer.", err_huff: "Este MOBI usa una compresión que la app no lee. Descarga la fic en EPUB o AZW3.", err_leer: "No se pudo leer el archivo. Prueba con EPUB o HTML.", err_navegador: "Tu navegador no puede abrir archivos comprimidos. Actualízalo o usa HTML." },
     en: { n_descargar: "Download", glo_tipografia: "You can upload purchased fonts: they stay only on your device.", d_ayuda: "Choose how you want the book. Everything is built on your device, offline.",
       dg_imprimir: "To print", dg_leer: "To read on screen", dg_respaldo: "To keep or move the project",
       fx_pdf: "Book PDF", fx_pdf_d: "Page by page, as in the preview. To print at home or at a print shop.",
@@ -202,7 +208,13 @@
       fx_md: "Markdown (.md)", fx_md_d: "Text with simple marks for italics and headings. Useful in Obsidian or other note apps.",
       fx_json: "Project (.json)", fx_json_d: "Full copy of the project to open in Maqueteo Pro on another device.",
       fx_nota: "Screen formats do not carry your uploaded typefaces: they use the reader’s font. Respect authors’ rights and share only with permission.",
-      fx_hecho: "File downloaded.", ir: "Open" },
+      fx_hecho: "File downloaded.", ir: "Open",
+      subir_fic: "Upload file", subir_ayuda: "You can also upload the downloaded fic: EPUB, PDF, HTML, MOBI, AZW3 or text.", leyendo: "Reading the file…",
+      subir_reemplazar_tit: "Replace the text?", subir_reemplazar: "The current text will be replaced by the file’s. A copy is saved in History first.", reemplazar: "Replace",
+      subir_ok: "File read: {c} chapter(s), {p} words.", subir_tit: "File read",
+      av_pdf: "A PDF only carries the text of each page. Check chapters, notes and paragraphs in “Review”: sometimes a paragraph is split or merged with another. Italics are kept if the PDF uses an italic font. Images and scene breaks drawn as lines are not brought in. If you have the fic as EPUB or HTML, the result is more faithful.",
+      av_mobi: "From MOBI and AZW3 the text, italics and images are brought in. Check the chapters in “Review”.",
+      err_drm: "The file is protected (DRM) and cannot be read.", err_huff: "This MOBI uses a compression the app cannot read. Download the fic as EPUB or AZW3.", err_leer: "The file could not be read. Try EPUB or HTML.", err_navegador: "Your browser cannot open compressed files. Update it or use HTML." },
     pt: { n_descargar: "Baixar", glo_tipografia: "Você pode enviar fontes compradas: ficam só no seu dispositivo.", d_ayuda: "Escolha como quer o livro. Tudo é montado no seu dispositivo, sem internet.",
       dg_imprimir: "Para imprimir", dg_leer: "Para ler na tela", dg_respaldo: "Para guardar ou levar o projeto",
       fx_pdf: "PDF do livro", fx_pdf_d: "Página por página, igual à prévia. Para imprimir em casa ou numa gráfica.",
@@ -214,7 +226,13 @@
       fx_md: "Markdown (.md)", fx_md_d: "Texto com marcas simples para itálico e títulos. Útil no Obsidian ou outros apps de notas.",
       fx_json: "Projeto (.json)", fx_json_d: "Cópia completa do projeto para abrir no Maqueteo Pro em outro aparelho.",
       fx_nota: "Os formatos de tela não levam suas fontes enviadas: usam a letra do leitor. Respeite os direitos autorais e compartilhe só com permissão.",
-      fx_hecho: "Arquivo baixado.", ir: "Abrir" }
+      fx_hecho: "Arquivo baixado.", ir: "Abrir",
+      subir_fic: "Enviar arquivo", subir_ayuda: "Você também pode enviar a fic baixada: EPUB, PDF, HTML, MOBI, AZW3 ou texto.", leyendo: "Lendo o arquivo…",
+      subir_reemplazar_tit: "Substituir o texto?", subir_reemplazar: "O texto atual será trocado pelo do arquivo. Antes, uma cópia é salva no Histórico.", reemplazar: "Substituir",
+      subir_ok: "Arquivo lido: {c} capítulo(s), {p} palavras.", subir_tit: "Arquivo lido",
+      av_pdf: "O PDF traz só o texto de cada página. Confira em «Revisar» os capítulos, as notas e os parágrafos: às vezes um parágrafo fica partido ou junto com outro. O itálico se mantém se o PDF usar fonte itálica. Não vêm as imagens nem os separadores de cena desenhados como linha. Se tiver a fic em EPUB ou HTML, o resultado é mais fiel.",
+      av_mobi: "Do MOBI e AZW3 vêm o texto, o itálico e as imagens. Confira os capítulos em «Revisar».",
+      err_drm: "O arquivo tem proteção (DRM) e não pode ser lido.", err_huff: "Este MOBI usa uma compressão que o app não lê. Baixe a fic em EPUB ou AZW3.", err_leer: "Não foi possível ler o arquivo. Tente EPUB ou HTML.", err_navegador: "Seu navegador não abre arquivos compactados. Atualize-o ou use HTML." }
   };
   Object.keys(TX).forEach(l => Object.assign(TX[l], (window.MQImponer || { TXI: {} }).TXI[l] || {}, TXD[l]));
   /* ---------- Datos ---------- */
@@ -331,8 +349,8 @@
     const tabs = ["texto", "detalles", "formato"].map(k => '<button class="btn chico" role="tab" aria-selected="' + (pestana === k) + '" aria-pressed="' + (pestana === k) + '" data-tab="' + k + '">' + t("tab_" + k) + "</button>").join("");
     let cuerpo = "";
     if (pestana === "texto") cuerpo =
-      '<section class="tarjeta"><label for="tx">' + t("texto") + '<span class="ayuda">' + t("instr") + " " + t("instr2") + '</span></label><textarea id="tx" class="mq-editor" spellcheck="false">' + esc(P.texto) + "</textarea>" +
-      '<div class="mq-stats" id="stats" aria-live="polite">' + statsHTML() + '</div><p class="fila"><a class="btn primario" href="#/vista">' + ic("ojo") + t("n_vista") + '</a><button class="btn peligro" id="limpiar">' + ic("basura") + t("limpiar") + '</button><button class="btn" id="atajos">' + t("atajos") + "</button></p></section>" +
+      '<section class="tarjeta"><label for="tx">' + t("texto") + '<span class="ayuda">' + t("instr") + " " + t("instr2") + " " + t("subir_ayuda") + '</span></label><textarea id="tx" class="mq-editor" spellcheck="false">' + esc(P.texto) + "</textarea>" +
+      '<div class="mq-stats" id="stats" aria-live="polite">' + statsHTML() + '</div><p class="fila"><a class="btn primario" href="#/vista">' + ic("ojo") + t("n_vista") + '</a><button class="btn" id="subir-fic">' + ic("subir") + t("subir_fic") + '</button><button class="btn peligro" id="limpiar">' + ic("basura") + t("limpiar") + '</button><button class="btn" id="atajos">' + t("atajos") + "</button></p></section>" +
       imagenesHTML() +
       '<section class="tarjeta"><label for="notas">' + t("notas_rapidas") + '<span class="ayuda">' + t("notas_ayuda") + '</span></label><textarea id="notas" rows="4">' + esc(P.notas || "") + "</textarea></section>";
     else if (pestana === "detalles") {
@@ -360,6 +378,7 @@
             tx.setRangeText(txt, tx.selectionStart, tx.selectionEnd, "end");
             P.texto = tx.value; guardarPronto(); refrescar(); K.toast(t("pegado_formato"));
           });
+          c.querySelector("#subir-fic").onclick = () => subirFic();
           c.querySelector("#limpiar").onclick = async () => {
             const ok = await K.dialogo({ titulo: t("limpiar_tit"), html: "<p>" + esc(t("limpiar_msg")) + "</p>", botones: [{ texto: t("cancelar"), valor: false }, { texto: t("limpiar"), valor: true, clase: "peligro lleno" }] });
             if (ok !== true) return;
@@ -376,6 +395,32 @@
       }
     };
   }
+  /* ---------- Subir la fic como archivo ---------- */
+  async function subirFic() {
+    const a = await K.leerArchivo(".epub,.pdf,.html,.htm,.xhtml,.mobi,.azw3,.azw,.prc,.txt,.md"); if (!a) return;
+    if (P.texto.trim()) {
+      const ok = await K.dialogo({ titulo: t("subir_reemplazar_tit"), html: "<p>" + esc(t("subir_reemplazar")) + "</p>", botones: [{ texto: t("cancelar"), valor: false }, { texto: t("reemplazar"), valor: true, clase: "primario" }] });
+      if (ok !== true) return;
+      pendiente = true; await guardarYa(); await guardarVersion("manual", true);
+    }
+    K.toast(t("leyendo"));
+    const nuevas = {};
+    const imagen = async (bytes) => { try { const im = await cargarImagenLibro(new Blob([bytes])), id = K.uid().slice(-6); nuevas[id] = Object.assign(im, { titulo: "", desc: "", ancho: 100 }); return id; } catch (e) { return null; } };
+    let r;
+    try { r = await MQ.abrirArchivo(a, imagen); }
+    catch (e) { console.error(e); K.toast(t({ drm: "err_drm", huff: "err_huff", "sin-descompresion": "err_navegador" }[e.message] || "err_leer")); return; }
+    const marca = { en: "image", pt: "imagem" }[K.lang] || "imagen";
+    P.texto = r.texto.replace(/\[imagen: ([\w-]+)\]/g, "[" + marca + ": $1]");
+    Object.assign(P.imagenes, nuevas);
+    P.meta = {}; P.vista = false; P.exportado = false; cacheProc = null; cachePag = null;
+    autodetectar(true);
+    pendiente = true; await guardarYa(); K.render();
+    const st = procesado().stats;
+    const avisos = r.avisos.map(k => "<p>" + esc(t("av_" + k)) + "</p>").join("");
+    if (avisos) K.dialogo({ titulo: t("subir_tit"), html: "<p><b>" + esc(t("subir_ok", { c: st.capitulos, p: st.palabras.toLocaleString() })) + "</b></p>" + avisos, botones: [{ texto: t("cerrar"), valor: true, clase: "primario" }] });
+    else K.toast(t("subir_ok", { c: st.capitulos, p: st.palabras.toLocaleString() }));
+  }
+
   /* ---------- Imágenes del libro ---------- */
   const MARCA_IMG = id => "[" + ({ en: "image", pt: "imagem" }[K.lang] || "imagen") + ": " + id + "]";
   const usadas = () => { const u = new Set(); (P.texto.match(/^\s*\[(?:imagen|image|imagem)\s*:\s*([\w-]+)\s*\]\s*$/gim) || []).forEach(l => u.add(l.replace(/^\s*\[[^:]+:\s*|\s*\]\s*$/g, ""))); return u; };

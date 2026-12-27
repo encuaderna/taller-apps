@@ -130,7 +130,7 @@
       }
       return out;
     };
-    const primerCap = lineas.findIndex(l => esCap(l.trim()) || MD.test(l.trim()));
+    const primerCap = lineas.findIndex(l => esCap(l.trim()) || MD.test(l.trim()) || /^(chapter text|work text:?)$/i.test(l.trim()));
     if (op.limpiar) {
       const hastaObra = primerCap >= 0 ? primerCap : Math.min(lineas.length, 80);
       const tieneEtiq = lineas.slice(0, hastaObra).some(l => /^(summary|notes)\s*:?$/i.test(l.trim()));
