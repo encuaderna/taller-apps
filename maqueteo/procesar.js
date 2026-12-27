@@ -23,6 +23,7 @@
   const MD = /^#{1,2}\s+(\S.{0,90})$/;
   const SERIE = /^(?:«\s*previous work\s*)?part\s+\d+\s+of\s/i; // «Part 2 of …» de una serie, no un capítulo
   const esCap = l => CAP.test(l) && !SERIE.test(l);
+  const IMG = /^\[(?:imagen|image|imagem)\s*:\s*([\w-]+)\s*\]$/i; // marca de imagen insertada desde la app
   const SEP = /^(?:(?:\*\s*)+|(?:[-–—]\s*)+|(?:~\s*)+|\.{1,3}|…|\.::\.|✶|(?:=\s*){3,}|(?:_\s*){3,}|(?:·\s*){3,}|(?:•\s*){3,}|(?:#\s*){3,}|—{2,}|o0o|oOo|0o0|xXx|xxx|⁂|❦|§)$/i;
 
   function canonUrl(s) {
@@ -188,6 +189,7 @@
       const pars = parrafos(ls);
       const bloques = [];
       for (const p of pars) {
+        const mi = p.trim().match(IMG); if (mi) { bloques.push({ t: "img", id: mi[1] }); continue; }
         if (SEP.test(p.trim())) { bloques.push({ t: "sep" }); if (op.revision) revision.push({ c: ci, orig: p, nuevo: "⁂" }); continue; }
         const nuevo = proc(p);
         palabras += sinMarcas(nuevo).split(/\s+/).filter(Boolean).length;

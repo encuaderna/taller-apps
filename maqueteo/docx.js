@@ -85,6 +85,32 @@
 
     /* Preliminares */
     const conTitulo = libro.capitulos.filter(c => c.titulo || c.etiqueta);
+    const enCap = ["capitulo", "final", "pie"].includes(f.notas), alPie = f.notas === "pie";
+    const imgs = extra.imagenes || {}; let nFig = 0;
+    const hayImgs = f.indiceImg && libro.capitulos.some(c => c.bloques.some(b => b.t === "img" && imgs[b.id] && imgs[b.id].titulo));
+    /* Notas al pie reales de Word */
+    const pies = []; let idPie = 1;
+    const refPie = id => '<w:r><w:rPr><w:rStyle w:val="RefNota"/></w:rPr><w:footnoteReference w:id="' + id + '"/></w:r>';
+    const nuevaNota = partes => {
+      const id = idPie++, ps = [];
+      partes.forEach(([et, lista], k) => lista.forEach((r, j) => ps.push('<w:p><w:pPr><w:pStyle w:val="TextoNota"/></w:pPr>' + (k === 0 && j === 0 ? '<w:r><w:rPr><w:rStyle w:val="RefNota"/></w:rPr><w:footnoteRef/></w:r>' + run(" ") : "") + (j === 0 && et ? run(et + ". ", "<w:i/>") : "") + runs(r) + "</w:p>")));
+      pies.push('<w:footnote w:id="' + id + '">' + ps.join("") + "</w:footnote>"); return id;
+    };
+    const figura = b => {
+      const im = imgs[b.id]; if (!im) return;
+      nFig++; const id = imgId++, cx = emu(im.anchoMm), cy = emu(im.altoMm);
+      cuerpo.push(par("Figura", '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + id + '" name="Imagen ' + id + '" descr="' + x(im.desc || im.titulo || "") + '"/>' +
+        '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="' + id + '" name="' + im.archivo + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="' + im.rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'));
+      if (im.titulo) cuerpo.push(par("Leyenda", run(lb.figura + " ") + '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> SEQ Figura \\* ARABIC </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' + run(String(nFig)) + '<w:r><w:fldChar w:fldCharType="end"/></w:r>' + run(". " + im.titulo)));
+    };
+    const indiceImagenes = () => {
+      if (!hayImgs) return;
+      cuerpo.push(par(cl ? "Capitulo" : "IndiceTitulo", run(lb.indiceImg)));
+      cuerpo.push('<w:p><w:pPr><w:pStyle w:val="Indice"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\h \\z \\c "Figura" </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' +
+        run(extra.avisoIndice || "") + '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>');
+      cerrarSeccion("vacio", true);
+    };
     const hayApendice = f.apendice && f.notas === "apendice" && (libro.capitulos.some(c => c.notasIni.length || c.notasFin.length || c.resumen.length) || meta.notasObra);
     if (cl) {
       if (f.cortesia) { cuerpo.push("<w:p/>"); cerrarSeccion("vacio", false); }
@@ -100,6 +126,7 @@
         if (meta.resumen) { cuerpo.push(par("Publicacion", "")); cuerpo.push(par("Publicacion", run("***"))); cuerpo.push(par("Publicacion", "")); texto(meta.resumen).forEach(r => cuerpo.push(par("Publicacion", runs(r)))); }
         cerrarSeccion("vacio", false, true);
       }
+      if (meta.notasObra && enCap && f.interior) { cuerpo.push(par("ApendiceTitulo", run(lb.notasObra))); texto(meta.notasObra).forEach(r => cuerpo.push(par("Apendice", runs(r)))); cerrarSeccion("vacio", true); }
       if (meta.cita) { String(meta.cita).split(/\n+/).forEach(l => cuerpo.push(par("Cita", run(l)))); cerrarSeccion("vacio", true, true); }
     } else {
     if (f.cortesia) { cuerpo.push("<w:p/>"); cerrarSeccion("vacio", false); }
@@ -113,11 +140,11 @@
     }
     if (f.interior) {
       const campos = [["fandom", lb.fandom], ["relaciones", lb.relaciones], ["personajes", lb.personajes]].filter(([k]) => meta[k]);
-      if (campos.length || meta.resumen || meta.enlace || (meta.notasObra && f.notas === "capitulo")) {
+      if (campos.length || meta.resumen || meta.enlace || (meta.notasObra && enCap)) {
         cuerpo.push(par("InteriorTitulo", run(meta.titulo || "")));
         campos.forEach(([k, et]) => { cuerpo.push(par("InteriorEtiqueta", run(et))); cuerpo.push(par("Interior", run(meta[k]))); });
         if (meta.resumen) { cuerpo.push(par("InteriorEtiqueta", run(lb.resumen))); texto(meta.resumen).forEach(r => cuerpo.push(par("Interior", runs(r)))); }
-        if (meta.notasObra && f.notas === "capitulo") { cuerpo.push(par("InteriorEtiqueta", run(lb.notasObra))); texto(meta.notasObra).forEach(r => cuerpo.push(par("Interior", runs(r)))); }
+        if (meta.notasObra && enCap) { cuerpo.push(par("InteriorEtiqueta", run(lb.notasObra))); texto(meta.notasObra).forEach(r => cuerpo.push(par("Interior", runs(r)))); }
         if (meta.enlace) { cuerpo.push(par("InteriorEtiqueta", run(lb.enlace))); cuerpo.push(par("Interior", run(meta.enlace))); }
         cerrarSeccion("vacio", true);
       }
@@ -129,21 +156,30 @@
       cerrarSeccion("vacio", true);
     }
     }
+    indiceImagenes();
     /* Capítulos */
     libro.capitulos.forEach((c, ci) => {
-      if (cl) cuerpo.push(par("Capitulo", run([c.etiqueta, c.titulo].filter(Boolean).join(": "))));
+      const ini = alPie && (c.resumen.length || c.notasIni.length) ? refPie(nuevaNota([[lb.resumen, c.resumen], [lb.notas, c.notasIni]].filter(([, l]) => l.length))) : "";
+      if (cl) cuerpo.push(par("Capitulo", run([c.etiqueta, c.titulo].filter(Boolean).join(": ")) + ini));
       else if (c.titulo || c.etiqueta) {
-        const contenido = (c.etiqueta ? run(c.etiqueta, "<w:smallCaps/>") : "") + (c.etiqueta && c.titulo ? "<w:r><w:br/></w:r>" : "") + (c.titulo ? run(c.titulo, '<w:sz w:val="' + Math.round(sz * 1.7) + '"/>') : "");
+        const contenido = (c.etiqueta ? run(c.etiqueta, "<w:smallCaps/>") : "") + (c.etiqueta && c.titulo ? "<w:r><w:br/></w:r>" : "") + (c.titulo ? run(c.titulo, '<w:sz w:val="' + Math.round(sz * 1.7) + '"/>') : "") + ini;
         cuerpo.push(par("Capitulo", contenido));
-      } else cuerpo.push(par("Capitulo", ""));
+      } else cuerpo.push(par("Capitulo", ini));
       if (f.notas === "capitulo") { notas(c.resumen); notas(c.notasIni); }
-      let primero = true, capitalHecha = false;
+      let primero = true, capitalHecha = false, ultimo = -1;
       for (const b of c.bloques) {
         if (b.t === "sep") { cuerpo.push(par("Separador", imagenSep())); primero = true; continue; }
+        if (b.t === "img") { figura(b); primero = true; continue; }
         if (primero) { cuerpo.push(primerParrafo(b.runs, f.capital && !capitalHecha)); capitalHecha = true; primero = false; }
         else cuerpo.push(par("Normal", runs(b.runs)));
+        ultimo = cuerpo.length - 1;
       }
-      if (f.notas === "capitulo") notas(c.notasFin);
+      if (alPie && c.notasFin.length) {
+        const ref = refPie(nuevaNota([["", c.notasFin]]));
+        if (ultimo >= 0) cuerpo[ultimo] = cuerpo[ultimo].replace(/<\/w:p>$/, ref + "</w:p>"); else cuerpo.push(par("Normal", ref));
+      }
+      if (f.notas === "final") { notas(c.resumen); notas(c.notasIni); }
+      if (f.notas === "capitulo" || f.notas === "final") notas(c.notasFin);
       cerrarSeccion("libro", f.capImpar || (cl && ci === 0), false, cl && ci === 0 ? '<w:pgNumType w:start="1"/>' : "");
     });
     if (hayApendice && cl) {
@@ -213,6 +249,11 @@
       estC("ApendiceTitulo", "Apéndice título", '<w:keepNext/><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:before="' + linea + '" w:after="60"/>', '<w:smallCaps/>') +
       estC("ApendiceSub", "Apéndice subtítulo", '<w:keepNext/><w:ind w:firstLine="0"/><w:spacing w:before="60"/>', '<w:sz w:val="' + pequeno + '"/>') +
       estC("Apendice", "Apéndice", '<w:jc w:val="' + alin + '"/><w:ind w:firstLine="0"/><w:spacing w:after="80"/>', fnt(F(f.fNotas)) + '<w:sz w:val="' + pequeno + '"/>') +
+      est("TextoNota", "footnote text", '<w:jc w:val="' + alin + '"/><w:ind w:firstLine="0"/><w:spacing w:after="40" w:line="240" w:lineRule="auto"/>', fnt(F(f.fNotas)) + '<w:sz w:val="' + Math.round(sz * 0.8) + '"/>') +
+      '<w:style w:type="character" w:styleId="RefNota"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>' +
+      est("Figura", "Imagen", '<w:keepNext/><w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:before="' + linea + '" w:after="120" w:line="240" w:lineRule="auto"/>') +
+      est("Leyenda", "caption", '<w:jc w:val="center"/><w:ind w:firstLine="0"/><w:spacing w:after="' + linea + '"/>', fnt(F(f.fNotas)) + '<w:i/><w:sz w:val="' + Math.round(sz * 0.85) + '"/>') +
+      est("TablaFiguras", "table of figures", '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' + anchoTxt + '"/></w:tabs><w:jc w:val="left"/><w:ind w:firstLine="0"/><w:spacing w:after="80"/>') +
       est("Cabecera", "Cabecera", '<w:jc w:val="center"/><w:ind w:firstLine="0"/>', fnt(F(f.fFolio)) + '<w:smallCaps/><w:spacing w:val="20"/><w:sz w:val="' + pequeno + '"/>') +
       est("Pie", "Pie", '<w:ind w:firstLine="0"/>', fnt(F(f.fFolio)) + '<w:sz w:val="' + pequeno + '"/>') +
       "</w:styles>";
@@ -227,6 +268,7 @@
         '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
         ["hTit", "hAut", "hVac"].map(n => '<Override PartName="/word/' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>').join("") +
         ["fImp", "fPar", "fVac"].map(n => '<Override PartName="/word/' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>').join("") +
+        (pies.length ? '<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>' : "") + '<Default Extension="jpeg" ContentType="image/jpeg"/>' +
         '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>' },
       { nombre: "_rels/.rels", datos: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>' },
       { nombre: "docProps/core.xml", datos: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + x(meta.titulo) + "</dc:title><dc:creator>" + x(meta.autor) + "</dc:creator></cp:coreProperties>" },
@@ -237,6 +279,8 @@
         '<Relationship Id="rStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
         [["rHTit", "hTit"], ["rHAut", "hAut"], ["rHVac", "hVac"]].map(([i, n]) => '<Relationship Id="' + i + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="' + n + '.xml"/>').join("") +
         [["rFImp", "fImp"], ["rFPar", "fPar"], ["rFVac", "fVac"]].map(([i, n]) => '<Relationship Id="' + i + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="' + n + '.xml"/>').join("") +
+        (pies.length ? '<Relationship Id="rPies" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>' : "") +
+        Object.values(imgs).map(im => '<Relationship Id="' + im.rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + im.archivo + '"/>').join("") +
         (extra.sep ? '<Relationship Id="rImgSep" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/separador.png"/>' : "") + "</Relationships>" },
       { nombre: "word/hTit.xml", datos: hdr(cab(meta.titulo || "")) },
       { nombre: "word/hAut.xml", datos: hdr(cab(meta.autor || "")) },
@@ -246,6 +290,8 @@
       { nombre: "word/fVac.xml", datos: ftr("<w:p/>") }
     ];
     if (extra.sep) archivos.push({ nombre: "word/media/separador.png", datos: extra.sep.png });
+    Object.values(imgs).forEach(im => archivos.push({ nombre: "word/media/" + im.archivo, datos: im.bytes }));
+    if (pies.length) archivos.push({ nombre: "word/footnotes.xml", datos: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:footnotes ' + NS + '><w:footnote w:type="separator" w:id="-1"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:separator/></w:r></w:p></w:footnote><w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>' + pies.join("") + "</w:footnotes>" });
     const b = zip(archivos);
     return new Blob([b], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   }

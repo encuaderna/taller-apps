@@ -32,7 +32,7 @@
       subir_fuente: "Subir tipografía (.ttf, .otf, .woff)", fuente_subida: "Tipografía agregada: {n}.", fuente_grande: "El archivo pesa más de 5 MB.", fuente_mala: "No se pudo leer la tipografía.",
       fuente_docx: "En Word, las tipografías subidas solo se ven si están instaladas en ese computador.",
       capital: "Usar letra capital al inicio de cada capítulo", cap_lineas: "Alto en líneas", cap_sep: "Separación del texto (mm)",
-      notas_pos: "Dónde van", notas_cap: "Al inicio y final de cada capítulo", notas_ap: "Juntas en un apéndice al final", notas_omitir: "No incluirlas",
+      notas_pos: "Dónde van", notas_cap: "Al inicio y final de cada capítulo", notas_ap: "Juntas en un apéndice al final", notas_omitir: "No incluirlas", notas_final: "Todas al final de cada capítulo", notas_pie: "Como notas al pie de página", notas_pie_ayuda: "El resumen y las notas del inicio quedan al pie de la primera página del capítulo; las notas finales, al pie de la página del último párrafo. En Word son notas al pie reales. Si una nota no cabe en la página, se imprime al inicio o al final del capítulo.", img_tit: "Imágenes", img_ayuda: "Al agregar una imagen se escribe una línea como [imagen: abc12] donde está el cursor. Para moverla, corta y pega esa línea. Las imágenes quedan solo en este dispositivo.", img_agregar: "Agregar imagen", img_titulo: "Título (aparece al pie y en el índice de imágenes)", img_desc: "Descripción para lectores de pantalla", img_ancho: "Ancho (% de la caja de texto)", img_insertar: "Insertar otra vez en el cursor", img_borrar_conf: "¿Quitar esta imagen? También se borran sus líneas en el texto.", img_sin_uso: "No está en el texto", img_nueva: "Imagen agregada en el texto.", p_indiceImg: "Índice de imágenes (solo imágenes con título)",
       estilo_a: "Estilo A: sutil (cursiva, centrada, líneas punteadas)", estilo_b: "Estilo B: recuadro gris con etiqueta",
       sep_tipo: "Adorno", sep_rombos: "Rombos", sep_filete: "Filete", sep_estrellas: "Asteriscos dibujados", sep_hoja: "Hoja", sep_asteriscos: "* * * (texto)", sep_imagen: "Imagen propia", sep_tres: "*** (texto)", g_estilo: "Estilo del libro", estilo_moderno: "Moderno", estilo_moderno_d: "El de siempre: adornos, índice, cabeceras con título y autoría.", estilo_clasico: "Clásico de encuadernación", estilo_clasico_d: "Capítulos en negrita, página de publicación, cita, notas al final en un apéndice con números romanos, sin cabeceras. Márgenes para coser.", estilo_aplicado: "Estilo clásico aplicado. Puedes volver al moderno cuando quieras.", estilo_vuelto: "Volviste al estilo moderno.",
       sep_subir: "Subir imagen", sep_orient: "Orientación de la imagen", horizontal: "Horizontal", vertical: "Vertical", sep_tam: "Tamaño del lado largo (mm)", sep_ayuda: "Se mantiene la proporción. El texto deja una línea en blanco antes y después.",
@@ -91,7 +91,7 @@
       subir_fuente: "Upload typeface (.ttf, .otf, .woff)", fuente_subida: "Typeface added: {n}.", fuente_grande: "The file is larger than 5 MB.", fuente_mala: "The typeface could not be read.",
       fuente_docx: "In Word, uploaded typefaces only show if they are installed on that computer.",
       capital: "Use a drop cap at the start of each chapter", cap_lineas: "Height in lines", cap_sep: "Gap from the text (mm)",
-      notas_pos: "Where they go", notas_cap: "At the start and end of each chapter", notas_ap: "Together in an appendix at the end", notas_omitir: "Leave them out",
+      notas_pos: "Where they go", notas_cap: "At the start and end of each chapter", notas_ap: "Together in an appendix at the end", notas_omitir: "Leave them out", notas_final: "All at the end of each chapter", notas_pie: "As footnotes", notas_pie_ayuda: "The summary and opening notes go at the foot of the chapter’s first page; end notes at the foot of the page with the last paragraph. In Word they are real footnotes. If a note does not fit on the page, it is printed at the start or end of the chapter.", img_tit: "Images", img_ayuda: "Adding an image writes a line like [image: abc12] where the cursor is. To move it, cut and paste that line. Images stay on this device only.", img_agregar: "Add image", img_titulo: "Title (shown below the image and in the list of figures)", img_desc: "Description for screen readers", img_ancho: "Width (% of the text block)", img_insertar: "Insert again at the cursor", img_borrar_conf: "Remove this image? Its lines in the text are deleted too.", img_sin_uso: "Not in the text", img_nueva: "Image added to the text.", p_indiceImg: "List of figures (only images with a title)",
       estilo_a: "Style A: subtle (italic, centred, dotted lines)", estilo_b: "Style B: grey box with label",
       sep_tipo: "Ornament", sep_rombos: "Diamonds", sep_filete: "Flourish", sep_estrellas: "Drawn asterisks", sep_hoja: "Leaf", sep_asteriscos: "* * * (text)", sep_imagen: "My own image", sep_tres: "*** (text)", g_estilo: "Book style", estilo_moderno: "Modern", estilo_moderno_d: "The usual one: ornaments, contents, running heads with title and author.", estilo_clasico: "Classic bookbinding", estilo_clasico_d: "Bold chapter headings, publication page, quote, notes at the end in an appendix with Roman numerals, no running heads. Margins for sewing.", estilo_aplicado: "Classic style applied. You can go back to modern at any time.", estilo_vuelto: "Back to the modern style.",
       sep_subir: "Upload image", sep_orient: "Image orientation", horizontal: "Horizontal", vertical: "Vertical", sep_tam: "Long side size (mm)", sep_ayuda: "Proportions are kept. The text leaves a blank line before and after.",
@@ -146,7 +146,7 @@
       subir_fuente: "Enviar tipografia (.ttf, .otf, .woff)", fuente_subida: "Tipografia adicionada: {n}.", fuente_grande: "O arquivo tem mais de 5 MB.", fuente_mala: "Não foi possível ler a tipografia.",
       fuente_docx: "No Word, as tipografias enviadas só aparecem se estiverem instaladas nesse computador.",
       capital: "Usar letra capitular no início de cada capítulo", cap_lineas: "Altura em linhas", cap_sep: "Distância do texto (mm)",
-      notas_pos: "Onde ficam", notas_cap: "No início e no fim de cada capítulo", notas_ap: "Juntas em um apêndice no final", notas_omitir: "Não incluir",
+      notas_pos: "Onde ficam", notas_cap: "No início e no fim de cada capítulo", notas_ap: "Juntas em um apêndice no final", notas_omitir: "Não incluir", notas_final: "Todas no fim de cada capítulo", notas_pie: "Como notas de rodapé", notas_pie_ayuda: "O resumo e as notas iniciais vão no rodapé da primeira página do capítulo; as notas finais, no rodapé da página do último parágrafo. No Word são notas de rodapé reais. Se uma nota não couber na página, ela é impressa no início ou no fim do capítulo.", img_tit: "Imagens", img_ayuda: "Ao adicionar uma imagem, uma linha como [imagem: abc12] é escrita onde está o cursor. Para movê-la, recorte e cole essa linha. As imagens ficam só neste dispositivo.", img_agregar: "Adicionar imagem", img_titulo: "Título (aparece abaixo da imagem e na lista de figuras)", img_desc: "Descrição para leitores de tela", img_ancho: "Largura (% da mancha de texto)", img_insertar: "Inserir de novo no cursor", img_borrar_conf: "Remover esta imagem? As linhas dela no texto também são apagadas.", img_sin_uso: "Não está no texto", img_nueva: "Imagem adicionada ao texto.", p_indiceImg: "Lista de figuras (só imagens com título)",
       estilo_a: "Estilo A: discreto (itálico, centralizado, linhas pontilhadas)", estilo_b: "Estilo B: caixa cinza com rótulo",
       sep_tipo: "Ornamento", sep_rombos: "Losangos", sep_filete: "Filete", sep_estrellas: "Asteriscos desenhados", sep_hoja: "Folha", sep_asteriscos: "* * * (texto)", sep_imagen: "Imagem própria", sep_tres: "*** (texto)", g_estilo: "Estilo do livro", estilo_moderno: "Moderno", estilo_moderno_d: "O de sempre: ornamentos, sumário, cabeçalhos com título e autoria.", estilo_clasico: "Clássico de encadernação", estilo_clasico_d: "Capítulos em negrito, página de publicação, citação, notas no fim em um apêndice com números romanos, sem cabeçalhos. Margens para costura.", estilo_aplicado: "Estilo clássico aplicado. Você pode voltar ao moderno quando quiser.", estilo_vuelto: "Você voltou ao estilo moderno.",
       sep_subir: "Enviar imagem", sep_orient: "Orientação da imagem", horizontal: "Horizontal", vertical: "Vertical", sep_tam: "Tamanho do lado maior (mm)", sep_ayuda: "A proporção é mantida. O texto deixa uma linha em branco antes e depois.",
@@ -185,7 +185,7 @@
   const datos = id => K.get("p:" + id, null);
   let P = null, idActual = null; // proyecto abierto (datos completos)
 
-  function nuevoDatos() { return { texto: "", meta: {}, formato: clon(MQ.FORMATO_BASE), notas: "", vista: false, exportado: false }; }
+  function nuevoDatos() { return { texto: "", meta: {}, formato: clon(MQ.FORMATO_BASE), notas: "", imagenes: {}, vista: false, exportado: false }; }
   async function crearProyecto(nombre, d) {
     const id = "m_" + K.uid();
     const e = { id, nombre: nombre || t("sin_titulo"), estado: "borrador", coleccion: "", creado: Date.now(), modificado: Date.now(), palabras: 0, autor: "" };
@@ -196,7 +196,7 @@
   async function abrir(id) {
     await guardarYa();
     const d = datos(id); if (!d) return;
-    idActual = id; P = d; P.formato = Object.assign(clon(MQ.FORMATO_BASE), P.formato || {}); P.meta = P.meta || {};
+    idActual = id; P = d; P.formato = Object.assign(clon(MQ.FORMATO_BASE), P.formato || {}); P.meta = P.meta || {}; P.imagenes = P.imagenes || {};
     await K.set("actual", id); cacheProc = null; cachePag = null;
   }
   async function asegurarActual() {
@@ -243,8 +243,8 @@
     return cacheProc.r;
   }
   function metaFinal() { const d = procesado().meta, m = Object.assign({}, P.meta); ["titulo", "autor", "palabrasOrig", "visitas", "kudos"].forEach(k => { if (!m[k] && d[k]) m[k] = d[k]; }); return m; }
-  function libro() { const r = procesado(); return { meta: metaFinal(), capitulos: r.capitulos }; }
-  const clavePag = () => cacheProc && (cacheProc.clave + JSON.stringify(P.meta) + JSON.stringify(P.formato) + JSON.stringify(K.get("fuentes", []).map(x => x.id)));
+  function libro() { const r = procesado(); return { meta: metaFinal(), capitulos: r.capitulos, imagenes: P.imagenes || {} }; }
+  const clavePag = () => cacheProc && (cacheProc.clave + JSON.stringify(P.meta) + JSON.stringify(P.formato) + JSON.stringify(Object.entries(P.imagenes || {}).map(([k, v]) => [k, v.titulo, v.desc, v.ancho, v.w, v.h])) + JSON.stringify(K.get("fuentes", []).map(x => x.id)));
 
   /* Tipografías subidas */
   async function registrarFuentes() {
@@ -293,6 +293,7 @@
     if (pestana === "texto") cuerpo =
       '<section class="tarjeta"><label for="tx">' + t("texto") + '<span class="ayuda">' + t("instr") + " " + t("instr2") + '</span></label><textarea id="tx" class="mq-editor" spellcheck="false">' + esc(P.texto) + "</textarea>" +
       '<div class="mq-stats" id="stats" aria-live="polite">' + statsHTML() + '</div><p class="fila"><a class="btn primario" href="#/vista">' + ic("ojo") + t("n_vista") + '</a><button class="btn peligro" id="limpiar">' + ic("basura") + t("limpiar") + '</button><button class="btn" id="atajos">' + t("atajos") + "</button></p></section>" +
+      imagenesHTML() +
       '<section class="tarjeta"><label for="notas">' + t("notas_rapidas") + '<span class="ayuda">' + t("notas_ayuda") + '</span></label><textarea id="notas" rows="4">' + esc(P.notas || "") + "</textarea></section>";
     else if (pestana === "detalles") {
       const c = (k, area) => '<div' + (area ? ' style="grid-column:1/-1"' : "") + '><label for="m-' + k + '">' + t("d_" + k) + "</label>" + (area ? '<textarea id="m-' + k + '" data-m="' + k + '" rows="4">' + esc(P.meta[k] || "") + "</textarea>" : '<input id="m-' + k + '" data-m="' + k + '" value="' + esc(P.meta[k] || "") + '">') + "</div>";
@@ -327,6 +328,7 @@
           };
           c.querySelector("#atajos").onclick = () => K.dialogo({ titulo: t("atajos"), html: "<ul>" + t("atajos_lista").map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>", botones: [{ texto: t("cerrar"), clase: "primario" }] });
           const no = c.querySelector("#notas"); no.addEventListener("input", () => { P.notas = no.value; guardarPronto(); });
+          montarImagenes(c, tx);
         }
         c.querySelectorAll("[data-m]").forEach(i => i.addEventListener("input", () => { P.meta[i.dataset.m] = i.value; guardarPronto(); if (i.dataset.m === "titulo") { const h1 = c.querySelector("h1"); if (h1) h1.textContent = i.value || t("sin_titulo"); } }));
         const comp = c.querySelector("#completar"); if (comp) comp.onclick = () => { const n = autodetectar(true); if (!n) K.toast(t("nada_detectado")); else K.render(); };
@@ -334,6 +336,57 @@
       }
     };
   }
+  /* ---------- Imágenes del libro ---------- */
+  const MARCA_IMG = id => "[" + ({ en: "image", pt: "imagem" }[K.lang] || "imagen") + ": " + id + "]";
+  const usadas = () => { const u = new Set(); (P.texto.match(/^\s*\[(?:imagen|image|imagem)\s*:\s*([\w-]+)\s*\]\s*$/gim) || []).forEach(l => u.add(l.replace(/^\s*\[[^:]+:\s*|\s*\]\s*$/g, ""))); return u; };
+  function imagenesHTML() {
+    const ims = Object.entries(P.imagenes || {}), u = usadas();
+    return '<section class="tarjeta"><h2 class="h3">' + t("img_tit") + '</h2><p class="peq suave">' + t("img_ayuda") + '</p><p><button class="btn" id="img-agregar">' + ic("foto") + t("img_agregar") + "</button></p>" +
+      ims.map(([id, im]) => '<div class="mq-img-fila" data-img="' + id + '"><img alt="" src="' + im.src + '"><div class="mq-img-datos"><code>' + esc(MARCA_IMG(id)) + "</code>" + (u.has(id) ? "" : ' <span class="chip">' + t("img_sin_uso") + "</span>") +
+        '<label>' + t("img_titulo") + '<input data-img-k="titulo" value="' + esc(im.titulo || "") + '"></label><label>' + t("img_desc") + '<input data-img-k="desc" value="' + esc(im.desc || "") + '"></label>' +
+        '<label>' + t("img_ancho") + '<input data-img-k="ancho" type="number" min="10" max="100" step="5" inputmode="numeric" value="' + (im.ancho || 100) + '" style="max-width:7rem"></label>' +
+        '<p class="fila"><button class="btn chico" data-img-ins>' + t("img_insertar") + '</button><button class="btn chico icono peligro" data-img-del aria-label="' + t("eliminar") + '">' + ic("basura") + "</button></p></div></div>").join("") + "</section>";
+  }
+  function insertarMarca(tx, id) {
+    const a = tx.selectionStart, b = tx.selectionEnd, antes = tx.value.slice(0, a), despues = tx.value.slice(b);
+    const pre = !antes || /\n\n$/.test(antes) ? "" : /\n$/.test(antes) ? "\n" : "\n\n", pos = /^\n\n/.test(despues) ? "" : /^\n/.test(despues) ? "\n" : "\n\n";
+    tx.setRangeText(pre + MARCA_IMG(id) + pos, a, b, "end"); P.texto = tx.value; guardarPronto();
+  }
+  function cargarImagenLibro(archivo) {
+    return new Promise((ok, mal) => {
+      const url = URL.createObjectURL(archivo), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas");
+        cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+        const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+        ok({ src: cv.toDataURL("image/jpeg", 0.9), w: cv.width, h: cv.height });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); mal(new Error(t("foto_error"))); };
+      img.src = url;
+    });
+  }
+  function montarImagenes(c, tx) {
+    const ag = c.querySelector("#img-agregar"); if (!ag) return;
+    let pos = [tx.selectionStart, tx.selectionEnd]; tx.addEventListener("blur", () => { pos = [tx.selectionStart, tx.selectionEnd]; });
+    ag.onclick = async () => {
+      const a = await K.leerArchivo("image/*"); if (!a) return;
+      try {
+        const im = await cargarImagenLibro(a), id = K.uid().slice(-6);
+        P.imagenes[id] = Object.assign(im, { titulo: a.name.replace(/\.[^.]+$/, ""), desc: "", ancho: 100 });
+        tx.setSelectionRange(pos[0], pos[1]); insertarMarca(tx, id); await guardarYa(); K.toast(t("img_nueva")); K.render();
+      } catch (e) { K.toast(t("foto_error")); }
+    };
+    c.querySelectorAll("[data-img]").forEach(fila => {
+      const id = fila.dataset.img;
+      fila.querySelectorAll("[data-img-k]").forEach(i => i.addEventListener("input", () => { const k = i.dataset.imgK; P.imagenes[id][k] = k === "ancho" ? Math.min(100, Math.max(10, parseFloat(i.value) || 100)) : i.value; guardarPronto(); }));
+      fila.querySelector("[data-img-ins]").onclick = () => { tx.setSelectionRange(pos[0], pos[1]); insertarMarca(tx, id); K.render(); };
+      fila.querySelector("[data-img-del]").onclick = async () => {
+        if (!(await K.confirmar(t("img_borrar_conf"), { peligro: true, si: t("eliminar") }))) return;
+        delete P.imagenes[id]; P.texto = P.texto.replace(new RegExp("^\\s*\\[(?:imagen|image|imagem)\\s*:\\s*" + id + "\\s*\\]\\s*$\\n?", "gim"), ""); await guardarYa(); K.render();
+      };
+    });
+  }
+
   /* Rellena detalles vacíos con lo detectado en el texto */
   function autodetectar(forzado) {
     if (!P.texto.trim()) return 0;
@@ -358,14 +411,14 @@
       '<p class="fila"><button class="btn" id="subir-fuente">' + ic("subir") + t("subir_fuente") + "</button></p>" +
       K.get("fuentes", []).map(x => '<p class="entre"><span>' + esc(x.nombre) + '</span><button class="btn chico icono" data-borrar-fuente="' + x.id + '" aria-label="' + t("eliminar") + '">' + ic("basura") + "</button></p>").join("") + '<p class="peq suave">' + t("fuente_docx") + "</p>";
     const capital = casilla("capital", t("capital"), true) + (f.capital ? rejilla(campoNum("capLineas", t("cap_lineas"), 1, 2, 5) + campoNum("capSep", t("cap_sep"), 0.5, 0, 10)) : "");
-    const notas = rejilla(selector("notas", t("notas_pos"), [["capitulo", t("notas_cap")], ["apendice", t("notas_ap")], ["omitir", t("notas_omitir")]], true) +
-      (f.notas === "capitulo" ? selector("notasEstilo", "A / B", [["A", t("estilo_a")], ["B", t("estilo_b")]]) : ""));
+    const notas = rejilla(selector("notas", t("notas_pos"), [["capitulo", t("notas_cap")], ["final", t("notas_final")], ["pie", t("notas_pie")], ["apendice", t("notas_ap")], ["omitir", t("notas_omitir")]], true) +
+      (f.notas === "capitulo" || f.notas === "final" ? selector("notasEstilo", "A / B", [["A", t("estilo_a")], ["B", t("estilo_b")]]) : "")) + (f.notas === "pie" ? '<p class="peq suave">' + t("notas_pie_ayuda") + "</p>" : "");
     const orn = ["rombos", "filete", "estrellas", "hoja", "asteriscos", "tres", "imagen"].map(k => '<button type="button" class="btn chico" data-sep="' + k + '" aria-pressed="' + (f.sep === k) + '">' +
       (MQ.ORNAMENTOS[k] ? '<img alt="" src="' + MQ.svgUrl(MQ.ORNAMENTOS[k]) + '">' : k === "imagen" && f.sepImagen ? '<img alt="" style="object-fit:contain" src="' + f.sepImagen + '">' : "") + t("sep_" + k) + "</button>").join("");
     const sep = '<span class="etiqueta">' + t("sep_tipo") + '</span><div class="mq-orn">' + orn + "</div>" +
       (f.sep === "imagen" ? '<p><button class="btn" id="subir-sep">' + ic("foto") + t("sep_subir") + "</button></p>" : "") +
       (f.sep !== "asteriscos" && f.sep !== "tres" ? rejilla((f.sep === "imagen" ? selector("sepOrient", t("sep_orient"), [["h", t("horizontal")], ["v", t("vertical")]]) : "") + campoNum("sepTam", t("sep_tam"), 0.5, 2, 60)) : "") + '<p class="peq suave">' + t("sep_ayuda") + "</p>";
-    const partes = ["cortesia", "mediaPortada", "portada", "interior", "indice", "apendice", "cortesiaFinal"].map(k => casilla(k, t("p_" + (k === "mediaPortada" ? "media" : k)))).join("") +
+    const partes = ["cortesia", "mediaPortada", "portada", "interior", "indice", "indiceImg", "apendice", "cortesiaFinal"].map(k => casilla(k, t("p_" + (k === "mediaPortada" ? "media" : k)))).join("") +
       casilla("capImpar", t("cap_impar")) + casilla("folio", t("folio")) + rejilla(selector("numeros", t("numeros"), [["centro", t("centro")], ["exterior", t("exterior")]]));
     const limpieza = casilla("limpiar", t("l_limpiar")) + casilla("tipografia", t("l_tipo")) + casilla("hp", t("l_hp")) +
       '<label for="f-terminos">' + t("l_terminos") + '</label><textarea id="f-terminos" data-f="terminos" rows="4" placeholder="' + esc(t("l_terminos_ej")) + '">' + esc(f.terminos || "") + "</textarea>";
@@ -518,8 +571,15 @@
   function marcarExportado() { if (!P.exportado) { P.exportado = true; guardarPronto(); } }
   const paquete = (id, d) => ({ app: "maqueteo", tipo: "proyecto", version: 1, proyecto: entrada(id), datos: d });
   async function docxDe(d, lib) {
-    const sep = await separadorPNG(d.formato);
-    return MQ.docx(lib, d.formato, { sep, avisoIndice: t("docx_aviso_indice") });
+    const sep = await separadorPNG(d.formato), f = d.formato, imagenes = {};
+    const txtW = f.ancho - f.mInt - f.mExt, txtH = f.alto - f.mSup - f.mInf;
+    Object.entries(d.imagenes || {}).forEach(([id, im]) => {
+      const ratio = (im.h || 1) / (im.w || 1); let w = txtW * Math.min(100, Math.max(10, im.ancho || 100)) / 100, h = w * ratio;
+      const maxH = txtH * (im.titulo ? 0.8 : 0.88); if (h > maxH) { h = maxH; w = h / ratio; }
+      const bin = atob(im.src.split(",")[1]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      imagenes[id] = { bytes: u8, archivo: "img-" + id + ".jpeg", rid: "rImg" + id.replace(/\W/g, ""), anchoMm: w, altoMm: h, titulo: im.titulo || "", desc: im.desc || "" };
+    });
+    return MQ.docx(lib, f, { sep, imagenes, avisoIndice: t("docx_aviso_indice") });
   }
   async function separadorPNG(f) {
     if (f.sep === "asteriscos" || f.sep === "tres") return null;

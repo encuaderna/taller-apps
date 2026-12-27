@@ -57,7 +57,7 @@
       enfoque: "Modo enfoque", enfoque_ayuda: "Oculta el menú y deja solo lo que estás haciendo.", enfoque_activo: "Modo enfoque activo", enfoque_salir: "Salir del modo enfoque",
       idioma: "Idioma", atajos: "Atajos de teclado",
       atajos_lista: "Alt+D letra para dislexia · Alt+F modo enfoque · Alt+C contraste · Alt+T modo oscuro · Alt++ y Alt+− tamaño del texto",
-      accesibilidad: "Lectura y vista", datos: "Tus datos",
+      accesibilidad: "Lectura y vista", datos: "Tus datos", modos: "Modos rápidos", modos_ayuda: "Cada modo ajusta varias opciones de una vez. Puedes combinarlos y cambiar cualquier opción después.", modo_tdah: "TDAH", modo_tdah_d: "Modo enfoque y colores suaves.", modo_dislexia: "Dislexia", modo_dislexia_d: "Letra para dislexia, texto más grande y más espacio entre líneas.", modo_tea: "TEA", modo_tea_d: "Colores suaves, sin sombras ni brillos, más espacio entre líneas.", modo_visual: "Baja visión", modo_visual_d: "Contraste alto, texto grande y foco de teclado bien visible.",
       privacidad: "Privacidad", privacidad_ver: "Cómo se cuidan tus datos",
       priv: [
         "<b>Todo se guarda en este dispositivo.</b> No hay cuentas, contraseñas ni servidores que reciban lo que escribes o las fotos que agregas.",
@@ -96,7 +96,7 @@
       enfoque: "Focus mode", enfoque_ayuda: "Hides the menu and leaves only what you are doing.", enfoque_activo: "Focus mode on", enfoque_salir: "Leave focus mode",
       idioma: "Language", atajos: "Keyboard shortcuts",
       atajos_lista: "Alt+D dyslexia typeface · Alt+F focus mode · Alt+C contrast · Alt+T dark mode · Alt++ and Alt+− text size",
-      accesibilidad: "Reading and display", datos: "Your data",
+      accesibilidad: "Reading and display", datos: "Your data", modos: "Quick modes", modos_ayuda: "Each mode sets several options at once. You can combine them and change any option afterwards.", modo_tdah: "ADHD", modo_tdah_d: "Focus mode and soft colours.", modo_dislexia: "Dyslexia", modo_dislexia_d: "Dyslexia-friendly font, larger text and more line spacing.", modo_tea: "Autism", modo_tea_d: "Soft colours, no shadows or glare, more line spacing.", modo_visual: "Low vision", modo_visual_d: "High contrast, large text and a clearly visible keyboard focus.",
       privacidad: "Privacy", privacidad_ver: "How your data is handled",
       priv: [
         "<b>Everything is saved on this device.</b> There are no accounts, passwords or servers receiving what you write or the photos you add.",
@@ -135,7 +135,7 @@
       enfoque: "Modo foco", enfoque_ayuda: "Esconde o menu e deixa só o que você está fazendo.", enfoque_activo: "Modo foco ativo", enfoque_salir: "Sair do modo foco",
       idioma: "Idioma", atajos: "Atalhos de teclado",
       atajos_lista: "Alt+D letra para dislexia · Alt+F modo foco · Alt+C contraste · Alt+T modo escuro · Alt++ e Alt+− tamanho do texto",
-      accesibilidad: "Leitura e visualização", datos: "Seus dados",
+      accesibilidad: "Leitura e visualização", datos: "Seus dados", modos: "Modos rápidos", modos_ayuda: "Cada modo ajusta várias opções de uma vez. Você pode combiná-los e mudar qualquer opção depois.", modo_tdah: "TDAH", modo_tdah_d: "Modo foco e cores suaves.", modo_dislexia: "Dislexia", modo_dislexia_d: "Letra para dislexia, texto maior e mais espaço entre linhas.", modo_tea: "TEA", modo_tea_d: "Cores suaves, sem sombras nem brilho, mais espaço entre linhas.", modo_visual: "Baixa visão", modo_visual_d: "Contraste alto, texto grande e foco do teclado bem visível.",
       privacidad: "Privacidade", privacidad_ver: "Como seus dados são cuidados",
       priv: [
         "<b>Tudo fica salvo neste aparelho.</b> Não há contas, senhas nem servidores que recebam o que você escreve ou as fotos que adiciona.",
@@ -168,7 +168,14 @@
 
   /* ---------- Estado ---------- */
   let APP = null, lang = "es", prefs = null, cache = {}, dbp = null;
-  const PREFS_BASE = { tema: "auto", contraste: "normal", fuente: "atk", escala: 1, interlinea: "normal", enfoque: false, lang: null, bienvenida: false };
+  const PREFS_BASE = { tema: "auto", contraste: "normal", fuente: "atk", escala: 1, interlinea: "normal", enfoque: false, calma: false, foco: false, modos: [], lang: null, bienvenida: false };
+  /* Modos rápidos: cada uno fija varias preferencias */
+  const MODOS = {
+    tdah: { enfoque: true, contraste: "suave" },
+    dislexia: { fuente: "dis", escala: 1.15, interlinea: "amplia" },
+    tea: { contraste: "suave", interlinea: "amplia", calma: true },
+    visual: { contraste: "alto", escala: 1.3, interlinea: "amplia", foco: true }
+  };
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -255,6 +262,8 @@
     h.dataset.fuente = prefs.fuente === "dis" ? "dislexia" : prefs.fuente === "sis" ? "sistema" : "atk";
     h.dataset.interlinea = prefs.interlinea;
     h.dataset.enfoque = prefs.enfoque ? "si" : "no";
+    h.dataset.calma = prefs.calma ? "si" : "no";
+    h.dataset.foco = prefs.foco ? "si" : "no";
     h.style.setProperty("--escala", prefs.escala);
     lang = prefs.lang && IDIOMAS.includes(prefs.lang) ? prefs.lang : detectarIdioma();
     h.lang = LANG_HTML[lang];
@@ -330,8 +339,17 @@
     return '<div class="k-opciones" role="radiogroup">' + valores.map(([v, txt]) =>
       '<button class="btn chico" role="radio" aria-checked="' + (String(actual) === String(v)) + '" aria-pressed="' + (String(actual) === String(v)) + '" data-pref="' + nombre + '" data-v="' + v + '">' + esc(txt) + "</button>").join("") + "</div>";
   }
+  function alternarModo(m) {
+    const activos = (prefs.modos || []).slice(), on = !activos.includes(m);
+    const quedan = on ? activos.concat(m) : activos.filter(x => x !== m);
+    if (on) Object.assign(prefs, MODOS[m]);
+    else Object.keys(MODOS[m]).forEach(k => { const otro = quedan.find(x => k in MODOS[x]); prefs[k] = otro ? MODOS[otro][k] : PREFS_BASE[k]; });
+    cambiarPref("modos", quedan, false);
+  }
+  const botonesModos = () => '<div class="k-modos">' + Object.keys(MODOS).map(m => '<button class="btn k-modo" data-modo="' + m + '" aria-pressed="' + (prefs.modos || []).includes(m) + '"><b>' + t("modo_" + m) + '</b><span class="peq">' + t("modo_" + m + "_d") + "</span></button>").join("") + "</div>";
   function htmlAjustes() {
-    return '<fieldset class="k-grupo"><legend>' + t("accesibilidad") + "</legend>" +
+    return '<fieldset class="k-grupo"><legend>' + t("modos") + '</legend><p class="peq suave">' + t("modos_ayuda") + "</p>" + botonesModos() + "</fieldset>" +
+      '<fieldset class="k-grupo"><legend>' + t("accesibilidad") + "</legend>" +
       '<span class="etiqueta">' + t("tema") + "</span>" + opciones("tema", [["auto", t("tema_auto")], ["claro", t("tema_claro")], ["oscuro", t("tema_oscuro")]], prefs.tema) +
       '<span class="etiqueta">' + t("contraste") + "</span>" + opciones("contraste", [["suave", t("contraste_suave")], ["normal", t("contraste_normal")], ["alto", t("contraste_alto")]], prefs.contraste) +
       '<span class="etiqueta">' + t("fuente") + "</span>" + opciones("fuente", [["atk", t("fuente_atk")], ["dis", t("fuente_dis")], ["sis", t("fuente_sis")]], prefs.fuente) +
@@ -352,6 +370,11 @@
   function abrirAjustes() {
     dialogo({ titulo: t("ajustes"), html: htmlAjustes(), alAbrir: d => {
       d.addEventListener("click", async e => {
+        const mb = e.target.closest("[data-modo]");
+        if (mb) {
+          alternarModo(mb.dataset.modo); d.close(); abrirAjustes();
+          return;
+        }
         const b = e.target.closest("[data-pref]");
         if (b) {
           const k = b.dataset.pref; let v = b.dataset.v; if (k === "escala") v = parseFloat(v);
@@ -425,9 +448,12 @@
       "<p>" + t("bienvenida_acc") + "</p><ul>" + items + "</ul>" +
       '<p class="nota ok">' + ic("candado", 'style="width:20px;height:20px;vertical-align:-4px"') + " " + t("bienvenida_priv") + ' <button class="btn chico" id="k-b-priv">' + t("privacidad_ver") + "</button></p>" +
       '<span class="etiqueta">' + t("idioma") + "</span>" + opciones("lang", IDIOMAS.map(l => [l, NOMBRE_IDIOMA[l]]), lang) +
+      '<span class="etiqueta" style="margin-top:1rem">' + t("modos") + "</span>" + botonesModos() +
       '<div class="fila" style="margin-top:1.2rem"><button class="btn primario" id="k-b-ok">' + t("bienvenida_empezar") + '</button><button class="btn" id="k-b-aj">' + ic("ajustes") + t("ajustes") + "</button></div>" +
       "</div></main>";
     document.body.onclick = e => {
+      if (e.target.closest("dialog")) return;
+      const mb = e.target.closest("[data-modo]"); if (mb) { alternarModo(mb.dataset.modo); pintarBienvenida(); const x = document.querySelector('[data-modo="' + mb.dataset.modo + '"]'); if (x) x.focus(); return; }
       const b = e.target.closest("[data-pref]"); if (b) { cambiarPref("lang", b.dataset.v, false); pintarBienvenida(); return; }
       if (e.target.closest("#k-b-priv")) verPrivacidad();
       if (e.target.closest("#k-b-aj")) abrirAjustes();

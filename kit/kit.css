@@ -166,3 +166,11 @@ dialog.k-dlg::backdrop{background:rgba(0,0,0,.45)}
   .tarjeta{box-shadow:none;border-color:#999;break-inside:avoid}
   main.k-main{padding:0}
 }
+
+/* Modos rápidos */
+.k-modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.5rem}
+.k-modo{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;height:auto;gap:.2rem;padding:.7rem .9rem}
+.k-modo[aria-pressed=true]{outline:3px solid var(--acento);outline-offset:1px;background:var(--acento-claro)}
+html[data-calma="si"] *,html[data-calma="si"] *::before,html[data-calma="si"] *::after{box-shadow:none!important;text-shadow:none!important;transition:none!important;animation:none!important}
+html[data-foco="si"] :focus-visible{outline:4px solid var(--tinta)!important;outline-offset:3px!important;box-shadow:0 0 0 7px var(--fondo)!important}
+html[data-foco="si"] a{text-decoration-thickness:2px}

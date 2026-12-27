@@ -26,15 +26,15 @@
   /* Etiquetas del libro según su idioma (no el de la interfaz) */
   const LB = {
     es: { indice: "Índice", notas: "Notas", notaAutor: "Nota del autor:", fandom: "Fandom", relaciones: "Relaciones", personajes: "Personajes", resumen: "Resumen", enlace: "Enlace original", notasObra: "Notas de la obra", inicio: "Al inicio del capítulo", fin: "Al final del capítulo",
-      apendice: "Apéndice", notasAutor: "Notas del autor", coleccion: "Notas y resúmenes de la obra original, ordenados por capítulo.", notasIniC: "Notas", notasFinC: "Notas finales",
+      figura: "Figura", indiceImg: "Índice de imágenes", apendice: "Apéndice", notasAutor: "Notas del autor", coleccion: "Notas y resúmenes de la obra original, ordenados por capítulo.", notasIniC: "Notas", notasFinC: "Notas finales",
       pub1: "Publicado por primera vez en", pub2: "Terminado en", serie: "Serie", basado: "Basado en", relacion: "Relación", clasif: "Clasificación", palabras: "Palabras", visitas: "Visitas", kudos: "Kudos",
       maquetado: "Maquetado por", encuadernado: "Impreso y encuadernado a mano por", personal: "Solo para uso personal. Prohibida su venta." },
     en: { indice: "Contents", notas: "Notes", notaAutor: "Author’s note:", fandom: "Fandom", relaciones: "Relationships", personajes: "Characters", resumen: "Summary", enlace: "Original link", notasObra: "Work notes", inicio: "At the beginning of the chapter", fin: "At the end of the chapter",
-      apendice: "Appendix", notasAutor: "Author’s Notes", coleccion: "A collection of notes and summaries from the original work, by chapter.", notasIniC: "Notes", notasFinC: "End Notes",
+      figura: "Figure", indiceImg: "List of figures", apendice: "Appendix", notasAutor: "Author’s Notes", coleccion: "A collection of notes and summaries from the original work, by chapter.", notasIniC: "Notes", notasFinC: "End Notes",
       pub1: "First published in", pub2: "Completed in", serie: "Series", basado: "Based on", relacion: "Relationship", clasif: "Rating", palabras: "Words", visitas: "Hits", kudos: "Kudos",
       maquetado: "Typeset by", encuadernado: "Printed and handbound by", personal: "For personal use only. Not for resale." },
     pt: { indice: "Sumário", notas: "Notas", notaAutor: "Nota do autor:", fandom: "Fandom", relaciones: "Relacionamentos", personajes: "Personagens", resumen: "Resumo", enlace: "Link original", notasObra: "Notas da obra", inicio: "No início do capítulo", fin: "No fim do capítulo",
-      apendice: "Apêndice", notasAutor: "Notas do autor", coleccion: "Notas e resumos da obra original, organizados por capítulo.", notasIniC: "Notas", notasFinC: "Notas finais",
+      figura: "Figura", indiceImg: "Lista de figuras", apendice: "Apêndice", notasAutor: "Notas do autor", coleccion: "Notas e resumos da obra original, organizados por capítulo.", notasIniC: "Notas", notasFinC: "Notas finais",
       pub1: "Publicado pela primeira vez em", pub2: "Concluído em", serie: "Série", basado: "Baseado em", relacion: "Relacionamento", clasif: "Classificação", palabras: "Palavras", visitas: "Visitas", kudos: "Kudos",
       maquetado: "Diagramado por", encuadernado: "Impresso e encadernado à mão por", personal: "Somente para uso pessoal. Proibida a venda." }
   };
@@ -59,7 +59,7 @@
     sep: "rombos", sepImagen: "", sepOrient: "h", sepTam: 22,
     cortesia: true, mediaPortada: true, portada: true, interior: true, indice: true, apendice: true, cortesiaFinal: true,
     numeros: "centro", folio: true, capImpar: true, papel: "blanco", multiplo: 0,
-    limpiar: true, tipografia: true, hp: false, terminos: "", idiomaLibro: "es", estilo: "moderno"
+    limpiar: true, tipografia: true, hp: false, terminos: "", idiomaLibro: "es", estilo: "moderno", indiceImg: true
   };
   /* Estilo clásico de encuadernación: valores que cambia al elegirlo (el resto queda como está) */
   const ESTILO_CLASICO = {
@@ -92,7 +92,7 @@
 
   /* ---------- HTML de párrafos ---------- */
   function runsHTML(runs) {
-    return runs.map(r => { let h = esc(r.t); if (r.i) h = "<i>" + h + "</i>"; if (r.b) h = "<b>" + h + "</b>"; return h; }).join("");
+    return runs.map(r => { let h = esc(r.t).replace(/\uE010(\d+)\uE011/g, '<sup class="mq-fn-ref">$1</sup>'); if (r.i) h = "<i>" + h + "</i>"; if (r.b) h = "<b>" + h + "</b>"; return h; }).join("");
   }
   function tokens(runs) { // palabras con su estilo
     const out = [];
@@ -142,18 +142,33 @@
     const paginas = []; let actual = [];
     let tipoActual = "cuerpo", cabActual = true, centrarActual = false;
     const cl = f.estilo === "clasico";
-    const cerrar = (forzar) => { if (actual.length || forzar) paginas.push({ html: actual.join(""), tipo: tipoActual, cab: cabActual, centrar: centrarActual }); actual = []; caja.innerHTML = ""; cabActual = true; };
+    const cerrar = (forzar) => {
+      const fn = caja.querySelector(".mq-fns");
+      if (actual.length || forzar || fn) paginas.push({ html: actual.join("") + (fn ? fn.outerHTML : ""), tipo: tipoActual, cab: cabActual, centrar: centrarActual, pie: !!fn });
+      actual = []; caja.innerHTML = ""; caja.classList.remove("mq-con-pie"); cabActual = true;
+    };
     const blanca = () => paginas.push({ html: "", tipo: "blanco", cab: false });
     const aRecto = () => { if (paginas.length % 2 === 1) blanca(); };
     let ultimoRespiro = performance.now(), hechos = 0, totalBloques = libro.capitulos.reduce((s, c) => s + c.bloques.length, 0) || 1;
     const respirar = async () => { if (performance.now() - ultimoRespiro > 40) { if (op.progreso) op.progreso(Math.min(0.99, hechos / totalBloques)); await new Promise(r => setTimeout(r, 0)); ultimoRespiro = performance.now(); if (op.cancelado && op.cancelado()) throw new Error("cancelado"); } };
 
+    // Las notas al pie de la página van en .mq-fns, siempre al final de la caja
+    const meter = html => { const fn = caja.querySelector(".mq-fns"); if (fn) { fn.insertAdjacentHTML("beforebegin", html); return fn.previousElementSibling; } caja.insertAdjacentHTML("beforeend", html); return caja.lastElementChild; };
     function agregar(html) {
-      caja.insertAdjacentHTML("beforeend", html);
+      const el = meter(html);
       if (!desborda()) { actual.push(html); return true; }
-      caja.removeChild(caja.lastElementChild);
+      el.remove();
       return false;
     }
+    function ponerPie(html) { // nota al pie en la página actual; false si no cabe
+      let fn = caja.querySelector(".mq-fns"), nuevo = false;
+      if (!fn) { caja.insertAdjacentHTML("beforeend", '<div class="mq-fns"></div>'); fn = caja.lastElementChild; caja.classList.add("mq-con-pie"); nuevo = true; }
+      fn.insertAdjacentHTML("beforeend", html); const el = fn.lastElementChild;
+      if (!desborda()) return true;
+      el.remove(); if (nuevo) { fn.remove(); caja.classList.remove("mq-con-pie"); }
+      return false;
+    }
+    const pieHTML = (n, partes) => partes.map(([et, lista], k) => lista.map((r, j) => '<p class="mq-fn-p">' + (k === 0 && j === 0 ? '<sup class="mq-fn-n">' + n + "</sup> " : "") + (j === 0 && et ? "<i>" + esc(et) + ".</i> " : "") + runsHTML(r) + "</p>").join("")).join("");
     function agregarFijo(html) { // bloque no divisible
       if (agregar(html)) return;
       if (!actual.length) { actual.push(html); cerrar(); return; } // no cabe ni en página vacía
@@ -171,8 +186,8 @@
         let lo = 0, hi = tk.length - resto, mejor = 0;
         while (lo <= hi) {
           const mid = (lo + hi) >> 1; if (mid === 0) { lo = 1; continue; }
-          caja.insertAdjacentHTML("beforeend", '<p class="' + cls + ' mq-partido">' + tokHTML(tk, resto, resto + mid) + "</p>");
-          const ok = !desborda(); caja.removeChild(caja.lastElementChild);
+          const el = meter('<p class="' + cls + ' mq-partido">' + tokHTML(tk, resto, resto + mid) + "</p>");
+          const ok = !desborda(); el.remove();
           if (ok) { mejor = mid; lo = mid + 1; } else hi = mid - 1;
         }
         if (mejor === 0) { if (!actual.length) { actual.push(completo); cerrar(); return; } cerrar(); continue; }
@@ -201,6 +216,15 @@
     try {
       /* Páginas preliminares */
       const conTitulo = libro.capitulos.filter(c => c.titulo || c.etiqueta);
+      const enCap = ["capitulo", "final", "pie"].includes(f.notas);
+      const hayImgs = f.indiceImg && libro.capitulos.some(c => c.bloques.some(b => b.t === "img" && (libro.imagenes || {})[b.id] && libro.imagenes[b.id].titulo));
+      const indiceImagenes = () => {
+        if (!hayImgs) return;
+        aRecto(); tipoActual = "toc"; cabActual = false;
+        agregarFijo('<div class="' + (cl ? "mq-c-cap" : "mq-toc-tit") + '">' + esc(lb.indiceImg) + "</div>");
+        let n = 0; libro.capitulos.forEach(c => c.bloques.forEach(b => { if (b.t !== "img") return; const im = (libro.imagenes || {})[b.id]; if (!im) return; n++; if (im.titulo) agregarFijo('<p class="mq-toc"><span class="mq-toc-n">' + esc(lb.figura + " " + n + ". " + im.titulo) + '</span><span class="mq-toc-p">{{F' + n + "}}</span></p>"); }));
+        cerrar();
+      };
       const hayApendice = f.apendice && f.notas === "apendice" && (libro.capitulos.some(c => c.notasIni.length || c.notasFin.length || c.resumen.length) || meta.notasObra);
       if (cl) {
         // Estilo clásico: anteportada, portada, publicación, cita; el capítulo 1 empieza en página impar
@@ -214,6 +238,7 @@
           if (meta.resumen) { agregarFijo('<p class="mq-c-pub">&nbsp;</p>'); agregarFijo('<p class="mq-c-pub">***</p>'); agregarFijo('<p class="mq-c-pub">&nbsp;</p>'); String(meta.resumen).split(/\n\n+/).forEach(x => agregarParrafo([{ t: x, i: false, b: false }], "mq-c-pub")); }
           cerrar(); centrarActual = false;
         }
+        if (meta.notasObra && enCap && f.interior) { aRecto(); tipoActual = "front"; cabActual = false; agregarFijo('<p class="mq-c-ap-tit">' + esc(lb.notasObra) + "</p>"); String(meta.notasObra).split(/\n\n+/).forEach(p => agregarParrafo([{ t: p, i: false, b: false }], "mq-c-ap-p")); cerrar(); }
         if (meta.cita) { aRecto(); pagUnica('<div class="mq-c-cita">' + String(meta.cita).split(/\n+/).map(esc).join("<br>") + "</div>"); }
       } else {
       if (f.cortesia) { blanca(); blanca(); }
@@ -225,13 +250,13 @@
       }
       if (f.interior) {
         const campos = [["fandom", lb.fandom], ["relaciones", lb.relaciones], ["personajes", lb.personajes]].filter(([k]) => meta[k]);
-        const hay = campos.length || meta.resumen || meta.enlace || (meta.notasObra && f.notas === "capitulo");
+        const hay = campos.length || meta.resumen || meta.enlace || (meta.notasObra && enCap);
         if (hay) {
           aRecto(); tipoActual = "front"; cabActual = false;
           agregarFijo('<div class="mq-int-tit">' + esc(meta.titulo || "") + "</div>");
           campos.forEach(([k, et]) => agregarFijo('<p class="mq-int"><span class="mq-int-et">' + esc(et) + "</span><br>" + esc(meta[k]) + "</p>"));
           if (meta.resumen) { agregarFijo('<p class="mq-int"><span class="mq-int-et">' + esc(lb.resumen) + "</span></p>"); String(meta.resumen).split(/\n\n+/).forEach(p => agregarParrafo([{ t: p, i: false, b: false }], "mq-int-p")); }
-          if (meta.notasObra && f.notas === "capitulo") { agregarFijo('<p class="mq-int"><span class="mq-int-et">' + esc(lb.notasObra) + "</span></p>"); String(meta.notasObra).split(/\n\n+/).forEach(p => agregarParrafo([{ t: p, i: false, b: false }], "mq-int-p")); }
+          if (meta.notasObra && enCap) { agregarFijo('<p class="mq-int"><span class="mq-int-et">' + esc(lb.notasObra) + "</span></p>"); String(meta.notasObra).split(/\n\n+/).forEach(p => agregarParrafo([{ t: p, i: false, b: false }], "mq-int-p")); }
           if (meta.enlace) agregarFijo('<p class="mq-int"><span class="mq-int-et">' + esc(lb.enlace) + '</span><br><span class="mq-url">' + esc(meta.enlace) + "</span></p>");
           cerrar();
         }
@@ -244,26 +269,59 @@
         cerrar();
       }
       }
+      indiceImagenes();
 
       /* Capítulos */
       const inicio = [];
       tipoActual = "cuerpo";
+      const imgs = libro.imagenes || {}, figuras = []; let nPieTotal = 0;
+      const txtW = f.ancho - f.mInt - f.mExt, txtH = f.alto - f.mSup - f.mInf;
+      const figuraHTML = (b, n) => {
+        const im = imgs[b.id]; if (!im) return "";
+        const ratio = (im.h || 1) / (im.w || 1); let w = txtW * Math.min(100, Math.max(10, im.ancho || 100)) / 100, h = w * ratio;
+        const maxH = txtH * (im.titulo ? 0.8 : 0.88); if (h > maxH) { h = maxH; w = h / ratio; }
+        return '<figure class="mq-fig"><img alt="' + esc(im.desc || im.titulo || "") + '" src="' + im.src + '" style="width:' + w.toFixed(2) + "mm;height:" + h.toFixed(2) + 'mm">' + (im.titulo ? "<figcaption>" + esc(lb.figura + " " + n + ". " + im.titulo) + "</figcaption>" : "") + "</figure>";
+      };
       for (let ci = 0; ci < libro.capitulos.length; ci++) {
         const c = libro.capitulos[ci];
         if (actual.length) cerrar();
         if (f.capImpar || (cl && ci === 0)) aRecto();
         inicio[ci] = paginas.length; cabActual = false;
-        if (cl) agregarFijo('<div class="mq-c-cap">' + (esc([c.etiqueta, c.titulo].filter(Boolean).join(": ")) || "&nbsp;") + "</div>");
-        else if (c.titulo || c.etiqueta) agregarFijo('<div class="mq-cap-cab">' + (c.etiqueta ? '<div class="mq-cap-et">' + esc(c.etiqueta) + "</div>" : "") + (c.titulo ? '<div class="mq-cap-tit">' + esc(c.titulo) + "</div>" : "") + "</div>");
-        else agregarFijo('<div class="mq-cap-cab mq-sin-tit"></div>');
-        if (f.notas === "capitulo") { if (c.resumen.length) notaBloques(c.resumen, lb.resumen); if (c.notasIni.length) notaBloques(c.notasIni); }
-        let primero = true;
+        // Notas al pie: resumen y notas iniciales llaman desde el título; las finales, desde el último párrafo
+        const alPie = f.notas === "pie", hayIni = c.resumen.length || c.notasIni.length;
+        let nPie = nPieTotal, marcaCab = "", iniFuera = false;
+        if (alPie && hayIni) {
+          const fn = pieHTML(++nPie, [[c.resumen.length ? lb.resumen : "", c.resumen], [c.notasIni.length ? lb.notas : "", c.notasIni]].filter(([, l]) => l.length));
+          if (ponerPie(fn)) marcaCab = '<sup class="mq-fn-ref">' + nPie + "</sup>"; else { iniFuera = true; nPie--; }
+        }
+        const cabHTML = cl ? '<div class="mq-c-cap">' + (esc([c.etiqueta, c.titulo].filter(Boolean).join(": ")) || "&nbsp;") + marcaCab + "</div>"
+          : (c.titulo || c.etiqueta) ? '<div class="mq-cap-cab">' + (c.etiqueta ? '<div class="mq-cap-et">' + esc(c.etiqueta) + (c.titulo ? "" : marcaCab) + "</div>" : "") + (c.titulo ? '<div class="mq-cap-tit">' + esc(c.titulo) + marcaCab + "</div>" : "") + "</div>"
+          : '<div class="mq-cap-cab mq-sin-tit">' + marcaCab + "</div>";
+        if (marcaCab && !agregar(cabHTML)) { caja.innerHTML = ""; caja.classList.remove("mq-con-pie"); marcaCab = ""; iniFuera = true; nPie--; agregarFijo(cabHTML.replace(/<sup class="mq-fn-ref">\d+<\/sup>/, "")); }
+        else if (!marcaCab) agregarFijo(cabHTML);
+        if (f.notas === "capitulo" || iniFuera) { if (c.resumen.length) notaBloques(c.resumen, lb.resumen); if (c.notasIni.length) notaBloques(c.notasIni); }
+        let primero = true, finFuera = alPie && c.notasFin.length > 0;
+        const ultimoP = alPie && c.notasFin.length ? [...c.bloques].reverse().find(x => x.t === "p") : null;
         for (const b of c.bloques) {
           if (b.t === "sep") { agregarFijo(separadorHTML(f)); primero = true; }
-          else { agregarParrafo(b.runs, primero ? ("mq-pp" + (f.capital && b === c.bloques.find(x => x.t === "p") ? " mq-capital" : "")) : "mq-p"); primero = false; }
+          else if (b.t === "img") {
+            const n = figuras.length + 1, h = figuraHTML(b, n);
+            if (h) { agregarFijo(h); const im = imgs[b.id]; figuras.push({ n, titulo: im.titulo || "", pag: actual.length ? paginas.length : paginas.length - 1 }); }
+            primero = true;
+          } else {
+            let runs = b.runs;
+            if (b === ultimoP) {
+              const fn = pieHTML(nPie + 1, [["", c.notasFin]]);
+              let ok = ponerPie(fn); if (!ok && actual.length) { cerrar(); ok = ponerPie(fn); }
+              if (ok) { nPie++; finFuera = false; runs = [{ t: "\uE010" + nPie + "\uE011", i: false, b: false }].concat(runs); }
+            }
+            agregarParrafo(runs, primero ? ("mq-pp" + (f.capital && b === c.bloques.find(x => x.t === "p") ? " mq-capital" : "")) : "mq-p"); primero = false;
+          }
           hechos++; await respirar();
         }
-        if (f.notas === "capitulo" && c.notasFin.length) notaBloques(c.notasFin);
+        if (f.notas === "final") { if (c.resumen.length) notaBloques(c.resumen, lb.resumen); if (c.notasIni.length) notaBloques(c.notasIni); }
+        if ((f.notas === "capitulo" || f.notas === "final" || finFuera) && c.notasFin.length) notaBloques(c.notasFin);
+        nPieTotal = nPie;
         cerrar();
       }
       /* Apéndice de notas */
@@ -301,7 +359,7 @@
       /* Números del índice */
       const num = i => cl ? (inicioAp >= 0 && i >= inicioAp ? romano(i - inicioAp + 1) : String(i - (inicio[0] || 0) + 1)) : String(i + 1);
       if (cl) paginas.forEach((p, i) => { if (i >= (inicio[0] || 0) && i !== inicioApTit) p.num = num(i); });
-      paginas.forEach(p => { if (p.tipo === "toc") p.html = p.html.replace(/\{\{P(\d+)\}\}/g, (m, i) => inicio[+i] != null ? num(inicio[+i]) : "").replace("{{PA}}", inicioAp >= 0 ? num(inicioAp) : ""); });
+      paginas.forEach(p => { if (p.tipo === "toc") p.html = p.html.replace(/\{\{P(\d+)\}\}/g, (m, i) => inicio[+i] != null ? num(inicio[+i]) : "").replace("{{PA}}", inicioAp >= 0 ? num(inicioAp) : "").replace(/\{\{F(\d+)\}\}/g, (m, k) => { const fg = figuras[+k - 1]; return fg ? num(fg.pag) : ""; }); });
       if (op.progreso) op.progreso(1);
       return { paginas, inicio, inicioAp, inicioApTit, total: paginas.length };
     } finally { host.remove(); }
