@@ -5,7 +5,7 @@
   /* Dibujos esquemáticos (viewBox 0 0 64 64). U = urdimbre gris; la trama va en el color de acento. */
   const U = (xs, y1, y2) => '<path class="pu-u" d="' + xs.map(x => "M" + x + " " + (y1 || 6) + "V" + (y2 || 58)).join("") + '"/>';
   const XS = [10, 18, 26, 34, 42, 50];
-  const fila = (y, desde) => { let d = "M4 " + y; XS.forEach((x, i) => { const arriba = (i + desde) % 2 === 0; d += " L" + (x - 3) + " " + y + (arriba ? " Q" + x + " " + (y - 4) + " " + (x + 3) + " " + y : " M" + (x + 3) + " " + y); }); return '<path class="pu-t" d="' + d + ' L60 ' + y + '"/>'; };
+  const fila = (y, desde) => { let d = ""; XS.forEach((x, i) => { if ((i + desde) % 2) d += "M" + x + " " + (y - 3) + "V" + (y + 3); }); return '<path class="pu-t" d="M4 ' + y + 'H60"/>' + (d ? '<path class="pu-u" stroke-width="2.5" d="' + d + '"/>' : ""); };
   const DIB = {
     tafetan: U(XS) + fila(16, 0) + fila(26, 1) + fila(36, 0) + fila(46, 1),
     fazUrdimbre: U([8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56]) + '<path class="pu-t" d="M4 20H60M4 32H60M4 44H60" stroke-dasharray="2 2"/>',
@@ -160,7 +160,7 @@
       nombre: T("Montaje en ocho", "Figure-eight cast-on", "Montagem em oito"),
       para: T("Poner la lana en las clavijas para empezar a tejer en el telar circular de punto.", "Put the yarn on the pegs to start on the knitting loom.", "Colocar a lã nos pinos para começar no tear de tricô."),
       pasos: [T("Ata la punta a la clavija de anclaje.", "Tie the end to the anchor peg.", "Amarre a ponta no pino de ancoragem."),
-        T("Rodea cada clavija en sentido contrario a las agujas del reloj, formando una «e».", "Wrap each peg counter-clockwise, forming an \u201ce\u201d.", "Envolva cada pino no sentido anti-horário, formando um \u201ce\u201d."),
+        T("Rodea cada clavija con una vuelta completa, formando una «e», y pasa a la siguiente.", "Wrap each peg with one full turn, forming an \u201ce\u201d, and move to the next.", "Envolva cada pino com uma volta completa, formando um \u201ce\u201d, e passe ao seguinte."),
         T("Da toda la vuelta y haz una segunda vuelta igual: cada clavija queda con dos lazadas.", "Go all the way round and wrap again: each peg has two loops.", "Dê a volta toda e repita: cada pino fica com duas laçadas.")],
       error: T("Lazadas muy apretadas que no suben: envuelve más suelto, sin tirar.", "Loops too tight to lift: wrap more loosely, without pulling.", "Laçadas apertadas que não sobem: envolva mais solto, sem puxar.") },
     puntoE: { nivel: 1, dib: "lazada",
@@ -174,7 +174,7 @@
       nombre: T("Punto derecho en telar", "Loom knit stitch", "Ponto meia no tear"),
       para: T("Se ve como el punto derecho a palillos: más parejo y menos elástico que el «e».", "Looks like needle knit stitch: neater and less stretchy than e-wrap.", "Parece o ponto meia de agulhas: mais regular e menos elástico que o \u201ce\u201d."),
       pasos: [T("Pasa la lana por delante de la clavija, por encima de la lazada que ya tiene.", "Lay the yarn in front of the peg, above the loop already there.", "Passe a lã pela frente do pino, acima da laçada que ele já tem."),
-        T("Con el gancho, baja por la lazada desde arriba y saca la lana nueva formando un lazo.", "Put the hook down through the loop from above and pull the new yarn up into a loop.", "Com o gancho, desça pela laçada por cima e puxe a lã nova formando uma argola."),
+        T("Con el gancho, entra por dentro de la lazada vieja, toma la lana nueva y sácala por la lazada formando un lazo.", "With the hook, go through the old loop, catch the new yarn and pull it through the loop to form a new loop.", "Com o gancho, entre pela laçada velha, pegue a lã nova e puxe pela laçada formando uma argola."),
         T("Saca la lazada vieja y pon el lazo nuevo en la clavija.", "Lift off the old loop and put the new loop on the peg.", "Tire a laçada velha e coloque a argola nova no pino.")],
       error: T("Puntos muy apretados: no tires de la lana entre clavijas.", "Stitches too tight: do not pull the yarn between pegs.", "Pontos muito apertados: não puxe a lã entre os pinos.") },
     cierre: { nivel: 1, dib: "remate",

@@ -294,7 +294,7 @@
     else if (tipo === "calcetines") campos = campo("cc", t("contorno"), c.c || 28);
     else if (tipo === "witral") campos = campo("ca", t("ancho"), c.a || 40) + campo("cl", t("alto_p"), c.l || 120) + campo("cdn", t("densidad"), c.dn || 6) + '<p class="peq suave" style="grid-column:1/-1">' + t("w_ayuda") + "</p>";
     else if (tipo === "clavijas") campos = campo("ca", t("ancho"), c.a || 70) + campo("cl", t("alto_p"), c.l || 100);
-    else campos = campo("ca", t("ancho"), c.a || (tipo === "peine" ? 25 : 20)) + campo("cl", t("alto_p"), c.l || (tipo === "peine" ? 160 : 25));
+    else campos = campo("ca", t("ancho"), c.a || (tipo === "peine" || tipo === "maria" ? 25 : 20)) + campo("cl", t("alto_p"), c.l || (tipo === "peine" || tipo === "maria" ? 160 : 25));
     return '<section class="tarjeta" aria-labelledby="hc"><h2 id="hc">' + ic("regla", 'style="width:22px;height:22px;vertical-align:-4px"') + " " + t("calc") + '</h2><p class="peq suave">' + t("calc_ayuda") + '</p><div class="rejilla" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">' + campos + '</div><div id="calc-res" class="nota ok" style="margin-top:1rem" aria-live="polite"></div></section>';
   }
   function calcTelar(tl, c) {
@@ -315,6 +315,9 @@
     } else if (tipo === "circular") {
       const d = v("cd"); let n = Math.max(11, Math.round(Math.PI * d / 2)); if (n % 2 === 0) n++;
       out.push(t("r_rayos", { n }), t("r_urd", { m: num((n * d / 2 + 30) * 1.1 / 100, 1) })); guardar({ d });
+    } else if (tipo === "maria") {
+      const a = v("ca"), l = v("cl"), hilos = Math.ceil(a * 3), desp = 50;
+      out.push(t("r_hilos", { n: hilos }), t("r_largo_urd", { l: num(l + desp), d: desp }), t("r_urd", { m: num(hilos * (l + desp) / 100, 1) })); guardar({ a, l });
     } else if (tipo === "peine") {
       const a = v("ca"), l = v("cl"), epc = 3, hilos = Math.ceil(a * epc), palitos = Math.ceil(hilos / 2) + 1, desp = 50;
       out.push(t("r_peine", { a: num(a + 4), n: palitos }), t("r_hilos", { n: hilos }), t("r_largo_urd", { l: num(l + desp), d: desp }), t("r_urd", { m: num(hilos * (l + desp) / 100, 1) })); guardar({ a, l });

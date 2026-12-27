@@ -10,7 +10,7 @@
       patrones: "Patrones", patrones_desc: "Dibuja un patrón en cuadrícula, con plantillas o a mano, y llévalo impreso al telar.",
       pt_nuevo: "Nuevo patrón", pt_sin: "Aún no tienes patrones guardados.", pt_nombre: "Nombre", pt_nombre_def: "Patrón {n}",
       pt_telar: "Telar", pt_ancho: "Ancho (cm)", pt_alto: "Alto (cm)", pt_cuadro: "Cada cuadro mide (cm)",
-      pt_cuadro_ayuda: "Con 1 cm y {e} hilos por cm, cada cuadro son unos {h} hilos de urdimbre.",
+      pt_cuadro_ayuda: "Con cuadros de {q} cm y {e} hilos por cm, cada cuadro son unos {h} hilos de urdimbre.",
       pt_colores: "Colores", pt_color: "Color {l}", pt_nombre_color: "Nombre del color {l}", pt_mas_color: "Agregar color", pt_menos_color: "Quitar el último color",
       pt_plantilla: "Plantilla", pt_generar: "Aplicar plantilla", pt_generar_conf: "La plantilla reemplaza lo que ya pintaste. ¿Seguir?",
       pl_vacio: "Vacío (un color)", pl_rayasH: "Rayas a lo ancho", pl_rayasV: "Rayas a lo largo", pl_ajedrez: "Ajedrez", pl_rombo: "Rombos concéntricos",
@@ -58,7 +58,7 @@
       patrones: "Patterns", patrones_desc: "Draw a grid pattern, from a template or by hand, and take it printed to the loom.",
       pt_nuevo: "New pattern", pt_sin: "You have no saved patterns yet.", pt_nombre: "Name", pt_nombre_def: "Pattern {n}",
       pt_telar: "Loom", pt_ancho: "Width (cm)", pt_alto: "Height (cm)", pt_cuadro: "Each square measures (cm)",
-      pt_cuadro_ayuda: "With 1 cm and {e} ends per cm, each square is about {h} warp threads.",
+      pt_cuadro_ayuda: "With {q} cm squares and {e} ends per cm, each square is about {h} warp threads.",
       pt_colores: "Colours", pt_color: "Colour {l}", pt_nombre_color: "Name of colour {l}", pt_mas_color: "Add colour", pt_menos_color: "Remove last colour",
       pt_plantilla: "Template", pt_generar: "Apply template", pt_generar_conf: "The template replaces what you painted. Continue?",
       pl_vacio: "Empty (one colour)", pl_rayasH: "Weft stripes", pl_rayasV: "Warp stripes", pl_ajedrez: "Checkerboard", pl_rombo: "Concentric diamonds",
@@ -106,7 +106,7 @@
       patrones: "Padrões", patrones_desc: "Desenhe um padrão em grade, com modelos ou à mão, e leve impresso ao tear.",
       pt_nuevo: "Novo padrão", pt_sin: "Você ainda não tem padrões salvos.", pt_nombre: "Nome", pt_nombre_def: "Padrão {n}",
       pt_telar: "Tear", pt_ancho: "Largura (cm)", pt_alto: "Altura (cm)", pt_cuadro: "Cada quadrado mede (cm)",
-      pt_cuadro_ayuda: "Com 1 cm e {e} fios por cm, cada quadrado tem uns {h} fios de urdume.",
+      pt_cuadro_ayuda: "Com quadrados de {q} cm e {e} fios por cm, cada quadrado tem uns {h} fios de urdume.",
       pt_colores: "Cores", pt_color: "Cor {l}", pt_nombre_color: "Nome da cor {l}", pt_mas_color: "Adicionar cor", pt_menos_color: "Tirar a última cor",
       pt_plantilla: "Modelo", pt_generar: "Aplicar modelo", pt_generar_conf: "O modelo substitui o que você pintou. Continuar?",
       pl_vacio: "Vazio (uma cor)", pl_rayasH: "Listras na largura", pl_rayasV: "Listras no comprimento", pl_ajedrez: "Xadrez", pl_rombo: "Losangos concêntricos",
@@ -302,7 +302,7 @@
         '<div><label for="pte">' + t("pt_telar") + '</label><select id="pte">' + TELARES.filter(x => x.id !== "calcetines").map(x => opt(x.id, L(x.nombre), p.telar)).join("") + "</select></div>" +
         '<div><label for="pa">' + t("pt_ancho") + '</label><input id="pa" type="number" min="1" step="0.5" inputmode="decimal" value="' + p.ancho + '"></div>' +
         '<div><label for="pl">' + t("pt_alto") + '</label><input id="pl" type="number" min="1" step="0.5" inputmode="decimal" value="' + p.alto + '"></div>' +
-        '<div><label for="pq">' + t("pt_cuadro") + '<span class="ayuda">' + t("pt_cuadro_ayuda", { e: num(d.epc || 2, 1), h: num((d.epc || 2) * p.cuadro, 1) }) + '</span></label><input id="pq" type="number" min="0.25" step="0.25" inputmode="decimal" value="' + p.cuadro + '"></div>' +
+        '<div><label for="pq">' + t("pt_cuadro") + '<span class="ayuda">' + t("pt_cuadro_ayuda", { q: num(p.cuadro, 2), e: num(d.epc || 2, 1), h: num((d.epc || 2) * p.cuadro, 1) }) + '</span></label><input id="pq" type="number" min="0.25" step="0.25" inputmode="decimal" value="' + p.cuadro + '"></div>' +
         '</div><p><button class="btn" id="ptam">' + t("pt_tamano") + "</button></p>" +
         "<h3>" + t("pt_colores") + "</h3>" + p.colores.map((c, i) => '<div class="pt-col"><b>' + LETRA(i) + " " + (SIMB[i] || "") + '</b><input type="color" data-chex="' + i + '" value="' + esc(c.hex) + '" aria-label="' + esc(t("pt_color", { l: LETRA(i) })) + '"><input data-cnom="' + i + '" value="' + esc(c.nombre) + '" aria-label="' + esc(t("pt_nombre_color", { l: LETRA(i) })) + '"></div>').join("") +
         '<p class="fila">' + (p.colores.length < 8 ? '<button class="btn chico" id="cmas">' + ic("mas") + t("pt_mas_color") + "</button>" : "") + (p.colores.length > 2 ? '<button class="btn chico" id="cmenos">' + t("pt_menos_color") + "</button>" : "") + "</p>" +
