@@ -177,6 +177,46 @@
     }
   };
 
+
+  const TXD = {
+    es: { n_descargar: "Descargar", glo_tipografia: "Puedes subir fuentes compradas: quedan solo en tu dispositivo.", d_ayuda: "Elige cómo quieres el libro. Todo se arma en tu dispositivo, sin internet.",
+      dg_imprimir: "Para imprimir", dg_leer: "Para leer en pantalla", dg_respaldo: "Para guardar o mover el proyecto",
+      fx_pdf: "PDF del libro", fx_pdf_d: "Página por página, igual que la vista previa. Para imprimir en casa o en una imprenta.",
+      fx_impo: "PDF con imposición", fx_impo_d: "Páginas ordenadas en pliegos para doblar y coser a mano. Se descarga por cuadernillo.",
+      fx_docx: "Word (.docx)", fx_docx_d: "Para seguir editando en Word, LibreOffice o Google Docs.",
+      fx_epub: "EPUB", fx_epub_d: "Libro electrónico estándar: el texto se adapta a la pantalla. Se abre en Apple Books, Google Play Libros, Kobo, Calibre y Thorium. Kindle lo acepta con «Send to Kindle».",
+      fx_html: "Página web (.html)", fx_html_d: "Un solo archivo que se abre en cualquier navegador, sin internet. Cambia a modo oscuro si tu equipo lo usa.",
+      fx_txt: "Texto (.txt)", fx_txt_d: "Solo el texto, sin formato. Sirve en cualquier equipo y en lectores de voz.",
+      fx_md: "Markdown (.md)", fx_md_d: "Texto con marcas simples para cursivas y títulos. Útil en Obsidian u otras apps de notas.",
+      fx_json: "Proyecto (.json)", fx_json_d: "Copia completa del proyecto para abrirlo en Maqueteo Pro en otro equipo.",
+      fx_nota: "Los formatos de pantalla no llevan tus tipografías subidas: usan la letra del lector. Respeta los derechos de autoría y comparte solo con permiso.",
+      fx_hecho: "Archivo descargado.", ir: "Abrir" },
+    en: { n_descargar: "Download", glo_tipografia: "You can upload purchased fonts: they stay only on your device.", d_ayuda: "Choose how you want the book. Everything is built on your device, offline.",
+      dg_imprimir: "To print", dg_leer: "To read on screen", dg_respaldo: "To keep or move the project",
+      fx_pdf: "Book PDF", fx_pdf_d: "Page by page, as in the preview. To print at home or at a print shop.",
+      fx_impo: "Imposed PDF", fx_impo_d: "Pages arranged on sheets to fold and sew by hand. Downloaded per signature.",
+      fx_docx: "Word (.docx)", fx_docx_d: "To keep editing in Word, LibreOffice or Google Docs.",
+      fx_epub: "EPUB", fx_epub_d: "Standard e-book: the text reflows to the screen. Opens in Apple Books, Google Play Books, Kobo, Calibre and Thorium. Kindle accepts it via “Send to Kindle”.",
+      fx_html: "Web page (.html)", fx_html_d: "One file that opens in any browser, offline. Switches to dark mode if your device uses it.",
+      fx_txt: "Text (.txt)", fx_txt_d: "Just the text, no formatting. Works on any device and with text-to-speech.",
+      fx_md: "Markdown (.md)", fx_md_d: "Text with simple marks for italics and headings. Useful in Obsidian or other note apps.",
+      fx_json: "Project (.json)", fx_json_d: "Full copy of the project to open in Maqueteo Pro on another device.",
+      fx_nota: "Screen formats do not carry your uploaded typefaces: they use the reader’s font. Respect authors’ rights and share only with permission.",
+      fx_hecho: "File downloaded.", ir: "Open" },
+    pt: { n_descargar: "Baixar", glo_tipografia: "Você pode enviar fontes compradas: ficam só no seu dispositivo.", d_ayuda: "Escolha como quer o livro. Tudo é montado no seu dispositivo, sem internet.",
+      dg_imprimir: "Para imprimir", dg_leer: "Para ler na tela", dg_respaldo: "Para guardar ou levar o projeto",
+      fx_pdf: "PDF do livro", fx_pdf_d: "Página por página, igual à prévia. Para imprimir em casa ou numa gráfica.",
+      fx_impo: "PDF com imposição", fx_impo_d: "Páginas organizadas em folhas para dobrar e costurar à mão. Baixa por caderno.",
+      fx_docx: "Word (.docx)", fx_docx_d: "Para continuar editando no Word, LibreOffice ou Google Docs.",
+      fx_epub: "EPUB", fx_epub_d: "Livro digital padrão: o texto se ajusta à tela. Abre no Apple Books, Google Play Livros, Kobo, Calibre e Thorium. O Kindle aceita pelo «Send to Kindle».",
+      fx_html: "Página web (.html)", fx_html_d: "Um só arquivo que abre em qualquer navegador, sem internet. Muda para o modo escuro se o aparelho usar.",
+      fx_txt: "Texto (.txt)", fx_txt_d: "Só o texto, sem formatação. Funciona em qualquer aparelho e com leitura em voz alta.",
+      fx_md: "Markdown (.md)", fx_md_d: "Texto com marcas simples para itálico e títulos. Útil no Obsidian ou outros apps de notas.",
+      fx_json: "Projeto (.json)", fx_json_d: "Cópia completa do projeto para abrir no Maqueteo Pro em outro aparelho.",
+      fx_nota: "Os formatos de tela não levam suas fontes enviadas: usam a letra do leitor. Respeite os direitos autorais e compartilhe só com permissão.",
+      fx_hecho: "Arquivo baixado.", ir: "Abrir" }
+  };
+  Object.keys(TX).forEach(l => Object.assign(TX[l], (window.MQImponer || { TXI: {} }).TXI[l] || {}, TXD[l]));
   /* ---------- Datos ---------- */
   const ESTADOS = ["borrador", "edicion", "listo", "final"];
   const clon = o => JSON.parse(JSON.stringify(o));
@@ -404,22 +444,22 @@
     const f = P.formato;
     const tam = Object.keys(MQ.TAMANOS).map(k => [k, k === "MediaCarta" ? "Media carta (139,7 × 215,9)" : k === "6x9" ? "6 × 9 in (152,4 × 228,6)" : k + " (" + MQ.TAMANOS[k].join(" × ") + ")"]).concat([["custom", t("personalizado")]]);
     const pagina = rejilla(selector("tamano", t("tamano"), tam, true) + (f.tamano === "custom" ? campoNum("ancho", t("ancho"), 0.1, 50, 400) + campoNum("alto", t("alto"), 0.1, 50, 500) : "") +
-      campoNum("mSup", t("m_sup"), 0.1, 0, 60) + campoNum("mInf", t("m_inf"), 0.1, 0, 60) + campoNum("mInt", t("m_int"), 0.1, 0, 60) + campoNum("mExt", t("m_ext"), 0.1, 0, 60) +
+      campoNum("mSup", t("m_sup"), 0.1, 0, 60) + campoNum("mInf", t("m_inf"), 0.1, 0, 60) + campoNum("mInt", t("m_int") + glo("margenInt"), 0.1, 0, 60) + campoNum("mExt", t("m_ext") + glo("margenExt"), 0.1, 0, 60) +
       selector("papel", t("papel"), [["blanco", t("blanco")], ["crema", t("crema")]]) + selector("multiplo", t("multiplo"), [[0, t("ninguno")], [4, 4], [8, 8], [12, 12], [16, 16], [20, 20], [24, 24]])) + '<p class="peq suave">' + t("multiplo_ayuda") + "</p>";
-    const texto = rejilla(campoNum("cuerpo", t("cuerpo"), 0.5, 8, 14) + campoNum("interlinea", t("interlinea"), 0.05, 1, 2.5) + campoNum("sangria", t("sangria"), 0.1, 0, 20)) + casilla("justificar", t("justificar")) + casilla("guiones", t("guiones"));
-    const fuentes = ["fCuerpo", "fTitulos", "fCapitulos", "fNotas", "fFolio", "fCapital"].map(k => selector(k, t("f_" + k.slice(1).toLowerCase()), opsFuentes(), true) + '<div class="mq-muestra" style="font-family:' + esc(MQ.fuente(f[k]).css) + '">' + esc(t("muestra")) + "</div>").join("") +
+    const texto = rejilla(campoNum("cuerpo", t("cuerpo"), 0.5, 8, 14) + campoNum("interlinea", t("interlinea") + glo("interlinea"), 0.05, 1, 2.5) + campoNum("sangria", t("sangria") + glo("sangria"), 0.1, 0, 20)) + casilla("justificar", t("justificar") + glo("justificar")) + casilla("guiones", t("guiones") + glo("guiones"));
+    const fuentes = '<p class="peq">' + t("glo_tipografia") + glo("tipografia") + "</p>" + ["fCuerpo", "fTitulos", "fCapitulos", "fNotas", "fFolio", "fCapital"].map(k => selector(k, t("f_" + k.slice(1).toLowerCase()), opsFuentes(), true) + '<div class="mq-muestra" style="font-family:' + esc(MQ.fuente(f[k]).css) + '">' + esc(t("muestra")) + "</div>").join("") +
       '<p class="fila"><button class="btn" id="subir-fuente">' + ic("subir") + t("subir_fuente") + "</button></p>" +
       K.get("fuentes", []).map(x => '<p class="entre"><span>' + esc(x.nombre) + '</span><button class="btn chico icono" data-borrar-fuente="' + x.id + '" aria-label="' + t("eliminar") + '">' + ic("basura") + "</button></p>").join("") + '<p class="peq suave">' + t("fuente_docx") + "</p>";
-    const capital = casilla("capital", t("capital"), true) + (f.capital ? rejilla(campoNum("capLineas", t("cap_lineas"), 1, 2, 5) + campoNum("capSep", t("cap_sep"), 0.5, 0, 10)) : "");
-    const notas = rejilla(selector("notas", t("notas_pos"), [["capitulo", t("notas_cap")], ["final", t("notas_final")], ["pie", t("notas_pie")], ["apendice", t("notas_ap")], ["omitir", t("notas_omitir")]], true) +
+    const capital = casilla("capital", t("capital") + glo("capital"), true) + (f.capital ? rejilla(campoNum("capLineas", t("cap_lineas"), 1, 2, 5) + campoNum("capSep", t("cap_sep"), 0.5, 0, 10)) : "");
+    const notas = rejilla(selector("notas", t("notas_pos") + glo("notaPie"), [["capitulo", t("notas_cap")], ["final", t("notas_final")], ["pie", t("notas_pie")], ["apendice", t("notas_ap")], ["omitir", t("notas_omitir")]], true) +
       (f.notas === "capitulo" || f.notas === "final" ? selector("notasEstilo", "A / B", [["A", t("estilo_a")], ["B", t("estilo_b")]]) : "")) + (f.notas === "pie" ? '<p class="peq suave">' + t("notas_pie_ayuda") + "</p>" : "");
     const orn = ["rombos", "filete", "estrellas", "hoja", "asteriscos", "tres", "imagen"].map(k => '<button type="button" class="btn chico" data-sep="' + k + '" aria-pressed="' + (f.sep === k) + '">' +
       (MQ.ORNAMENTOS[k] ? '<img alt="" src="' + MQ.svgUrl(MQ.ORNAMENTOS[k]) + '">' : k === "imagen" && f.sepImagen ? '<img alt="" style="object-fit:contain" src="' + f.sepImagen + '">' : "") + t("sep_" + k) + "</button>").join("");
-    const sep = '<span class="etiqueta">' + t("sep_tipo") + '</span><div class="mq-orn">' + orn + "</div>" +
+    const sep = '<span class="etiqueta">' + t("sep_tipo") + glo("separador") + '</span><div class="mq-orn">' + orn + "</div>" +
       (f.sep === "imagen" ? '<p><button class="btn" id="subir-sep">' + ic("foto") + t("sep_subir") + "</button></p>" : "") +
       (f.sep !== "asteriscos" && f.sep !== "tres" ? rejilla((f.sep === "imagen" ? selector("sepOrient", t("sep_orient"), [["h", t("horizontal")], ["v", t("vertical")]]) : "") + campoNum("sepTam", t("sep_tam"), 0.5, 2, 60)) : "") + '<p class="peq suave">' + t("sep_ayuda") + "</p>";
-    const partes = ["cortesia", "mediaPortada", "portada", "interior", "indice", "indiceImg", "apendice", "cortesiaFinal"].map(k => casilla(k, t("p_" + (k === "mediaPortada" ? "media" : k)))).join("") +
-      casilla("capImpar", t("cap_impar")) + casilla("folio", t("folio")) + rejilla(selector("numeros", t("numeros"), [["centro", t("centro")], ["exterior", t("exterior")]]));
+    const partes = ["cortesia", "mediaPortada", "portada", "interior", "indice", "indiceImg", "apendice", "cortesiaFinal"].map(k => casilla(k, t("p_" + (k === "mediaPortada" ? "media" : k)) + (k === "cortesia" ? glo("cortesia") : k === "mediaPortada" ? glo("anteportada") : k === "apendice" ? glo("apendice") : ""))).join("") +
+      casilla("capImpar", t("cap_impar")) + casilla("folio", t("folio") + glo("cabecera")) + rejilla(selector("numeros", t("numeros"), [["centro", t("centro")], ["exterior", t("exterior")]]));
     const limpieza = casilla("limpiar", t("l_limpiar")) + casilla("tipografia", t("l_tipo")) + casilla("hp", t("l_hp")) +
       '<label for="f-terminos">' + t("l_terminos") + '</label><textarea id="f-terminos" data-f="terminos" rows="4" placeholder="' + esc(t("l_terminos_ej")) + '">' + esc(f.terminos || "") + "</textarea>";
     const pls = K.get("plantillas", []);
@@ -489,23 +529,44 @@
   }
   const cargarImg = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
 
-  /* ---------- Vista previa ---------- */
-  let pagVista = 0, zoom = 0, doble = window.innerWidth >= 760, armado = null;
-  function vVista() {
-    if (!P.texto.trim()) return '<h1>' + t("n_vista") + '</h1><p class="vacio">' + t("sin_texto") + '</p><p><a class="btn primario" href="#/editor">' + t("ir_editor") + "</a></p>";
-    procesado();
-    const clave = clavePag(), listo = cachePag && cachePag.clave === clave;
-    if (!listo) return {
-      html: "<h1>" + t("n_vista") + '</h1><div class="tarjeta" aria-live="polite"><p id="arm-txt">' + t("armando") + '</p><div class="mq-progreso"><i id="arm-bar"></i></div><p style="margin-top:.8rem"><button class="btn" id="arm-x">' + t("cancelar_armado") + "</button></p></div>",
+  /* ---------- Diccionario de términos ---------- */
+  const GL = () => (window.GLOSARIO || {})[K.lang] || (window.GLOSARIO || {}).es || {};
+  function glo(k) { const e = GL()[k]; if (!e) return ""; return '<button type="button" class="mq-glo" data-glo="' + k + '" aria-label="' + esc(t("glosario_que", { t: e[0] })) + '" title="' + esc(e[0]) + '">ⓘ</button>'; }
+  function verGlosario(k) {
+    const g = GL();
+    if (k && g[k]) return K.dialogo({ titulo: g[k][0], html: "<p>" + esc(g[k][1]) + '</p><p><button type="button" class="btn chico" data-glo-todo>' + t("glosario_tit") + "</button></p>", botones: [{ texto: t("cerrar"), valor: true, clase: "primario" }] });
+    const items = Object.values(g).sort((a, b) => a[0].localeCompare(b[0], K.lang));
+    return K.dialogo({ titulo: t("glosario_tit"), html: '<dl class="mq-gl-lista">' + items.map(([a, b]) => "<dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd>").join("") + "</dl>", botones: [{ texto: t("cerrar"), valor: true, clase: "primario" }] });
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-glo],[data-glo-todo]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (b.hasAttribute("data-glo-todo")) { const d = b.closest("dialog"); if (d) d.close(); setTimeout(() => verGlosario(), 50); } else verGlosario(b.dataset.glo);
+  }, true);
+
+  /* Armar páginas (compartido por vista previa, imposición y descarga) */
+  function pantallaArmando(titKey) {
+    const clave = clavePag();
+    return {
+      html: "<h1>" + t(titKey) + '</h1><div class="tarjeta" aria-live="polite"><p id="arm-txt">' + t("armando") + '</p><div class="mq-progreso"><i id="arm-bar"></i></div><p style="margin-top:.8rem"><button class="btn" id="arm-x">' + t("cancelar_armado") + "</button></p></div>",
       montar(c) {
         const token = {}; armado = token;
         c.querySelector("#arm-x").onclick = () => { armado = null; location.hash = "#/editor"; };
         const f = clon(P.formato), lib = libro();
         MQ.paginar(lib, f, { progreso: x => { const b = document.getElementById("arm-bar"); if (b && armado === token) b.style.width = Math.round(x * 100) + "%"; }, cancelado: () => armado !== token })
-          .then(res => { if (armado !== token) return; cachePag = { clave, res, meta: lib.meta }; armado = null; if (!P.vista) { P.vista = true; guardarPronto(); } if (/^#\/vista/.test(location.hash)) K.render(); })
+          .then(res => { if (armado !== token) return; cachePag = { clave, res, meta: lib.meta }; armado = null; if (!P.vista) { P.vista = true; guardarPronto(); } if (/^#\/(vista|imponer|descargar)/.test(location.hash)) K.render(); })
           .catch(e => { if (e.message !== "cancelado") { console.error(e); K.toast("⚠ " + e.message); } });
       }
     };
+  }
+  const paginasListas = () => { procesado(); return !!(cachePag && cachePag.clave === clavePag()); };
+
+  /* ---------- Vista previa ---------- */
+  let pagVista = 0, zoom = 0, doble = window.innerWidth >= 760, armado = null;
+  function vVista() {
+    if (!P.texto.trim()) return '<h1>' + t("n_vista") + '</h1><p class="vacio">' + t("sin_texto") + '</p><p><a class="btn primario" href="#/editor">' + t("ir_editor") + "</a></p>";
+    procesado();
+    if (!paginasListas()) return pantallaArmando("n_vista");
     const res = cachePag.res, f = P.formato, meta = cachePag.meta, N = res.total;
     pagVista = Math.max(0, Math.min(pagVista, N - 1));
     let idxs;
@@ -627,7 +688,7 @@
     const ps = lista().filter(e => (colFiltro === "*" || (colFiltro === "" ? !e.coleccion : e.coleccion === colFiltro)) && (!q || (e.nombre + " " + (e.autor || "")).toLowerCase().includes(q))).slice().sort((a, b) => b.modificado - a.modificado);
     const tarjeta = (e, kanban) => '<article class="tarjeta" style="' + (e.id === idActual ? "border-left:6px solid var(--acento)" : "") + '">' +
       '<div class="entre"><label class="casilla" style="margin:0"><input type="checkbox" data-sel="' + e.id + '"' + (sel.has(e.id) ? " checked" : "") + '> <b>' + esc(e.nombre) + "</b></label>" + (e.id === idActual ? '<span class="chip">' + t("actual") + "</span>" : "") + "</div>" +
-      '<p class="peq">' + esc(e.autor || "") + (e.autor ? " · " : "") + (e.palabras || 0).toLocaleString() + " " + t("palabras").toLowerCase() + (e.coleccion ? ' · <span class="chip">' + esc(e.coleccion) + "</span>" : "") + "</p>" +
+      '<p class="peq">' + esc(e.autor || "") + (e.autor ? " · " : "") + (e.palabras || 0).toLocaleString() + " " + t("palabras").toLowerCase() + (e.coleccion ? ' · <span class="chip">' + esc(e.coleccion) + "</span>" : "") + (e.avance ? ' · <span class="chip">' + t("avance_n", { n: e.avance }) + "</span>" : "") + "</p>" +
       (kanban ? '<p class="fila"><button class="btn chico icono" data-mov="' + e.id + '" data-d="-1" aria-label="' + t("mover_izq") + '"' + (e.estado === ESTADOS[0] ? " disabled" : "") + ">" + ic("flecha_izq") + '</button><button class="btn chico primario" data-abrir="' + e.id + '">' + t("abrir") + '</button><button class="btn chico icono" data-mov="' + e.id + '" data-d="1" aria-label="' + t("mover_der") + '"' + (e.estado === ESTADOS[3] ? " disabled" : "") + ">" + ic("flecha_der") + "</button></p>"
         : '<div class="rejilla" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.2rem .8rem"><div><label for="es-' + e.id + '">' + t("estado") + '</label><select id="es-' + e.id + '" data-estado="' + e.id + '">' + ESTADOS.map(s => '<option value="' + s + '"' + (e.estado === s ? " selected" : "") + ">" + t("e_" + s) + "</option>").join("") + "</select></div>" +
           '<div><label for="co-' + e.id + '">' + t("coleccion") + '</label><input id="co-' + e.id + '" list="cols" data-col="' + e.id + '" value="' + esc(e.coleccion || "") + '"></div></div>' +
@@ -749,6 +810,42 @@
     return '<div class="mq-diff">' + out.join("") + "</div>";
   }
 
+  /* ---------- Imposición ---------- */
+  const IMP = window.MQImponer && window.MQImponer.crear({ K, MQ, IMPO: window.IMPO, t, esc, ic, glo,
+    P: () => P, cache: () => cachePag, listo: paginasListas, armando: pantallaArmando, guardar: guardarPronto,
+    perfiles: () => K.get("perfiles-impo", []), guardarPerfiles: l => K.set("perfiles-impo", l), avance: n => actualizarEntrada({ avance: n }) });
+  function vImponer() {
+    if (P.texto.trim() && !paginasListas()) return pantallaArmando("n_imponer");
+    return IMP.vista();
+  }
+
+  /* ---------- Descargar ---------- */
+  function vDescargar() {
+    if (!P.texto.trim()) return '<h1>' + t("n_descargar") + '</h1><p class="vacio">' + t("sin_texto") + '</p><p><a class="btn primario" href="#/editor">' + t("ir_editor") + "</a></p>";
+    if (!paginasListas()) return pantallaArmando("n_descargar");
+    const fila = (k, boton) => '<div class="mq-formato">' + boton + '<span class="peq">' + t("fx_" + k + "_d") + "</span></div>";
+    const b = (k, icono) => '<button class="btn" data-fx="' + k + '">' + ic(icono) + t("fx_" + k) + "</button>";
+    return {
+      html: "<h1>" + t("n_descargar") + '</h1><p class="suave">' + t("d_ayuda") + "</p>" +
+        '<section class="tarjeta"><h2 class="mq-h2">' + t("dg_imprimir") + '</h2><div class="mq-formatos">' + fila("pdf", b("pdf", "imprimir")) + fila("impo", '<a class="btn" href="#/imponer">' + ic("regla") + t("fx_impo") + "</a>") + fila("docx", b("docx", "descargar")) + "</div></section>" +
+        '<section class="tarjeta"><h2 class="mq-h2">' + t("dg_leer") + '</h2><div class="mq-formatos">' + fila("epub", b("epub", "libro")) + fila("html", b("html", "descargar")) + fila("txt", b("txt", "descargar")) + fila("md", b("md", "descargar")) + '</div><p class="peq suave">' + t("fx_nota") + "</p></section>" +
+        '<section class="tarjeta"><h2 class="mq-h2">' + t("dg_respaldo") + '</h2><div class="mq-formatos">' + fila("json", b("json", "descargar")) + "</div></section>",
+      montar(c) {
+        c.querySelectorAll("[data-fx]").forEach(x => x.onclick = async () => {
+          const k = x.dataset.fx;
+          if (k === "pdf" || k === "docx" || k === "json") return exportar(k);
+          await guardarYa();
+          const lib = libro(), f = P.formato, tit = metaFinal().titulo;
+          if (k === "epub") K.descargar(nombreArchivo(tit, "epub"), MQ.epub(lib, f));
+          else if (k === "html") K.descargar(nombreArchivo(tit, "html"), new Blob([MQ.html(lib, f)], { type: "text/html;charset=utf-8" }));
+          else if (k === "txt") K.descargar(nombreArchivo(tit, "txt"), new Blob([MQ.texto(lib, f, false)], { type: "text/plain;charset=utf-8" }));
+          else if (k === "md") K.descargar(nombreArchivo(tit, "md"), new Blob([MQ.texto(lib, f, true)], { type: "text/markdown;charset=utf-8" }));
+          K.toast(t("fx_hecho")); marcarExportado();
+        });
+      }
+    };
+  }
+
   /* ---------- App ---------- */
   const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v16H4z"/><path d="M13 4h7v16h-7z"/><path d="M6.5 8h2M6.5 11h2M6.5 14h2M15.5 8h2M15.5 11h2M15.5 14h2"/></svg>';
   const envolver = fn => (...a) => { if (!P) return "<p>…</p>"; return fn(...a); };
@@ -759,9 +856,9 @@
     icono: ICONO,
     acento: { claro: ["#5B4E72", "#FFFFFF", "#E8E4EF"], oscuro: ["#C3B8D8", "#1C1724", "#302A3A"] },
     textos: TX,
-    nav: [{ ruta: "editor", icono: "lapiz", texto: "n_editor" }, { ruta: "vista", icono: "ojo", texto: "n_vista" }, { ruta: "revisar", icono: "lista", texto: "n_revisar" },
+    nav: [{ ruta: "editor", icono: "lapiz", texto: "n_editor" }, { ruta: "vista", icono: "ojo", texto: "n_vista" }, { ruta: "imponer", icono: "regla", texto: "nav_imponer" }, { ruta: "descargar", icono: "descargar", texto: "n_descargar" }, { ruta: "revisar", icono: "lista", texto: "n_revisar" },
       { ruta: "proyectos", icono: "libro", texto: "n_proyectos" }, { ruta: "historial", icono: "reloj", texto: "n_historial" }],
-    vistas: { editor: envolver(vEditor), vista: envolver(vVista), revisar: envolver(vRevisar), proyectos: envolver(vProyectos), historial: envolver(vHistorial) },
+    vistas: { editor: envolver(vEditor), vista: envolver(vVista), imponer: envolver(vImponer), descargar: envolver(vDescargar), revisar: envolver(vRevisar), proyectos: envolver(vProyectos), historial: envolver(vHistorial) },
     async alIniciar() { await registrarFuentes(); await asegurarActual(); },
     async alBorrar() { P = null; idActual = null; pendiente = false; cacheProc = null; cachePag = null; await asegurarActual(); }
   });
