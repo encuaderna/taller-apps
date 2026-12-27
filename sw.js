@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión e9286cac9f */
-const CACHE = "taller-apps-e9286cac9f";
+/* Generado por herramientas/armar_sw.py. Versión 8eae15d39e */
+const CACHE = "taller-apps-8eae15d39e";
 const ARCHIVOS = ["./",
   "./cajalibro/app.js",
   "./cajalibro/cajalibro.css",
@@ -67,7 +67,9 @@ const ARCHIVOS = ["./",
   "./telares/img/huck.jpg",
   "./telares/img/peine.jpg",
   "./telares/index.html",
-  "./telares/manifest.webmanifest"];
+  "./telares/manifest.webmanifest",
+  "./telares/puntos.js",
+  "./telares/taller.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("taller-apps-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

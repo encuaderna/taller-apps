@@ -37,6 +37,8 @@
     estrella: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     herramienta: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    cuadricula: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+    cuaderno: '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M10 8h6M10 12h6"/>',
     ovillo: '<circle cx="12" cy="12" r="8"/><path d="M5 9c4 1 10 1 14 0M4.5 13c5 1.5 10 1.5 15 0M8 5c-1 4 0 10 2 14M14 4.5c1.5 4 1.5 11 0 15"/>',
     telar: '<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M7 3v18M11 3v18M15 3v18M19 3v18"/><path d="M3 9h18M3 15h18" stroke-dasharray="2 2"/>'
   };

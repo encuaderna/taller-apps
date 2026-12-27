@@ -196,6 +196,7 @@
       columnas_dif: "Dificuldade", columnas_port: "Portabilidade", columnas_tam: "Tamanho", columnas_fab: "Construção", columnas_mat: "Materiais", columnas_usos: "Usos"
     }
   };
+  ["es", "en", "pt"].forEach(l => Object.assign(TX[l], window.TALLER.TX[l]));
 
   /* ---------- Ilustraciones simples por telar (trazo) ---------- */
   const DIB = {
@@ -235,6 +236,7 @@
   const filtrosNivel = (actual, attr) => '<div class="filtros" role="group">' + [0, 1, 2, 3].map(n =>
     '<button class="btn chico" ' + attr + '="' + n + '" aria-pressed="' + (actual === n) + '">' + (n ? t("nivel" + n) : t("todos")) + "</button>").join("") + "</div>";
   const lis = arr => "<ul>" + arr.map(x => "<li>" + esc(L(x)) + "</li>").join("") + "</ul>";
+  let TL = null; const taller = () => TL || (TL = window.TALLER.crear({ t, L, esc, ic, K, TELARES, PROYECTOS, telar, num, lista, nivelChip, tiempo }));
   let filtro = { telNivel: 0, telTexto: "", proNivel: 0, proTexto: "", errTelar: "", fibra: "oveja", quiz: {} };
 
   /* ---------- Inicio ---------- */
@@ -347,6 +349,7 @@
         '<div class="rejilla">' + seccion(t("materiales"), lis(tl.materiales)) + seccion(t("herramientas"), lis(tl.herramientas)) + "</div>" +
         seccion(t("fabricar"), '<ol class="pasos">' + tl.pasos.map(p => "<li>" + esc(L(p)) + "</li>").join("") + "</ol>") +
         calcTelarHTML(tl) +
+        taller().seccionPuntos(tl) +
         '<div class="rejilla">' + seccion(t("ventajas"), lis(tl.ventajas)) + seccion(t("limites"), lis(tl.limites)) + "</div>" +
         seccion(t("errores_fab"), lis(tl.erroresFab)) +
         '<p class="nota ok"><b>' + t("consejo_ini") + ":</b> " + esc(L(tl.consejo)) + "</p>" +
@@ -516,7 +519,7 @@
   /* ---------- Más: herramientas ---------- */
   function vMas() {
     const it = (r, icono, tit, desc) => '<a class="tarjeta" href="#/' + r + '" style="display:flex;gap:.8rem;align-items:flex-start;color:inherit;text-decoration:none"><span style="width:32px;flex:none;color:var(--acento)">' + ic(icono, 'style="width:32px;height:32px"') + "</span><span><b>" + tit + '</b><br><span class="peq suave">' + desc + "</span></span></a>";
-    return "<h1>" + t("herram") + '</h1><div class="rejilla">' + it("errores", "alerta", t("errores"), t("errores_desc")) + it("glosario", "libro", t("glosario"), t("glosario_desc")) + it("comparar", "lista", t("comparar"), t("comparar_desc")) +
+    return "<h1>" + t("herram") + '</h1><div class="rejilla">' + it("puntos", "telar", t("puntos"), t("mas_puntos_desc")) + it("calculadora", "regla", t("calc_t"), t("mas_calc_desc")) + it("materiales", "ovillo", t("n_materiales"), t("mas_mat_desc")) + it("errores", "alerta", t("errores"), t("errores_desc")) + it("glosario", "libro", t("glosario"), t("glosario_desc")) + it("comparar", "lista", t("comparar"), t("comparar_desc")) +
       it("quiz", "estrella", t("quiz_corto"), t("quiz_desc")) + it("perfil", "persona", t("perfil"), t("perfil_desc")) + "</div>" + otrasApps();
   }
   function vErrores() {
@@ -590,9 +593,11 @@
     acento: { claro: ["#8A4B32", "#FFFFFF", "#F1E2D9"], oscuro: ["#E0A98F", "#2A1810", "#3A2A22"] },
     textos: TX,
     nav: [{ ruta: "inicio", icono: "casa", texto: "n_inicio" }, { ruta: "telares", icono: "telar", texto: "n_telares" }, { ruta: "proyectos", icono: "lista", texto: "n_proyectos" },
-      { ruta: "materiales", icono: "ovillo", texto: "n_materiales" }, { ruta: "mas", icono: "herramienta", texto: "n_mas" }],
-    navPadre: { telar: "telares", proyecto: "proyectos", editar: "proyectos", errores: "mas", glosario: "mas", comparar: "mas", quiz: "mas", perfil: "mas" },
+      { ruta: "patrones", icono: "cuadricula", texto: "n_patrones" }, { ruta: "bitacora", icono: "cuaderno", texto: "n_bitacora" }, { ruta: "mas", icono: "herramienta", texto: "n_mas" }],
+    navPadre: { telar: "telares", proyecto: "proyectos", editar: "proyectos", errores: "mas", glosario: "mas", comparar: "mas", quiz: "mas", perfil: "mas", materiales: "mas", puntos: "mas", calculadora: "mas", patron: "patrones", entrada: "bitacora" },
     vistas: { inicio: vInicio, telares: vTelares, telar: vTelar, proyectos: vProyectos, proyecto: vProyecto, editar: vEditar, materiales: vMateriales,
+      patrones: (...a) => taller().vPatrones(...a), patron: (...a) => taller().vPatron(...a), calculadora: (...a) => taller().vCalc(...a), puntos: (...a) => taller().vPuntos(...a),
+      bitacora: () => taller().vBitacora(), entrada: (...a) => taller().vEntrada(...a),
       mas: vMas, errores: vErrores, glosario: vGlosario, comparar: vComparar2, quiz: vQuiz, perfil: vPerfil }
   };
   K.iniciar(APPDEF);
