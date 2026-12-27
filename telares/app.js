@@ -237,7 +237,7 @@
     '<button class="btn chico" ' + attr + '="' + n + '" aria-pressed="' + (actual === n) + '">' + (n ? t("nivel" + n) : t("todos")) + "</button>").join("") + "</div>";
   const lis = arr => "<ul>" + arr.map(x => "<li>" + esc(L(x)) + "</li>").join("") + "</ul>";
   let TL = null; const taller = () => TL || (TL = window.TALLER.crear({ t, L, esc, ic, K, TELARES, PROYECTOS, telar, num, lista, nivelChip, tiempo }));
-  let filtro = { telNivel: 0, telTexto: "", proNivel: 0, proTexto: "", errTelar: "", fibra: "oveja", quiz: {} };
+  let filtro = { telNivel: 0, telTexto: "", proNivel: 0, proCat: "", proTexto: "", errTelar: "", fibra: "oveja", quiz: {} };
 
   /* ---------- Inicio ---------- */
   function vInicio() {
@@ -370,23 +370,25 @@
   function tarjetaProyecto(p) {
     const e = estadoDe(p), tl = telar(p.telar);
     return '<article class="tarjeta"><h3><a href="#/proyecto/' + p.id + '">' + esc(L(p.titulo)) + "</a></h3>" +
-      '<p class="fila">' + nivelChip(p.nivel || 1) + (tl ? '<span class="chip">' + esc(L(tl.nombre)) + "</span>" : "") + (p.min ? '<span class="chip">' + ic("reloj", 'style="width:16px;height:16px"') + " " + tiempo(p.min) + "</span>" : "") + "</p>" +
+      '<p class="fila">' + nivelChip(p.nivel || 1) + (p.cat ? '<span class="chip">' + t("cat_" + p.cat) + "</span>" : "") + (tl ? '<span class="chip">' + esc(L(tl.nombre)) + "</span>" : "") + (p.min ? '<span class="chip">' + ic("reloj", 'style="width:16px;height:16px"') + " " + tiempo(p.min) + "</span>" : "") + "</p>" +
       '<p class="peq"><b>' + t("e_" + e) + "</b> · " + pct(p) + '%</p><div class="barra" aria-hidden="true"><i style="width:' + pct(p) + '%"></i></div></article>';
   }
   function vProyectos() {
     const q = filtro.proTexto.toLowerCase();
-    const filtrar = arr => arr.filter(p => (!filtro.proNivel || (p.nivel || 1) === filtro.proNivel) && (!q || L(p.titulo).toLowerCase().includes(q)));
+    const filtrar = arr => arr.filter(p => (!filtro.proNivel || (p.nivel || 1) === filtro.proNivel) && (!filtro.proCat || p.cat === filtro.proCat) && (!q || L(p.titulo).toLowerCase().includes(q)));
     const base = filtrar(PROYECTOS), mios = filtrar(propios());
     return {
       html: '<div class="entre"><h1>' + t("n_proyectos") + '</h1><a class="btn primario" href="#/editar">' + ic("mas") + t("nuevo") + "</a></div>" +
         '<label for="bp">' + t("buscar_proy") + '</label><input id="bp" type="search" value="' + esc(filtro.proTexto) + '">' +
         '<div style="margin-top:.6rem">' + filtrosNivel(filtro.proNivel, "data-fp") + "</div>" +
+          '<div class="filtros" role="group" aria-label="' + esc(t("cat_t")) + '" style="margin-top:.4rem">' + ["", "tapiz", "mesa", "prendas", "bolsos", "arte", "cama", "cinturones"].map(k => '<button class="btn chico" data-fc="' + k + '" aria-pressed="' + (filtro.proCat === k) + '">' + (k ? t("cat_" + k) : t("cat_todas")) + "</button>").join("") + "</div>" +
         (mios.length ? "<h2>" + t("mis_proyectos") + '</h2><div class="rejilla">' + mios.map(tarjetaProyecto).join("") + "</div>" : "") +
         [1, 2, 3].filter(n => !filtro.proNivel || n === filtro.proNivel).map(n => { const ps = base.filter(p => p.nivel === n); return ps.length ? "<h2>" + t("nivel" + n) + '</h2><div class="rejilla">' + ps.map(tarjetaProyecto).join("") + "</div>" : ""; }).join("") +
         (!base.length && !mios.length ? '<p class="vacio">' + t("sin_res") + "</p>" : ""),
       montar(c) {
         c.querySelector("#bp").addEventListener("input", e => { filtro.proTexto = e.target.value; const pos = e.target.selectionStart; K.render(); const i = document.getElementById("bp"); i.focus(); i.setSelectionRange(pos, pos); });
         c.querySelectorAll("[data-fp]").forEach(b => b.onclick = () => { filtro.proNivel = +b.dataset.fp; K.render(); });
+        c.querySelectorAll("[data-fc]").forEach(b => b.onclick = () => { filtro.proCat = b.dataset.fc; K.render(); });
       }
     };
   }

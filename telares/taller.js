@@ -3,7 +3,7 @@
 (function () {
   const TX = {
     es: {
-      n_patrones: "Patrones", n_bitacora: "Bitácora",
+      cat_t: "Categoría", cat_todas: "Todas las categorías", cat_tapiz: "Tapiz", cat_mesa: "Mesa y cocina", cat_prendas: "Prendas", cat_bolsos: "Bolsos", cat_arte: "Arte contemporáneo", cat_cama: "Ropa de cama y cojines", cat_cinturones: "Cinturones y cintas", n_patrones: "Patrones", n_bitacora: "Bitácora",
       puntos: "Puntos más comunes", puntos_desc: "Cómo hacer los puntos y técnicas que más se usan en cada telar.", puntos_ver: "Ver todos los puntos",
       pu_para: "Para qué sirve", pu_pasos: "Cómo se hace", pu_error: "Error típico", pu_telares: "Se usa en",
       pu_dib: "Dibujo esquemático: la urdimbre en gris y la trama en color.",
@@ -51,7 +51,7 @@
       mas_puntos_desc: "Pasos, dibujo y error típico de cada punto.", mas_calc_desc: "Urdimbre y trama según telar, punto y patrón.", mas_mat_desc: "Fibras, grosores y dónde comprar."
     },
     en: {
-      n_patrones: "Patterns", n_bitacora: "Journal",
+      cat_t: "Category", cat_todas: "All categories", cat_tapiz: "Wall hangings", cat_mesa: "Table and kitchen", cat_prendas: "Garments", cat_bolsos: "Bags", cat_arte: "Contemporary art", cat_cama: "Bedding and cushions", cat_cinturones: "Belts and bands", n_patrones: "Patterns", n_bitacora: "Journal",
       puntos: "Most common stitches", puntos_desc: "How to do the stitches and techniques most used on each loom.", puntos_ver: "See all stitches",
       pu_para: "What it is for", pu_pasos: "How to do it", pu_error: "Typical mistake", pu_telares: "Used on",
       pu_dib: "Schematic drawing: warp in grey, weft in colour.",
@@ -99,7 +99,7 @@
       mas_puntos_desc: "Steps, drawing and typical mistake for each stitch.", mas_calc_desc: "Warp and weft by loom, stitch and pattern.", mas_mat_desc: "Fibres, weights and where to buy."
     },
     pt: {
-      n_patrones: "Padrões", n_bitacora: "Diário",
+      cat_t: "Categoria", cat_todas: "Todas as categorias", cat_tapiz: "Tapeçaria", cat_mesa: "Mesa e cozinha", cat_prendas: "Roupas", cat_bolsos: "Bolsas", cat_arte: "Arte contemporânea", cat_cama: "Roupa de cama e almofadas", cat_cinturones: "Cintos e fitas", n_patrones: "Padrões", n_bitacora: "Diário",
       puntos: "Pontos mais comuns", puntos_desc: "Como fazer os pontos e técnicas mais usados em cada tear.", puntos_ver: "Ver todos os pontos",
       pu_para: "Para que serve", pu_pasos: "Como se faz", pu_error: "Erro típico", pu_telares: "Usado em",
       pu_dib: "Desenho esquemático: urdume em cinza, trama em cor.",
