@@ -244,4 +244,8 @@
       variacion: T("Teje la caña de un color y el pie de otro.", "Knit the leg in one colour and the foot in another.", "Teça o cano de uma cor e o pé de outra.") }
   ];
   N.forEach(p => D.PROYECTOS.push(p));
+  /* Dibujos de referencia (de las láminas de Andrea, 28-dic-2026). Los que faltan se agregarán cuando estén corregidos. */
+  const CON_IMG = ["posavasos", "tapiz", "posacircular", "parche", "monedero", "texturascarton", "mandala", "cinturonpeine", "bufanda", "cinta", "tapizrelieve", "cojinbastidor", "encontrados",
+    "aroabierto", "individuales", "caminomesa", "tote", "panococina", "almohada", "asabolso", "ribete", "huck", "challeno", "cartera", "mixta", "piecama", "cinturondiag", "cojinhuck", "parcalcetines"];
+  D.PROYECTOS.forEach(p => { if (CON_IMG.includes(p.id)) p.img = "img/proy/" + p.id + ".jpg"; });
 })();

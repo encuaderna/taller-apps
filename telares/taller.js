@@ -3,7 +3,7 @@
 (function () {
   const TX = {
     es: {
-      cat_t: "Categoría", cat_todas: "Todas las categorías", cat_tapiz: "Tapiz", cat_mesa: "Mesa y cocina", cat_prendas: "Prendas", cat_bolsos: "Bolsos", cat_arte: "Arte contemporáneo", cat_cama: "Ropa de cama y cojines", cat_cinturones: "Cinturones y cintas", n_patrones: "Patrones", n_bitacora: "Bitácora",
+      cat_t: "Categoría", proy_img_alt: "Dibujo de referencia: {t}", proy_img_nota: "Dibujo de referencia generado con IA. Tu pieza puede verse distinta.", cat_todas: "Todas las categorías", cat_tapiz: "Tapiz", cat_mesa: "Mesa y cocina", cat_prendas: "Prendas", cat_bolsos: "Bolsos", cat_arte: "Arte contemporáneo", cat_cama: "Ropa de cama y cojines", cat_cinturones: "Cinturones y cintas", n_patrones: "Patrones", n_bitacora: "Bitácora",
       puntos: "Puntos más comunes", puntos_desc: "Cómo hacer los puntos y técnicas que más se usan en cada telar.", puntos_ver: "Ver todos los puntos",
       pu_para: "Para qué sirve", pu_pasos: "Cómo se hace", pu_error: "Error típico", pu_telares: "Se usa en",
       pu_dib: "Dibujo esquemático: la urdimbre en gris y la trama en color.",
@@ -51,7 +51,7 @@
       mas_puntos_desc: "Pasos, dibujo y error típico de cada punto.", mas_calc_desc: "Urdimbre y trama según telar, punto y patrón.", mas_mat_desc: "Fibras, grosores y dónde comprar."
     },
     en: {
-      cat_t: "Category", cat_todas: "All categories", cat_tapiz: "Wall hangings", cat_mesa: "Table and kitchen", cat_prendas: "Garments", cat_bolsos: "Bags", cat_arte: "Contemporary art", cat_cama: "Bedding and cushions", cat_cinturones: "Belts and bands", n_patrones: "Patterns", n_bitacora: "Journal",
+      cat_t: "Category", proy_img_alt: "Reference drawing: {t}", proy_img_nota: "AI-generated reference drawing. Your piece may look different.", cat_todas: "All categories", cat_tapiz: "Wall hangings", cat_mesa: "Table and kitchen", cat_prendas: "Garments", cat_bolsos: "Bags", cat_arte: "Contemporary art", cat_cama: "Bedding and cushions", cat_cinturones: "Belts and bands", n_patrones: "Patterns", n_bitacora: "Journal",
       puntos: "Most common stitches", puntos_desc: "How to do the stitches and techniques most used on each loom.", puntos_ver: "See all stitches",
       pu_para: "What it is for", pu_pasos: "How to do it", pu_error: "Typical mistake", pu_telares: "Used on",
       pu_dib: "Schematic drawing: warp in grey, weft in colour.",
@@ -99,7 +99,7 @@
       mas_puntos_desc: "Steps, drawing and typical mistake for each stitch.", mas_calc_desc: "Warp and weft by loom, stitch and pattern.", mas_mat_desc: "Fibres, weights and where to buy."
     },
     pt: {
-      cat_t: "Categoria", cat_todas: "Todas as categorias", cat_tapiz: "Tapeçaria", cat_mesa: "Mesa e cozinha", cat_prendas: "Roupas", cat_bolsos: "Bolsas", cat_arte: "Arte contemporânea", cat_cama: "Roupa de cama e almofadas", cat_cinturones: "Cintos e fitas", n_patrones: "Padrões", n_bitacora: "Diário",
+      cat_t: "Categoria", proy_img_alt: "Desenho de referência: {t}", proy_img_nota: "Desenho de referência gerado com IA. Sua peça pode ficar diferente.", cat_todas: "Todas as categorias", cat_tapiz: "Tapeçaria", cat_mesa: "Mesa e cozinha", cat_prendas: "Roupas", cat_bolsos: "Bolsas", cat_arte: "Arte contemporânea", cat_cama: "Roupa de cama e almofadas", cat_cinturones: "Cintos e fitas", n_patrones: "Padrões", n_bitacora: "Diário",
       puntos: "Pontos mais comuns", puntos_desc: "Como fazer os pontos e técnicas mais usados em cada tear.", puntos_ver: "Ver todos os pontos",
       pu_para: "Para que serve", pu_pasos: "Como se faz", pu_error: "Erro típico", pu_telares: "Usado em",
       pu_dib: "Desenho esquemático: urdume em cinza, trama em cor.",
@@ -162,7 +162,7 @@
   const COLORES_INI = ["#F2EBDD", "#8A4B32", "#2F3B45", "#C9A227", "#6B7F5A", "#A9B7C6", "#5B4E72", "#B85C5C"];
   const LETRA = i => String.fromCharCode(65 + i);
 
-  const CSS = '.solo-imprimir{display:none}@media print{.solo-imprimir{display:block}.pt-hoja svg{width:100%;height:auto;max-height:22cm}}' +
+  const CSS = '.proy-img{float:right;margin:0 0 .6rem 1rem;max-width:240px;width:42%}.proy-img img{width:100%;height:auto;border-radius:10px;display:block}.proy-mini{display:block;width:120px;height:120px;object-fit:contain;border-radius:8px;margin-bottom:.5rem}@media (max-width:520px){.proy-img{float:none;width:70%;margin:0 auto .6rem}}.solo-imprimir{display:none}@media print{.solo-imprimir{display:block}.pt-hoja svg{width:100%;height:auto;max-height:22cm}}' +
     '.pu-u{stroke:var(--suave);stroke-width:1.5}.pu-u2{stroke:var(--suave);stroke-width:1.5}.pu-t{stroke:var(--acento);stroke-width:2.5}.pu-t2{stroke:var(--texto);stroke-width:2.5}' +
     '.pu-dib{background:var(--papel2);border-radius:10px;padding:.4rem;width:140px;flex:none;color:var(--texto)}.pu-dib svg{width:100%;height:auto;display:block}' +
     '.pu-cuerpo{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}.pu-cuerpo>div{flex:1 1 220px}' +
@@ -172,6 +172,8 @@
     '.pt-filas{max-height:22rem;overflow:auto}.pt-filas li{margin:.15rem 0}@media print{.pt-filas{max-height:none;overflow:visible}}' +
     '.sw{display:inline-block;width:1.1em;height:1.1em;border:1px solid var(--texto);border-radius:3px;vertical-align:-.2em;margin-right:.3em}' +
     '.bt-foto{max-width:220px;border-radius:8px;display:block;margin:.5rem 0}.tabla-c{border-collapse:collapse;width:100%}.tabla-c th,.tabla-c td{border-bottom:1px solid var(--borde);padding:.35rem .4rem;text-align:left}';
+
+  if (typeof document !== "undefined" && !document.getElementById("taller-css")) { const st = document.createElement("style"); st.id = "taller-css"; st.textContent = CSS; document.head.appendChild(st); }
 
   function crear(ctx) {
     const { t, L, esc, ic, K, TELARES, PROYECTOS, telar, num, lista, nivelChip } = ctx;
