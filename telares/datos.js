@@ -110,7 +110,7 @@
       proyectos: ["rombo"]
     },
     {
-      id: "vikingo", nivel: 2, portabilidad: 3, tamano: 1, fabMin: 40, icono: "vikingo", calc: "tablillas",
+      id: "vikingo", nivel: 2, portabilidad: 3, tamano: 1, fabMin: 40, icono: "vikingo", calc: "tablillas", img: "img/vikingo.jpg", imgNota: T("Las tablillas del dibujo son de madera; las de cartón de esta ficha funcionan igual.", "The cards in the drawing are wooden; the cardboard cards in this guide work the same way.", "As placas do desenho são de madeira; as de papelão desta ficha funcionam do mesmo jeito."),
       nombre: T("Telar vikingo (tablillas)", "Viking loom (tablet weaving)", "Tear viking (tecelagem com cartões)"),
       tipo: T("Tejido con tablillas", "Tablet weaving", "Tecelagem com cartões"),
       desc: T("Técnica antigua del norte de Europa y de otras culturas: la urdimbre pasa por tablillas cuadradas con cuatro agujeros. Al girarlas se forma una cinta muy resistente.", "An old technique from northern Europe and other cultures: the warp passes through square tablets with four holes. Turning them makes a very strong band.", "Técnica antiga do norte da Europa e de outras culturas: o urdume passa por cartões quadrados com quatro furos. Ao girá-los forma-se uma fita muito resistente."),
@@ -130,7 +130,7 @@
       proyectos: ["cinta"]
     },
     {
-      id: "clavijas", nivel: 1, portabilidad: 2, tamano: 3, fabMin: 120, icono: "clavijas", calc: "clavijas",
+      id: "clavijas", nivel: 1, portabilidad: 2, tamano: 3, fabMin: 120, icono: "clavijas", calc: "clavijas", img: "img/clavijas.jpg", imgNota: T("El dibujo muestra un solo hilo por clavija; en esta ficha va un hilo doblado, con dos mitades. El hilo cuelga libre, no pasa por el agujero de la tabla.", "The drawing shows one thread per peg; in this guide each peg takes a folded thread, with two halves. The thread hangs free and does not go through the hole in the board.", "O desenho mostra um só fio por pino; nesta ficha vai um fio dobrado, com duas metades. O fio fica solto, não passa pelo furo da tábua."),
       nombre: T("Telar de clavijas para mantas", "Peg loom for blankets", "Tear de pinos para mantas"),
       tipo: T("Tabla con clavijas", "Board with pegs", "Tábua com pinos"),
       desc: T("Una tabla con agujeros y clavijas que tienen un ojo en la base. La urdimbre pasa por las clavijas y se teje con mecha gruesa alrededor de ellas.", "A board with holes and pegs that have an eye at the base. The warp runs through the pegs and you weave thick roving around them.", "Uma tábua com furos e pinos que têm um olho na base. O urdume passa pelos pinos e tece-se com mecha grossa ao redor deles."),
@@ -168,7 +168,7 @@
       proyectos: ["huck"]
     },
     {
-      id: "calcetines", nivel: 2, portabilidad: 3, tamano: 1, fabMin: 180, icono: "calcetines", calc: "calcetines",
+      id: "calcetines", nivel: 2, portabilidad: 3, tamano: 1, fabMin: 180, icono: "calcetines", calc: "calcetines", img: "img/calcetines.jpg", imgNota: T("El aro del dibujo es más ancho; para calcetines mide 9 a 10 cm y las clavijas van más juntas.", "The ring in the drawing is wider; for socks it measures 9 to 10 cm and the pegs are closer together.", "O aro do desenho é mais largo; para meias ele mede 9 a 10 cm e os pinos ficam mais juntos."),
       nombre: T("Telar circular para calcetines", "Circular sock loom", "Tear circular para meias"),
       tipo: T("Telar de clavijas circular", "Circular knitting loom", "Tear circular de pinos"),
       desc: T("Un anillo con clavijas pequeñas muy juntas. No es un telar de urdimbre y trama: forma puntos de tejido como los palillos, en un tubo.", "A ring with small, closely spaced pegs. It is not a warp-and-weft loom: it makes knit stitches, like needles, in a tube.", "Um anel com pinos pequenos bem juntos. Não é um tear de urdume e trama: forma pontos de tricô, como as agulhas, em um tubo."),
