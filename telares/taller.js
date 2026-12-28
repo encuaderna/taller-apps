@@ -6,7 +6,7 @@
       cat_t: "Categoría", proy_img_alt: "Dibujo de referencia: {t}", proy_img_nota: "Dibujo de referencia generado con IA. Tu pieza puede verse distinta.", cat_todas: "Todas las categorías", cat_tapiz: "Tapiz", cat_mesa: "Mesa y cocina", cat_prendas: "Prendas", cat_bolsos: "Bolsos", cat_arte: "Arte contemporáneo", cat_cama: "Ropa de cama y cojines", cat_cinturones: "Cinturones y cintas", n_patrones: "Patrones", n_bitacora: "Bitácora",
       puntos: "Puntos más comunes", puntos_desc: "Cómo hacer los puntos y técnicas que más se usan en cada telar.", puntos_ver: "Ver todos los puntos",
       pu_para: "Para qué sirve", pu_pasos: "Cómo se hace", pu_error: "Error típico", pu_telares: "Se usa en",
-      pu_dib: "Dibujo esquemático: la urdimbre en gris y la trama en color.",
+      pu_dib: "Dibujo esquemático: la urdimbre en gris y la trama en color.", pu_img_alt: "Dibujo del punto: {t}", pu_img_nota: "Dibujo generado con IA: la urdimbre en crudo y la trama en color.",
       patrones: "Patrones", patrones_desc: "Dibuja un patrón en cuadrícula, con plantillas o a mano, y llévalo impreso al telar.",
       pt_nuevo: "Nuevo patrón", pt_sin: "Aún no tienes patrones guardados.", pt_nombre: "Nombre", pt_nombre_def: "Patrón {n}",
       pt_telar: "Telar", pt_ancho: "Ancho (cm)", pt_alto: "Alto (cm)", pt_cuadro: "Cada cuadro mide (cm)",
@@ -54,7 +54,7 @@
       cat_t: "Category", proy_img_alt: "Reference drawing: {t}", proy_img_nota: "AI-generated reference drawing. Your piece may look different.", cat_todas: "All categories", cat_tapiz: "Wall hangings", cat_mesa: "Table and kitchen", cat_prendas: "Garments", cat_bolsos: "Bags", cat_arte: "Contemporary art", cat_cama: "Bedding and cushions", cat_cinturones: "Belts and bands", n_patrones: "Patterns", n_bitacora: "Journal",
       puntos: "Most common stitches", puntos_desc: "How to do the stitches and techniques most used on each loom.", puntos_ver: "See all stitches",
       pu_para: "What it is for", pu_pasos: "How to do it", pu_error: "Typical mistake", pu_telares: "Used on",
-      pu_dib: "Schematic drawing: warp in grey, weft in colour.",
+      pu_dib: "Schematic drawing: warp in grey, weft in colour.", pu_img_alt: "Drawing of the stitch: {t}", pu_img_nota: "AI-generated drawing: warp in natural, weft in colour.",
       patrones: "Patterns", patrones_desc: "Draw a grid pattern, from a template or by hand, and take it printed to the loom.",
       pt_nuevo: "New pattern", pt_sin: "You have no saved patterns yet.", pt_nombre: "Name", pt_nombre_def: "Pattern {n}",
       pt_telar: "Loom", pt_ancho: "Width (cm)", pt_alto: "Height (cm)", pt_cuadro: "Each square measures (cm)",
@@ -102,7 +102,7 @@
       cat_t: "Categoria", proy_img_alt: "Desenho de referência: {t}", proy_img_nota: "Desenho de referência gerado com IA. Sua peça pode ficar diferente.", cat_todas: "Todas as categorias", cat_tapiz: "Tapeçaria", cat_mesa: "Mesa e cozinha", cat_prendas: "Roupas", cat_bolsos: "Bolsas", cat_arte: "Arte contemporânea", cat_cama: "Roupa de cama e almofadas", cat_cinturones: "Cintos e fitas", n_patrones: "Padrões", n_bitacora: "Diário",
       puntos: "Pontos mais comuns", puntos_desc: "Como fazer os pontos e técnicas mais usados em cada tear.", puntos_ver: "Ver todos os pontos",
       pu_para: "Para que serve", pu_pasos: "Como se faz", pu_error: "Erro típico", pu_telares: "Usado em",
-      pu_dib: "Desenho esquemático: urdume em cinza, trama em cor.",
+      pu_dib: "Desenho esquemático: urdume em cinza, trama em cor.", pu_img_alt: "Desenho do ponto: {t}", pu_img_nota: "Desenho gerado com IA: urdume em cru, trama em cor.",
       patrones: "Padrões", patrones_desc: "Desenhe um padrão em grade, com modelos ou à mão, e leve impresso ao tear.",
       pt_nuevo: "Novo padrão", pt_sin: "Você ainda não tem padrões salvos.", pt_nombre: "Nome", pt_nombre_def: "Padrão {n}",
       pt_telar: "Tear", pt_ancho: "Largura (cm)", pt_alto: "Altura (cm)", pt_cuadro: "Cada quadrado mede (cm)",
@@ -164,6 +164,7 @@
 
   const CSS = '.proy-img{float:right;margin:0 0 .6rem 1rem;max-width:240px;width:42%}.proy-img img{width:100%;height:auto;border-radius:10px;display:block}.proy-mini{display:block;width:120px;height:120px;object-fit:contain;border-radius:8px;margin-bottom:.5rem}@media (max-width:520px){.proy-img{float:none;width:70%;margin:0 auto .6rem}}.solo-imprimir{display:none}@media print{.solo-imprimir{display:block}.pt-hoja svg{width:100%;height:auto;max-height:22cm}}' +
     '.pu-u{stroke:var(--suave);stroke-width:1.5}.pu-u2{stroke:var(--suave);stroke-width:1.5}.pu-t{stroke:var(--acento);stroke-width:2.5}.pu-t2{stroke:var(--texto);stroke-width:2.5}' +
+    '.pu-img{margin:0;width:200px;flex:none}.pu-img img{width:100%;height:auto;border-radius:10px;display:block}@media (max-width:520px){.pu-img{width:100%;max-width:300px;margin:0 auto}}' +
     '.pu-dib{background:var(--papel2);border-radius:10px;padding:.4rem;width:140px;flex:none;color:var(--texto)}.pu-dib svg{width:100%;height:auto;display:block}' +
     '.pu-cuerpo{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}.pu-cuerpo>div{flex:1 1 220px}' +
     '.pt-lienzo{max-width:100%;overflow:auto;border:1px solid var(--borde);border-radius:8px;background:var(--papel2);touch-action:none}.pt-lienzo canvas{display:block;cursor:crosshair}' +
@@ -186,7 +187,7 @@
     function fichaPunto(pid, abierto, conTelares) {
       const p = PU.P[pid]; if (!p) return "";
       return '<details class="tarjeta" id="pu-' + pid + '"' + (abierto ? " open" : "") + '><summary><b>' + esc(L(p.nombre)) + "</b> " + nivelChip(p.nivel) + "</summary>" +
-        '<div class="pu-cuerpo" style="margin-top:.6rem"><div class="pu-dib">' + svgPunto(p.dib) + "</div><div>" +
+        '<div class="pu-cuerpo" style="margin-top:.6rem">' + (p.img ? '<figure class="pu-img"><img src="' + p.img + '" alt="' + esc(t("pu_img_alt", { t: L(p.nombre) })) + '" width="200" height="200" loading="lazy"><figcaption class="peq suave">' + t("pu_img_nota") + "</figcaption></figure>" : '<div class="pu-dib">' + svgPunto(p.dib) + "</div>") + "<div>" +
         "<p><b>" + t("pu_para") + ":</b> " + esc(L(p.para)) + "</p><p><b>" + t("pu_pasos") + ':</b></p><ol class="pasos">' + p.pasos.map(x => "<li>" + esc(L(x)) + "</li>").join("") + "</ol>" +
         '<p class="nota aviso"><b>' + t("pu_error") + ":</b> " + esc(L(p.error)) + "</p>" +
         (conTelares ? '<p class="peq suave">' + t("pu_telares") + ": " + telaresDe(pid).map(x => '<a href="#/telar/' + x.id + '">' + esc(L(x.nombre)) + "</a>").join(", ") + "</p>" : "") +
