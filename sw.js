@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión 36d6e6f8d4 */
-const CACHE = "taller-apps-36d6e6f8d4";
+/* Generado por herramientas/armar_sw.py. Versión 55d55357e1 */
+const CACHE = "taller-apps-55d55357e1";
 const ARCHIVOS = ["./",
   "./cajalibro/app.js",
   "./cajalibro/cajalibro.css",
@@ -117,6 +117,7 @@ const ARCHIVOS = ["./",
   "./telares/img/puntos/entrelazado.jpg",
   "./telares/img/puntos/hachurado.jpg",
   "./telares/img/puntos/leno.jpg",
+  "./telares/img/puntos/medallon.jpg",
   "./telares/img/puntos/ranura.jpg",
   "./telares/img/puntos/remate.jpg",
   "./telares/img/puntos/rya.jpg",
