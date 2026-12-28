@@ -22,12 +22,12 @@
       chico: "Chico", mediano: "Mediano", grande: "Grande",
       lo_construi: "Ya lo tengo o lo construí", visto: "Revisado", siguiente: "Siguiente paso sugerido",
       revisar: "Esta ficha es general: los modelos cambian según la región. Contrasta con una fuente o una tejedora con experiencia.",
-      ilus_ia: "Ilustración de referencia generada con IA en la versión anterior de la app.",
+      ilus_ia: "Ilustración de referencia generada con IA.",
       calc: "Calculadora de medidas", calc_ayuda: "Escribe el tamaño de la pieza que quieres tejer. Los resultados son estimaciones.",
       ancho: "Ancho de la pieza (cm)", alto_p: "Alto o largo de la pieza (cm)", diametro: "Diámetro (cm)", n_tablillas: "Número de tablillas", contorno: "Contorno del tubo (cm)",
       densidad: "Hilos de urdimbre por cm", w_ayuda: "El witral se teje con la urdimbre apretada: haz una muestra y cuenta los hilos en 1 cm. Todas las medidas son una estimación.", w_trav: "Travesaños (palos horizontales): 2 de {a} cm o más (dejan {s} cm por lado para amarrar)", w_vert: "Palos verticales: 2 de {l} cm o más", w_dist: "Distancia interior entre travesaños: {d} cm (largo de la pieza + {x} cm para terminar)", w_hilos: "Hilos de urdimbre: {n} ({v} vueltas en ocho)", w_varillas: "Varillas para la calada: 2 de {a} cm", w_amarras: "Amarras: 4, una en cada esquina, con cordel resistente", r_carton: "Cartón: {a} × {b} cm", r_ranuras: "Ranuras: {n} arriba y {n} abajo", r_urd: "Hilo de urdimbre: {m} m aprox.",
       r_listones: "Listón de 2 × 2 cm: 2 piezas de {a} cm y 2 de {b} cm (total {t} cm)", r_clavos: "Clavos: {n} (dos filas alternadas arriba y abajo)",
-      r_rayos: "Rayos (número impar): {n}", r_peine: "Peine de {a} cm: {n} palitos con ojal", r_hilos: "Hilos de urdimbre: {n}",
+      r_rayos: "Rayos (número impar): {n}", r_peine: "Si lo fabricas: peine de {a} cm con {n} palitos con ojal", r_hilos: "Hilos de urdimbre: {n}",
       r_largo_urd: "Largo de cada hilo: {l} cm (incluye {d} cm de desperdicio)", r_clavijas: "Clavijas: {n} · Tabla de {a} cm",
       r_urd_clav: "Urdimbre: {n} hilos dobles de {l} cm", r_clav_calc: "Clavijas: {n} (separación de 0,6 cm, número par)",
       r_tab_hilos: "Hilos: {n} ({t} tablillas × 4)", r_diam: "Diámetro del anillo: {d} cm", q_primero: "Como recién empiezas, practica primero aquí. Después pasa a {x}.",
@@ -85,12 +85,12 @@
       chico: "Small", mediano: "Medium", grande: "Large",
       lo_construi: "I have it or built it", visto: "Reviewed", siguiente: "Suggested next step",
       revisar: "This sheet is general: models vary by region. Check it against a source or an experienced weaver.",
-      ilus_ia: "Reference illustration generated with AI in the previous version of the app.",
+      ilus_ia: "Reference illustration generated with AI.",
       calc: "Size calculator", calc_ayuda: "Enter the size of the piece you want to weave. Results are estimates.",
       ancho: "Piece width (cm)", alto_p: "Piece height or length (cm)", diametro: "Diameter (cm)", n_tablillas: "Number of tablets", contorno: "Tube circumference (cm)",
       densidad: "Warp ends per cm", w_ayuda: "The witral is woven with a dense warp: make a sample and count the ends in 1 cm. All sizes are estimates.", w_trav: "Crossbars (horizontal poles): 2 of {a} cm or more ({s} cm per side for lashing)", w_vert: "Upright poles: 2 of {l} cm or more", w_dist: "Inside distance between crossbars: {d} cm (piece length + {x} cm to finish)", w_hilos: "Warp ends: {n} ({v} figure-eight turns)", w_varillas: "Shed rods: 2 of {a} cm", w_amarras: "Lashings: 4, one at each corner, with strong cord", r_carton: "Cardboard: {a} × {b} cm", r_ranuras: "Notches: {n} at top and {n} at bottom", r_urd: "Warp yarn: about {m} m",
       r_listones: "2 × 2 cm batten: 2 pieces of {a} cm and 2 of {b} cm (total {t} cm)", r_clavos: "Nails: {n} (two staggered rows top and bottom)",
-      r_rayos: "Spokes (odd number): {n}", r_peine: "Heddle {a} cm wide: {n} sticks with holes", r_hilos: "Warp ends: {n}",
+      r_rayos: "Spokes (odd number): {n}", r_peine: "If you build it: heddle {a} cm wide with {n} sticks with holes", r_hilos: "Warp ends: {n}",
       r_largo_urd: "Length of each end: {l} cm (includes {d} cm loom waste)", r_clavijas: "Pegs: {n} · Board {a} cm",
       r_urd_clav: "Warp: {n} doubled ends of {l} cm", r_clav_calc: "Pegs: {n} (0.6 cm spacing, even number)",
       r_tab_hilos: "Ends: {n} ({t} tablets × 4)", r_diam: "Ring diameter: {d} cm", q_primero: "Since you are just starting, practise here first. Then move on to {x}.",
@@ -148,12 +148,12 @@
       chico: "Pequeno", mediano: "Médio", grande: "Grande",
       lo_construi: "Já tenho ou construí", visto: "Revisado", siguiente: "Próximo passo sugerido",
       revisar: "Esta ficha é geral: os modelos mudam conforme a região. Compare com uma fonte ou uma tecelã experiente.",
-      ilus_ia: "Ilustração de referência gerada com IA na versão anterior do app.",
+      ilus_ia: "Ilustração de referência gerada com IA.",
       calc: "Calculadora de medidas", calc_ayuda: "Digite o tamanho da peça que quer tecer. Os resultados são estimativas.",
       ancho: "Largura da peça (cm)", alto_p: "Altura ou comprimento da peça (cm)", diametro: "Diâmetro (cm)", n_tablillas: "Número de cartões", contorno: "Circunferência do tubo (cm)",
       densidad: "Fios de urdume por cm", w_ayuda: "O witral é tecido com urdume apertado: faça uma amostra e conte os fios em 1 cm. Todas as medidas são estimativas.", w_trav: "Travessas (varas horizontais): 2 de {a} cm ou mais ({s} cm de cada lado para amarrar)", w_vert: "Varas verticais: 2 de {l} cm ou mais", w_dist: "Distância interna entre as travessas: {d} cm (comprimento da peça + {x} cm para arrematar)", w_hilos: "Fios do urdume: {n} ({v} voltas em oito)", w_varillas: "Varetas para a cala: 2 de {a} cm", w_amarras: "Amarrações: 4, uma em cada canto, com cordão resistente", r_carton: "Papelão: {a} × {b} cm", r_ranuras: "Fendas: {n} em cima e {n} embaixo", r_urd: "Fio de urdume: cerca de {m} m",
       r_listones: "Sarrafo de 2 × 2 cm: 2 peças de {a} cm e 2 de {b} cm (total {t} cm)", r_clavos: "Pregos: {n} (duas fileiras alternadas em cima e embaixo)",
-      r_rayos: "Raios (número ímpar): {n}", r_peine: "Pente de {a} cm: {n} palitos com furo", r_hilos: "Fios do urdume: {n}",
+      r_rayos: "Raios (número ímpar): {n}", r_peine: "Se for construir: pente de {a} cm com {n} palitos com furo", r_hilos: "Fios do urdume: {n}",
       r_largo_urd: "Comprimento de cada fio: {l} cm (inclui {d} cm de perda)", r_clavijas: "Pinos: {n} · Tábua de {a} cm",
       r_urd_clav: "Urdume: {n} fios duplos de {l} cm", r_clav_calc: "Pinos: {n} (espaço de 0,6 cm, número par)",
       r_tab_hilos: "Fios: {n} ({t} cartões × 4)", r_diam: "Diâmetro do anel: {d} cm", q_primero: "Como você está começando, pratique primeiro aqui. Depois passe para {x}.",
@@ -213,13 +213,13 @@
   };
   const dibujo = id => '<div class="ilustracion"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (DIB[id] || DIB.bastidor) + "</svg></div>";
   const imagenTelar = (tl, grande) => tl.img
-    ? '<figure style="margin:0"><img class="' + (grande ? "" : "miniatura") + '" src="' + tl.img + '" alt="' + esc(L(tl.nombre)) + '" loading="lazy" style="border-radius:10px;' + (grande ? "max-height:360px;width:auto;display:block;margin:0 auto" : "") + '">' + (grande ? '<figcaption class="peq suave">' + t("ilus_ia") + "</figcaption>" : "") + "</figure>"
+    ? '<figure style="margin:0"><img class="' + (grande ? "" : "miniatura") + '" src="' + tl.img + '" alt="' + esc(L(tl.nombre)) + '" loading="lazy" style="border-radius:10px;' + (grande ? "max-height:360px;width:auto;display:block;margin:0 auto" : "") + '">' + (grande ? '<figcaption class="peq suave">' + t("ilus_ia") + (tl.imgNota ? " " + esc(L(tl.imgNota)) : "") + "</figcaption>" : "") + "</figure>"
     : dibujo(tl.icono);
 
   /* ---------- Estado ---------- */
   const g = (k, d) => K.get(k, d);
   const lista = k => g(k, []);
-  const telar = id => TELARES.find(x => x.id === id);
+  const telar = id => TELARES.find(x => x.id === id || (x.alias || []).includes(id));
   const propios = () => lista("propios");
   const proyecto = id => PROYECTOS.find(p => p.id === id) || propios().find(p => p.id === id);
   const esPropio = p => p && String(p.id).startsWith("p_");
@@ -334,7 +334,7 @@
     c.querySelector("#calc-res").innerHTML = "<ul style='margin:0'>" + out.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
   }
   function vTelar(id) {
-    const tl = telar(id); if (!tl) return vTelares();
+    const tl = telar(id); if (!tl) return vTelares(); id = tl.id;
     const vistos = lista("vistos"), favs = lista("favs"), tengo = lista("construidos");
     if (!vistos.includes(id)) K.set("vistos", vistos.concat(id));
     K.set("recientes", [id].concat(lista("recientes").filter(x => x !== id)).slice(0, 5));
@@ -552,7 +552,7 @@
     const pregunta = (k, opciones) => '<fieldset class="k-grupo"><legend>' + t(k) + '</legend><div class="k-opciones">' + opciones.map(o => '<button class="btn" data-q="' + k + '" data-v="' + o + '" aria-pressed="' + (q[k] === o) + '">' + t(k + o) + "</button>").join("") + "</div></fieldset>";
     let res = "";
     if (q.q1 && q.q2 && q.q3) {
-      const por = { a: ["carton", "circular", "bastidor"], b: ["peine", "maria"], c: ["clavijas", "mapuche"], d: ["vikingo"], e: ["calcetines"] }[q.q2].slice();
+      const por = { a: ["carton", "circular", "bastidor"], b: ["peine"], c: ["clavijas", "mapuche"], d: ["vikingo"], e: ["calcetines"] }[q.q2].slice();
       let orden = por.map(id => telar(id)).sort((x, y) => x.nivel - y.nivel);
       if (q.q3 === "a") orden = orden.filter(x => ["carton", "circular", "vikingo"].includes(x.id)).concat(orden.filter(x => !["carton", "circular", "vikingo"].includes(x.id)));
       if (q.q1 === "c") orden = orden.slice().sort((x, y) => y.nivel - x.nivel);
@@ -590,7 +590,17 @@
   }
 
   /* ---------- Definición de la app ---------- */
+  /* El telar María se unió con el de peine rígido (27-dic-2026): se pasa lo guardado con "maria" a "peine". */
+  async function migrar() {
+    const m = x => x === "maria" ? "peine" : x, uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+    for (const k of ["favs", "vistos", "construidos", "recientes"]) { const v = g(k, null); if (Array.isArray(v) && v.includes("maria")) await K.set(k, uniq(v.map(m))); }
+    const ct = g("calcTelar", null); if (ct && ct.maria) { const n = Object.assign({}, ct); if (!n.peine) n.peine = n.maria; delete n.maria; await K.set("calcTelar", n); }
+    for (const k of ["propios", "patrones", "bitacora"]) { const v = g(k, null); if (Array.isArray(v) && v.some(x => x && x.telar === "maria")) await K.set(k, v.map(x => x && x.telar === "maria" ? Object.assign({}, x, { telar: "peine" }) : x)); }
+    const cl = g("calcTaller", null); if (cl && cl.telar === "maria") await K.set("calcTaller", Object.assign({}, cl, { telar: "peine" }));
+    if (filtro.errTelar === "maria") filtro.errTelar = "peine";
+  }
   const APPDEF = {
+    alIniciar: migrar,
     id: "telares",
     nombre: { es: "Guía de Telares y Tejidos", en: "Looms & Weaving Guide", pt: "Guia de Teares e Tecelagem" },
     lema: { es: TX.es.lema, en: TX.en.lema, pt: TX.pt.lema },

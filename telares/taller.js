@@ -197,6 +197,7 @@
     }
     let filtroPu = "";
     function vPuntos(tid) {
+      if (tid && telar(tid)) tid = telar(tid).id;
       if (tid !== undefined) filtroPu = tid;
       const ids = filtroPu ? (PU.POR_TELAR[filtroPu] || []) : Object.keys(PU.P).sort((a, b) => PU.P[a].nivel - PU.P[b].nivel || L(PU.P[a].nombre).localeCompare(L(PU.P[b].nombre), K.lang));
       return {
@@ -390,6 +391,7 @@
 
     /* ---------- Calculadora ---------- */
     function vCalc(tid, pid) {
+      if (tid && telar(tid)) tid = telar(tid).id;
       const g0 = K.get("calcTaller", {});
       const st = Object.assign({ telar: "bastidor", punto: "tafetan", patron: "", a: 20, l: 25, m100u: 200, m100t: 200 }, g0);
       if (tid && telar(tid) && tid !== st.telar) Object.assign(st, { telar: tid }, DEF[tid] || {}, { punto: (PU.POR_TELAR[tid] || ["tafetan"])[0], factor: undefined });

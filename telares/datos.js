@@ -29,7 +29,7 @@
       proyectos: ["posavasos", "parche"]
     },
     {
-      id: "bastidor", nivel: 1, portabilidad: 3, tamano: 2, fabMin: 90, icono: "bastidor", calc: "bastidor",
+      id: "bastidor", nivel: 1, portabilidad: 3, tamano: 2, fabMin: 90, icono: "bastidor", calc: "bastidor", img: "img/bastidor.jpg",
       nombre: T("Telar de bastidor", "Frame loom", "Tear de bastidor"),
       tipo: T("Marco de madera", "Wooden frame", "Moldura de madeira"),
       desc: T("Un marco de madera con clavos arriba y abajo. Tensa mejor que el cartón y sirve para tapices.", "A wooden frame with nails at top and bottom. It holds tension better than cardboard and suits tapestry.", "Uma moldura de madeira com pregos em cima e embaixo. Tensiona melhor que o papelão e serve para tapeçaria."),
@@ -50,7 +50,7 @@
       proyectos: ["tapiz", "parche"]
     },
     {
-      id: "circular", nivel: 1, portabilidad: 3, tamano: 1, fabMin: 30, icono: "circular", calc: "circular",
+      id: "circular", nivel: 1, portabilidad: 3, tamano: 1, fabMin: 30, icono: "circular", calc: "circular", img: "img/circular.jpg",
       nombre: T("Telar circular o redondo", "Circular loom", "Tear circular"),
       tipo: T("Aro o disco", "Hoop or disc", "Aro ou disco"),
       desc: T("Un aro (de bordado, metálico o de cartón) con urdimbre en forma de rayos. Se teje en espiral desde el centro.", "A hoop (embroidery, metal or cardboard) with spoke-like warp. You weave in a spiral from the centre.", "Um aro (de bordado, metálico ou de papelão) com urdume em raios. Tece-se em espiral a partir do centro."),
@@ -70,11 +70,11 @@
       proyectos: ["posacircular"]
     },
     {
-      id: "peine", nivel: 2, portabilidad: 2, tamano: 2, fabMin: 360, icono: "peine", calc: "peine", img: "img/peine.jpg",
-      nombre: T("Telar de peine rígido", "Rigid heddle loom", "Tear de pente liço"),
+      id: "peine", nivel: 2, portabilidad: 2, tamano: 2, fabMin: 360, icono: "peine", calc: "peine", img: "img/peine.jpg", alias: ["maria"],
+      nombre: T("Telar de peine rígido (telar María)", "Rigid heddle loom (María loom)", "Tear de pente liço (tear Maria)"),
       tipo: T("Telar de mesa con peine", "Table loom with heddle", "Tear de mesa com pente"),
-      desc: T("Un marco con dos rodillos y un peine de ranuras y ojales. Al subir o bajar el peine se abre la calada, así que tejes mucho más rápido.", "A frame with two beams and a heddle of slots and holes. Raising or lowering the heddle opens the shed, so you weave much faster.", "Uma moldura com dois rolos e um pente de fendas e furos. Ao subir ou descer o pente abre-se a cala, e você tece muito mais rápido."),
-      sirve: T("Bufandas, chales, caminos de mesa, telas largas del ancho del peine.", "Scarves, shawls, table runners, long cloth as wide as the heddle.", "Cachecóis, xales, trilhos de mesa, tecidos longos da largura do pente."),
+      desc: T("Un marco con un enjulio atrás y otro adelante, y un peine con ranuras y ojales al centro. Al subir o bajar el peine se abre la calada, así que tejes mucho más rápido. En Chile se le dice telar María. Se compra armado (Ashford u otras marcas, o artesanal) o se puede fabricar.", "A frame with a back beam and a front beam, and a heddle with slots and holes in the middle. Raising or lowering the heddle opens the shed, so you weave much faster. In Chile it is called telar María. You can buy one (Ashford, other brands or handmade) or build it.", "Uma moldura com um rolo atrás e outro na frente, e um pente com fendas e furos no meio. Ao subir ou baixar o pente abre-se a cala, então você tece muito mais rápido. No Chile é chamado de tear Maria. Pode ser comprado pronto (Ashford, outras marcas ou artesanal) ou construído."),
+      sirve: T("Tela: bufandas, chales, paños, caminos de mesa, telas para forrar tapas. Para tapiz conviene un bastidor.", "Cloth: scarves, shawls, towels, table runners, fabric to cover book boards. For tapestry a frame loom works better.", "Tecido: cachecóis, xales, panos, caminhos de mesa, tecidos para forrar capas. Para tapeçaria, melhor um bastidor."),
       materiales: [T("Marco de madera con dos rodillos (enjulios)", "Wooden frame with two beams", "Moldura de madeira com dois rolos (órgãos)"), T("Peine: palitos de helado pegados entre dos listones, con perforación al centro de cada palito", "Heddle: craft sticks glued between two battens, each drilled in the centre", "Pente: palitos de sorvete colados entre dois sarrafos, cada um furado no centro"), T("2 lanzaderas planas", "2 stick shuttles", "2 navetes planas"), T("Cordón para amarrar la urdimbre", "Cord to tie on the warp", "Cordão para amarrar o urdume")],
       herramientas: [T("Taladro con broca de 3 mm", "Drill with 3 mm bit", "Furadeira com broca de 3 mm"), T("Serrucho", "Saw", "Serrote"), T("Lija", "Sandpaper", "Lixa"), T("Gancho de enhebrar", "Threading hook", "Gancho para passar fios")],
       pasos: [T("Arma un marco de madera con un rodillo atrás y otro adelante.", "Build a wooden frame with one beam at the back and one at the front.", "Monte uma moldura com um rolo atrás e outro na frente."),
@@ -83,36 +83,15 @@
         T("Mide y prepara la urdimbre con el largo de la pieza más el desperdicio del telar.", "Measure the warp: piece length plus loom waste.", "Meça o urdume: comprimento da peça mais a perda do tear."),
         T("Enhebra un hilo por ranura y uno por ojal, alternando.", "Thread one end per slot and one per hole, alternating.", "Passe um fio por fenda e um por furo, alternando."),
         T("Enrolla la urdimbre con papel entre capas para que la tensión sea pareja.", "Wind on the warp with paper between layers for even tension.", "Enrole o urdume com papel entre as camadas para uma tensão uniforme.")],
-      ventajas: [T("Teje rápido y parejo.", "Weaves fast and evenly.", "Tece rápido e uniforme."), T("Permite piezas largas.", "Allows long pieces.", "Permite peças longas.")],
-      limites: [T("El ancho está limitado por el peine.", "Width is limited by the heddle.", "A largura é limitada pelo pente."), T("Fabricarlo exige más tiempo y precisión.", "Building one takes more time and precision.", "Construí-lo exige mais tempo e precisão.")],
+      ventajas: [T("Teje rápido y parejo.", "Weaves fast and evenly.", "Tece rápido e uniforme."), T("Permite piezas largas.", "Allows long pieces.", "Permite peças longas."), T("Se consigue en Chile, nuevo, usado o artesanal, si prefieres no fabricarlo.", "Available in Chile, new, used or handmade, if you prefer not to build one.", "Disponível no Chile, novo, usado ou artesanal, se preferir não construir.")],
+      limites: [T("El ancho está limitado por el peine.", "Width is limited by the heddle.", "A largura é limitada pelo pente."), T("Fabricarlo exige más tiempo y precisión.", "Building one takes more time and precision.", "Construí-lo exige mais tempo e precisão."), T("Con un peine solo hace tafetán; otros dibujos van con varilla de recoger.", "With one heddle it weaves tabby; other patterns need a pick-up stick.", "Com um pente só faz tafetá; outros desenhos precisam de vareta.")],
       erroresFab: [T("Ranuras de distinto ancho: la tela queda con rayas.", "Slots of different width cause streaks in the cloth.", "Fendas de larguras diferentes deixam listras no tecido."), T("Ojales con astillas: cortan el hilo. Lija bien.", "Splintered holes cut the yarn. Sand them well.", "Furos com farpas cortam o fio. Lixe bem.")],
       consejo: T("Para la urdimbre, elige un hilo liso y resistente; la lana muy esponjosa se pega en el peine.", "For the warp choose a smooth, strong yarn; very fluffy wool sticks in the heddle.", "Para o urdume, escolha um fio liso e resistente; lã muito felpuda gruda no pente."),
       zurdos: T("Puedes poner la lanzadera en la mano izquierda y empezar desde la izquierda; alterna siempre el lado de entrada.", "Hold the shuttle in your left hand and start from the left; always alternate the entry side.", "Segure a navete com a mão esquerda e comece pela esquerda; alterne sempre o lado de entrada."),
       proyectos: ["bufanda", "camino"]
     },
     {
-      id: "maria", nivel: 2, portabilidad: 2, tamano: 2, fabMin: 60, icono: "maria", calc: "maria",
-      nombre: T("Telar María", "María loom", "Tear Maria"),
-      tipo: T("Telar de peine rígido de mesa (nombre usado en Chile)", "Table rigid heddle loom (name used in Chile)", "Tear de pente liço de mesa (nome usado no Chile)"),
-      desc: T("En Chile se llama telar María al telar de peine rígido de mesa, como los de Ashford o los artesanales. Tiene un enjulio atrás y otro adelante con trinquetes, y un peine con ranuras y ojales al centro. Al subir o bajar el peine se abre la calada.", "In Chile, \u201ctelar María\u201d is the name for the table rigid heddle loom, such as Ashford or handmade ones. It has a back beam and a front beam with ratchets, and a heddle with slots and holes in the middle. Raising or lowering the heddle opens the shed.", "No Chile, \u201ctear Maria\u201d é o nome do tear de pente liço de mesa, como os da Ashford ou os artesanais. Tem um rolo atrás e outro na frente com catracas, e um pente com fendas e furos no meio. Ao subir ou baixar o pente abre-se a cala."),
-      sirve: T("Tela: bufandas, chales, paños, caminos de mesa, telas para forrar tapas. Para tapiz conviene un bastidor.", "Cloth: scarves, shawls, towels, table runners, fabric to cover book boards. For tapestry a frame loom works better.", "Tecido: cachecóis, xales, panos, caminhos de mesa, tecidos para forrar capas. Para tapeçaria, melhor um bastidor."),
-      materiales: [T("Telar María comprado o artesanal (30 a 80 cm de ancho)", "Bought or handmade María loom (30 to 80 cm wide)", "Tear Maria comprado ou artesanal (30 a 80 cm de largura)"), T("Peine de la densidad que vas a usar (por ejemplo, 30/10)", "Heddle in the density you need (for example 7.5 dpi)", "Pente na densidade que vai usar (por exemplo, 30/10)"), T("Naveta o lanzadera plana", "Stick shuttle", "Navete plana"), T("Papel kraft o varillas para enrollar la urdimbre", "Kraft paper or sticks to wind on the warp", "Papel kraft ou varetas para enrolar o urdume")],
-      herramientas: [T("Gancho de enhebrar", "Threading hook", "Gancho para passar fios"), T("2 prensas para fijar el telar a la mesa", "2 clamps to fix the loom to the table", "2 grampos para prender o tear na mesa"), T("Clavija de urdido (para urdido directo)", "Warping peg (for direct warping)", "Pino de urdidura (para urdidura direta)"), T("Tijeras y huincha de medir", "Scissors and tape measure", "Tesoura e fita métrica")],
-      pasos: [T("Arma el telar según su instructivo y revisa que los trinquetes giren y frenen.", "Assemble the loom per its instructions and check the ratchets turn and lock.", "Monte o tear conforme as instruções e confira se as catracas giram e travam."),
-        T("Fija el telar a la mesa con prensas y la clavija de urdido a la distancia del largo de la pieza más 50 cm.", "Clamp the loom to the table and the warping peg at the piece length plus 50 cm.", "Prenda o tear na mesa e o pino de urdidura à distância do comprimento da peça mais 50 cm."),
-        T("Urde directo: pasa lazos de hilo por las ranuras del peine hasta la clavija.", "Warp directly: pull loops through the heddle slots to the peg.", "Urda direto: passe laçadas de fio pelas fendas do pente até o pino."),
-        T("Enrolla la urdimbre en el enjulio de atrás con papel entre capas.", "Wind the warp onto the back beam with paper between layers.", "Enrole o urdume no rolo de trás com papel entre as camadas."),
-        T("Corta los lazos y pasa un hilo de cada ranura al ojal vecino.", "Cut the loops and move one thread from each slot into the next hole.", "Corte as laçadas e passe um fio de cada fenda para o furo vizinho."),
-        T("Amarra adelante en grupos de 2 cm con tensión pareja y teje unas pasadas para ordenar.", "Tie on at the front in 2 cm groups with even tension and weave a few picks to space it.", "Amarre na frente em grupos de 2 cm com tensão igual e teça algumas passadas para organizar.")],
-      ventajas: [T("Teje tela pareja y rápida.", "Weaves even cloth quickly.", "Tece tecido regular e rápido."), T("Piezas largas en un telar de mesa.", "Long pieces on a table loom.", "Peças longas num tear de mesa."), T("Se consigue en Chile, nuevo, usado o artesanal.", "Available in Chile, new, used or handmade.", "Disponível no Chile, novo, usado ou artesanal.")],
-      limites: [T("El ancho máximo es el del peine.", "Maximum width is the heddle width.", "A largura máxima é a do pente."), T("Con un peine solo hace tafetán; otros dibujos van con varilla de recoger.", "With one heddle it weaves tabby; other patterns need a pick-up stick.", "Com um pente só faz tafetá; outros desenhos precisam de vareta."), T("No es el mejor para tapiz de faz de trama.", "Not ideal for weft-faced tapestry.", "Não é o melhor para tapeçaria de face de trama.")],
-      erroresFab: [T("Tensión despareja al amarrar: la tela sale ondulada.", "Uneven tension when tying on: the cloth waves.", "Tensão desigual ao amarrar: o tecido sai ondulado."), T("Urdimbre enrollada sin papel: los hilos se hunden y se aflojan.", "Warp wound on without paper: threads sink and go slack.", "Urdume enrolado sem papel: os fios afundam e afrouxam.")],
-      consejo: T("Para el primer proyecto usa algodón liso de un solo color en la urdimbre y un peine de densidad media.", "For a first project use a smooth single-colour cotton warp and a medium heddle.", "No primeiro projeto use algodão liso de uma só cor no urdume e um pente de densidade média."),
-      zurdos: T("Puedes empezar la trama desde la izquierda; el peine y el urdido funcionan igual.", "You can start the weft from the left; heddle and warping work the same.", "Você pode começar a trama pela esquerda; pente e urdidura funcionam igual."),
-      proyectos: []
-    },
-    {
-      id: "mapuche", nivel: 3, portabilidad: 1, tamano: 3, fabMin: 300, icono: "mapuche", calc: "witral",
+      id: "mapuche", nivel: 3, portabilidad: 1, tamano: 3, fabMin: 300, icono: "mapuche", calc: "witral", img: "img/mapuche.jpg", imgNota: T("El diseño del tejido en la ilustración es genérico: no representa un diseño mapuche.", "The woven design in the illustration is generic: it does not represent a Mapuche design.", "O desenho do tecido na ilustração é genérico: não representa um desenho mapuche."),
       nombre: T("Telar mapuche (witral)", "Mapuche loom (witral)", "Tear mapuche (witral)"),
       tipo: T("Telar vertical de cuatro palos", "Vertical four-pole loom", "Tear vertical de quatro varas"),
       desc: T("Telar vertical tradicional del pueblo mapuche, formado por dos palos verticales y dos horizontales amarrados. Con él se tejen mantas, fajas y piezas con diseños de gran significado.", "The traditional vertical loom of the Mapuche people, made of two vertical and two horizontal poles lashed together. It is used for blankets, sashes and pieces with meaningful designs.", "Tear vertical tradicional do povo mapuche, feito de duas varas verticais e duas horizontais amarradas. Com ele se tecem mantas, faixas e peças com desenhos de grande significado."),
@@ -292,11 +271,11 @@
 
   /* ¿si te pasa esto? → causa → solución */
   const ERRORES = [
-    { id: "cintura", nivel: 1, telares: ["carton", "bastidor", "peine", "maria", "mapuche"],
+    { id: "cintura", nivel: 1, telares: ["carton", "bastidor", "peine", "mapuche"],
       t: T("Los bordes se meten y la pieza se estrecha («cintura»)", "Edges pull in and the piece narrows (‘waisting’)", "As bordas entram e a peça estreita (“cintura”)"),
       causa: T("La trama queda tirante en cada pasada.", "The weft is too tight in each pick.", "A trama fica esticada em cada passada."),
       sol: T("Deja la trama en arco o en diagonal antes de apretar. Mide el ancho cada pocos centímetros.", "Lay the weft in an arc or at an angle before beating. Measure the width every few centimetres.", "Deixe a trama em arco ou na diagonal antes de bater. Meça a largura a cada poucos centímetros.") },
-    { id: "olas", nivel: 1, telares: ["carton", "bastidor", "circular", "peine", "maria"],
+    { id: "olas", nivel: 1, telares: ["carton", "bastidor", "circular", "peine"],
       t: T("El tejido hace olas o bultos", "The weave ripples or bulges", "O tecido faz ondas ou volumes"),
       causa: T("Sobra trama en cada pasada.", "Too much weft in each pick.", "Sobra trama em cada passada."),
       sol: T("Deja una burbuja más chica. En el telar circular, agrega rayos si sigue ondulando.", "Leave a smaller bubble. On a circular loom, add spokes if it still ripples.", "Deixe uma bolha menor. No tear circular, acrescente raios se continuar ondulando.") },
@@ -304,11 +283,11 @@
       t: T("La pieza circular se curva como un plato", "The round piece cups like a bowl", "A peça redonda curva como um prato"),
       causa: T("Se aprieta la trama al girar.", "The weft is pulled as you go round.", "A trama é apertada ao girar."),
       sol: T("Afloja la trama en cada vuelta; en las vueltas exteriores necesitas más hilo que en las interiores.", "Loosen the weft each round; outer rounds need more yarn than inner ones.", "Afrouxe a trama a cada volta; as voltas externas precisam de mais fio que as internas.") },
-    { id: "floja", nivel: 1, telares: ["carton", "bastidor", "maria", "mapuche", "clavijas"],
+    { id: "floja", nivel: 1, telares: ["carton", "bastidor", "peine", "mapuche", "clavijas"],
       t: T("Urdimbre floja o despareja", "Slack or uneven warp", "Urdume frouxo ou irregular"),
       causa: T("Se urdió sin tensión constante, o el marco cede.", "The warp was not wound at a constant tension, or the frame gives.", "O urdume não foi passado com tensão constante, ou a moldura cede."),
       sol: T("Vuelve a tensar hilo por hilo desde un extremo. Un truco: pasa una varilla por detrás para tensar todo junto.", "Re-tension thread by thread from one end. A trick: slide a stick behind to tighten everything at once.", "Retensione fio a fio a partir de uma ponta. Um truque: passe uma vareta por trás para tensionar tudo junto.") },
-    { id: "salto", nivel: 1, telares: ["carton", "bastidor", "peine", "maria"],
+    { id: "salto", nivel: 1, telares: ["carton", "bastidor", "peine"],
       t: T("Aparece un hilo «flotando» sobre la superficie", "A thread ‘floats’ on the surface", "Aparece um fio “flutuando” na superfície"),
       causa: T("Se saltó un hilo de urdimbre al pasar la trama.", "A warp thread was skipped when passing the weft.", "Um fio do urdume foi pulado ao passar a trama."),
       sol: T("Deshaz hasta el error y vuelve a pasar. Revisa cada pasada mirando la tela de frente.", "Unpick back to the mistake and re-pass. Check each pick by looking straight at the cloth.", "Desfaça até o erro e passe de novo. Confira cada passada olhando o tecido de frente.") },
@@ -316,15 +295,15 @@
       t: T("Se abren agujeros entre dos colores", "Holes open between two colours", "Abrem-se buracos entre duas cores"),
       causa: T("Ranuras (kilim) demasiado largas.", "Slits (kilim) that are too long.", "Fendas (kilim) longas demais."),
       sol: T("Limita las ranuras a 1,5 cm, entrelaza los colores o cose la ranura por detrás al terminar.", "Keep slits under 1.5 cm, interlock colours, or sew the slit from the back at the end.", "Limite as fendas a 1,5 cm, entrelace as cores ou costure a fenda por trás no final.") },
-    { id: "deshace", nivel: 1, telares: ["carton", "bastidor", "peine", "maria", "mapuche", "clavijas"],
+    { id: "deshace", nivel: 1, telares: ["carton", "bastidor", "peine", "mapuche", "clavijas"],
       t: T("El tejido se desarma al sacarlo del telar", "The weave unravels when taken off the loom", "O tecido se desfaz ao tirar do tear"),
       causa: T("No hay pasadas de base ni remate.", "No header or finishing picks.", "Não há passadas de base nem arremate."),
       sol: T("Teje 4 pasadas de algodón al inicio y al final, y anuda los flecos de a pares antes de cortar todo.", "Weave 4 cotton picks at start and end, and knot the fringe in pairs before cutting everything.", "Teça 4 passadas de algodão no início e no fim, e amarre as franjas em pares antes de cortar tudo.") },
-    { id: "pega", nivel: 2, telares: ["peine", "maria", "huck"],
+    { id: "pega", nivel: 2, telares: ["peine", "huck"],
       t: T("La urdimbre se pega en el peine y no abre la calada", "Warp sticks in the heddle and the shed will not open", "O urdume gruda no pente e a cala não abre"),
       causa: T("Lana muy peluda o pegajosa en la urdimbre.", "Very hairy or sticky wool in the warp.", "Lã muito felpuda ou pegajosa no urdume."),
       sol: T("Usa una urdimbre lisa (algodón o mezcla con nailon). Si ya está urdida, abre la calada pasando la mano por detrás del peine.", "Use a smooth warp (cotton or nylon blend). If already warped, open the shed by running your hand behind the heddle.", "Use um urdume liso (algodão ou mistura com náilon). Se já urdiu, abra a cala passando a mão por trás do pente.") },
-    { id: "rompe", nivel: 2, telares: ["peine", "maria", "mapuche", "vikingo"],
+    { id: "rompe", nivel: 2, telares: ["peine", "mapuche", "vikingo"],
       t: T("Se corta un hilo de urdimbre", "A warp thread breaks", "Um fio do urdume arrebenta"),
       causa: T("Roce con astillas o tensión excesiva.", "Rubbing on splinters or too much tension.", "Atrito com farpas ou tensão excessiva."),
       sol: T("Pasa un hilo nuevo por el mismo lugar del peine, enróllalo en un alfiler clavado en el tejido y amárralo atrás con la misma tensión. Al terminar, entreteje las puntas. Lija la pieza que lo cortó.", "Thread a new end through the same place in the heddle, wind it round a pin stuck in the cloth and tie it at the back with the same tension. Weave in the ends when finished. Sand whatever cut it.", "Passe um fio novo pelo mesmo lugar do pente, enrole num alfinete preso no tecido e amarre atrás com a mesma tensão. No fim, esconda as pontas. Lixe a peça que o cortou.") },
@@ -336,7 +315,7 @@
       t: T("Se escapan puntos del telar circular", "Stitches slip off the circular loom", "Os pontos escapam do tear circular"),
       causa: T("El tejido no se empuja hacia abajo o la lana está muy suelta.", "The work is not pushed down, or the yarn is too loose.", "O trabalho não é empurrado para baixo ou a lã está frouxa demais."),
       sol: T("Empuja el tejido después de cada vuelta y mantén la lana con tensión suave constante.", "Push the work down after each round and keep a gentle, constant tension.", "Empurre o trabalho após cada volta e mantenha uma tensão suave e constante.") },
-    { id: "fieltro", nivel: 2, telares: ["peine", "maria", "clavijas"],
+    { id: "fieltro", nivel: 2, telares: ["peine", "clavijas"],
       t: T("La lana se apelmaza o fieltra mientras tejes", "Wool mats or felts while you weave", "A lã embola ou feltra enquanto você tece"),
       causa: T("Roce repetido del peine sobre lana muy suave.", "Repeated rubbing of the heddle on very soft wool.", "Atrito repetido do pente em lã muito macia."),
       sol: T("Usa lana con más torsión o una mezcla con sintético en la urdimbre.", "Use a higher-twist wool or a synthetic blend in the warp.", "Use lã com mais torção ou uma mistura com sintético no urdume.") }
@@ -363,26 +342,26 @@
   ];
 
   /* compatibilidad orientativa 0–10 por telar */
-  const IDS = ["carton", "bastidor", "circular", "peine", "maria", "mapuche", "vikingo", "clavijas", "huck", "calcetines"];
+  const IDS = ["carton", "bastidor", "circular", "peine", "mapuche", "vikingo", "clavijas", "huck", "calcetines"];
   const C = a => Object.fromEntries(IDS.map((id, i) => [id, a[i]]));
   const FIBRAS = [
-    { id: "oveja", origen: "animal", nombre: T("Lana de oveja", "Sheep's wool", "Lã de ovelha"), comp: C([10, 10, 7, 9, 9, 10, 6, 10, 5, 6]),
+    { id: "oveja", origen: "animal", nombre: T("Lana de oveja", "Sheep's wool", "Lã de ovelha"), comp: C([10, 10, 7, 9, 10, 6, 10, 5, 6]),
       tip: T("Para principiantes. Si va en la urdimbre, que tenga torsión firme.", "Beginner friendly. If used as warp, choose a firm twist.", "Boa para iniciantes. Se for no urdume, escolha torção firme.") },
-    { id: "merino", origen: "animal", nombre: T("Lana merino", "Merino wool", "Lã merino"), comp: C([6, 8, 7, 7, 7, 7, 4, 7, 5, 8]),
+    { id: "merino", origen: "animal", nombre: T("Lana merino", "Merino wool", "Lã merino"), comp: C([6, 8, 7, 7, 7, 4, 7, 5, 8]),
       tip: T("Suave pero delicada en la urdimbre; puede fieltrarse con el roce.", "Soft but delicate as warp; can felt with rubbing.", "Macia mas delicada no urdume; pode feltrar com o atrito.") },
-    { id: "alpaca", origen: "animal", nombre: T("Alpaca", "Alpaca", "Alpaca"), comp: C([6, 8, 6, 6, 6, 8, 3, 8, 3, 5]),
+    { id: "alpaca", origen: "animal", nombre: T("Alpaca", "Alpaca", "Alpaca"), comp: C([6, 8, 6, 6, 8, 3, 8, 3, 5]),
       tip: T("Muy cálida y con poca elasticidad; mejor en la trama.", "Very warm with little stretch; better as weft.", "Muito quente e pouco elástica; melhor na trama.") },
-    { id: "algodon", origen: "vegetal", nombre: T("Algodón", "Cotton", "Algodão"), comp: C([10, 10, 10, 10, 10, 7, 10, 6, 10, 4]),
+    { id: "algodon", origen: "vegetal", nombre: T("Algodón", "Cotton", "Algodão"), comp: C([10, 10, 10, 10, 7, 10, 6, 10, 4]),
       tip: T("La urdimbre más fácil: liso, firme y sin elasticidad.", "The easiest warp: smooth, firm, no stretch.", "O urdume mais fácil: liso, firme e sem elasticidade.") },
-    { id: "rafia", origen: "vegetal", nombre: T("Rafia o yute", "Raffia or jute", "Ráfia ou juta"), comp: C([7, 8, 8, 4, 4, 5, 2, 6, 2, 1]),
+    { id: "rafia", origen: "vegetal", nombre: T("Rafia o yute", "Raffia or jute", "Ráfia ou juta"), comp: C([7, 8, 8, 4, 5, 2, 6, 2, 1]),
       tip: T("Rígida y texturada; úsala en la trama para piezas decorativas.", "Stiff and textured; use as weft for decorative pieces.", "Rígida e texturizada; use na trama para peças decorativas.") },
-    { id: "acrilico", origen: "sintetica", nombre: T("Acrílico", "Acrylic", "Acrílico"), comp: C([9, 9, 9, 7, 7, 6, 5, 9, 5, 7]),
+    { id: "acrilico", origen: "sintetica", nombre: T("Acrílico", "Acrylic", "Acrílico"), comp: C([9, 9, 9, 7, 6, 5, 9, 5, 7]),
       tip: T("Estira un poco con tensión: en la urdimbre la pieza puede encogerse al sacarla.", "Stretches slightly under tension: as warp the piece may shrink when removed.", "Estica um pouco sob tensão: no urdume a peça pode encolher ao ser retirada.") },
-    { id: "nailon", origen: "sintetica", nombre: T("Nailon o poliéster", "Nylon or polyester", "Náilon ou poliéster"), comp: C([8, 9, 8, 9, 9, 7, 8, 7, 7, 10]),
+    { id: "nailon", origen: "sintetica", nombre: T("Nailon o poliéster", "Nylon or polyester", "Náilon ou poliéster"), comp: C([8, 9, 8, 9, 7, 8, 7, 7, 10]),
       tip: T("Muy resistente: aguanta toda la tensión de la urdimbre y refuerza calcetines.", "Very strong: takes full warp tension and reinforces socks.", "Muito resistente: aguenta toda a tensão do urdume e reforça meias.") },
-    { id: "chenille", origen: "sintetica", nombre: T("Chenille", "Chenille", "Chenille"), comp: C([6, 8, 6, 5, 5, 4, 1, 8, 2, 3]),
+    { id: "chenille", origen: "sintetica", nombre: T("Chenille", "Chenille", "Chenille"), comp: C([6, 8, 6, 5, 4, 1, 8, 2, 3]),
       tip: T("Efecto de peluche en la trama. No la uses en la urdimbre: se rompe.", "Plush effect as weft. Do not use as warp: it breaks.", "Efeito pelúcia na trama. Não use no urdume: arrebenta.") },
-    { id: "reciclada", origen: "reciclada", nombre: T("Lana o tela reciclada", "Recycled yarn or fabric", "Lã ou tecido reciclado"), comp: C([9, 9, 8, 6, 6, 6, 3, 10, 3, 4]),
+    { id: "reciclada", origen: "reciclada", nombre: T("Lana o tela reciclada", "Recycled yarn or fabric", "Lã ou tecido reciclado"), comp: C([9, 9, 8, 6, 6, 3, 10, 3, 4]),
       tip: T("Tiras de tela o lana recuperada de un tejido viejo; ideal para la trama.", "Fabric strips or yarn salvaged from old knitwear; ideal as weft.", "Tiras de tecido ou lã recuperada de uma peça velha; ideal para a trama.") }
   ];
 
