@@ -232,7 +232,7 @@
     calcetines: ["montaje", "puntoE", "puntoDerecho", "cierre"]
   };
   /* Dibujos de cada punto (img/puntos/<id>.jpg). Se asignan por id de punto, no por esquema: «cierre» comparte esquema con «remate» pero es otra técnica. */
-  const CON_IMG = ["tafetan", "torcido", "rya", "bucles", "soumak", "ranura", "entrelazado", "remate", "hachurado", "leno", "encaje", "brooks", "medallon", "huckPunto"];
+  const CON_IMG = ["tafetan", "torcido", "rya", "bucles", "soumak", "ranura", "entrelazado", "remate", "hachurado", "leno", "encaje", "brooks", "medallon", "huckPunto", "vainica"];
   CON_IMG.forEach(id => { if (P[id]) P[id].img = "img/puntos/" + id + ".jpg"; });
   window.PUNTOS = { P, POR_TELAR, DIB };
 })();
