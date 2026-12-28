@@ -427,7 +427,7 @@
     return {
       html: '<p class="no-imprimir"><a href="#/proyectos">← ' + t("n_proyectos") + "</a></p><h1>" + esc(L(p.titulo)) + "</h1>" +
         '<p class="fila">' + nivelChip(p.nivel || 1) + (tl ? '<a class="chip" href="#/telar/' + tl.id + '">' + esc(L(tl.nombre)) + "</a>" : "") + (p.min ? '<span class="chip">' + tiempo(p.min) + "</span>" : "") + '<span class="chip"><b>' + t("e_" + e) + "</b></span></p>" +
-        (L(p.objetivo) ? '<section class="tarjeta">' + (p.img ? '<figure class="proy-img"><img src="' + p.img + '" alt="' + esc(t("proy_img_alt", { t: L(p.titulo) })) + '" width="240" height="240"><figcaption class="peq suave">' + t("proy_img_nota") + "</figcaption></figure>" : "") + "<h2>" + t("objetivo") + "</h2><p>" + esc(L(p.objetivo)) + "</p></section>" : "") +
+        (L(p.objetivo) ? '<section class="tarjeta">' + (p.img ? '<figure class="proy-img"><img src="' + p.img + '" alt="' + esc(t("proy_img_alt", { t: L(p.titulo) })) + '" width="240" height="240"><figcaption class="peq suave">' + t("proy_img_nota") + (p.imgNota ? " " + esc(L(p.imgNota)) : "") + "</figcaption></figure>" : "") + "<h2>" + t("objetivo") + "</h2><p>" + esc(L(p.objetivo)) + "</p></section>" : "") +
         (esPropio(p) ? '<p class="no-imprimir"><a class="btn" href="#/editar/' + p.id + '">' + ic("lapiz") + t("editar_p") + "</a></p>" : "") +
         '<section class="tarjeta"><h2>' + t("materiales") + "</h2>" + (esPropio(p) ? "<ul>" + (p.materiales || []).map(m => "<li>" + esc(m) + "</li>").join("") + "</ul>" : lis(p.materiales)) + "</section>" +
         (esPropio(p) ? "" : calcHiloHTML(p)) +

@@ -222,6 +222,7 @@
 
     /* ---------- Calcetines (telar circular de punto) ---------- */
     { id: "gorro", cat: "prendas", nivel: 1, telar: "calcetines", min: 300, ancho: 50, largo: 22, epc: 0, ppc: 0, desp: 0, punto: true,
+      imgNota: T("En el dibujo el borde se ve acanalado; en el telar sale en punto «e».", "In the drawing the brim looks ribbed; on the loom it comes out in e-wrap.", "No desenho a barra parece canelada; no tear ela sai em ponto «e»."),
       titulo: T("Gorro con borde doblado", "Hat with folded brim", "Gorro com barra dobrada"),
       objetivo: T("Tejer un tubo con punto «e» y cerrar la parte de arriba.", "Knit a tube in e-wrap and gather the top.", "Tecer um tubo em ponto «e» e fechar a parte de cima."),
       materiales: [T("Telar circular de 40 a 48 clavijas (no el de calcetines)", "Round knitting loom with 40 to 48 pegs (not the sock loom)", "Tear circular de 40 a 48 pinos (não o de meias)"), T("Lana gruesa", "Bulky wool", "Lã grossa"), T("Gancho y aguja lanera", "Hook and tapestry needle", "Gancho e agulha de tapeçaria")],
@@ -246,6 +247,7 @@
   N.forEach(p => D.PROYECTOS.push(p));
   /* Dibujos de referencia (de las láminas de Andrea, 28-dic-2026). Los que faltan se agregarán cuando estén corregidos. */
   const CON_IMG = ["posavasos", "tapiz", "posacircular", "parche", "monedero", "texturascarton", "mandala", "cinturonpeine", "bufanda", "cinta", "tapizrelieve", "cojinbastidor", "encontrados",
-    "aroabierto", "individuales", "caminomesa", "tote", "panococina", "almohada", "asabolso", "ribete", "huck", "challeno", "cartera", "mixta", "piecama", "cinturondiag", "cojinhuck", "parcalcetines"];
+    "aroabierto", "individuales", "caminomesa", "tote", "panococina", "almohada", "asabolso", "ribete", "huck", "challeno", "cartera", "mixta", "piecama", "cinturondiag", "cojinhuck", "parcalcetines",
+    "gorro", "cuello", "fundataza", "alfombra", "manta", "bolsomecha", "tapizgrueso", "fajarayas", "toallamanos", "bufandahuck", "tapizgeo"];
   D.PROYECTOS.forEach(p => { if (CON_IMG.includes(p.id)) p.img = "img/proy/" + p.id + ".jpg"; });
 })();
