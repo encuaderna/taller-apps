@@ -612,7 +612,7 @@
     navPadre: { telar: "telares", proyecto: "proyectos", editar: "proyectos", errores: "mas", glosario: "mas", comparar: "mas", quiz: "mas", perfil: "mas", materiales: "mas", puntos: "mas", calculadora: "mas", patron: "patrones", entrada: "bitacora" },
     vistas: { inicio: vInicio, telares: vTelares, telar: vTelar, proyectos: vProyectos, proyecto: vProyecto, editar: vEditar, materiales: vMateriales,
       patrones: (...a) => taller().vPatrones(...a), patron: (...a) => taller().vPatron(...a), calculadora: (...a) => taller().vCalc(...a), puntos: (...a) => taller().vPuntos(...a),
-      bitacora: () => taller().vBitacora(), entrada: (...a) => taller().vEntrada(...a),
+      bitacora: () => taller().vBitacora(), imagen: (...x) => taller().vImagen(...x), tamano: (...x) => taller().vTamano(...x), entrada: (...a) => taller().vEntrada(...a),
       mas: vMas, errores: vErrores, glosario: vGlosario, comparar: vComparar2, quiz: vQuiz, perfil: vPerfil }
   };
   K.iniciar(APPDEF);

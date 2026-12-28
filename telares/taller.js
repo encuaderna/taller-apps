@@ -283,7 +283,7 @@
     function vPatrones(tid) {
       const ps = patrones();
       return {
-        html: '<div class="entre"><h1>' + t("patrones") + '</h1><button class="btn primario" id="ptn">' + ic("mas") + t("pt_nuevo") + '</button></div><p class="suave">' + t("patrones_desc") + "</p>" +
+        html: '<div class="entre"><h1>' + t("patrones") + '</h1><div class="fila"><a class="btn" href="#/imagen' + (tid ? "/" + tid : "") + '">' + ic("foto") + t("im_boton") + '</a><button class="btn primario" id="ptn">' + ic("mas") + t("pt_nuevo") + '</button></div></div><p class="suave">' + t("patrones_desc") + "</p>" +
           (ps.length ? '<div class="rejilla">' + ps.map(p => { const tl = telar(p.telar); return '<article class="tarjeta"><h3><a href="#/patron/' + p.id + '">' + esc(p.nombre) + '</a></h3><p class="fila">' + (tl ? '<span class="chip">' + esc(L(tl.nombre)) + "</span>" : "") + '<span class="chip">' + p.ancho + " × " + p.alto + " cm</span></p>" +
             '<a href="#/patron/' + p.id + '" aria-hidden="true" tabindex="-1" style="display:block;max-width:180px">' + svgPatron(p) + "</a></article>"; }).join("") + "</div>" : '<p class="vacio">' + t("pt_sin") + "</p>"),
         montar(c) { c.querySelector("#ptn").onclick = async () => { const p = nuevoPatron(tid); await guardarPatron(p); location.hash = "#/patron/" + p.id; }; }
@@ -321,7 +321,7 @@
         '<div class="rejilla"><section class="tarjeta"><h2>' + t("pt_cuenta") + '</h2><div id="pley">' + leyenda(p, cuenta) + "</div>" +
         (urdDibuja ? "<h3>" + t("pt_urdido") + '</h3><p class="peq suave">' + t("pt_urdido_ayuda") + '</p><p id="purd">' + esc(urdido(p)) + "</p>" : "") + "</section>" +
         '<section class="tarjeta"><h2>' + t("pt_filas") + '</h2><p class="peq suave">' + t("pt_filas_ayuda") + '</p><ol class="pt-filas" id="pfilas" style="list-style:none;padding:0">' + filas(p).map(x => "<li>" + esc(x) + "</li>").join("") + "</ol></section></div>" +
-        '<p class="fila no-imprimir"><button class="btn primario" onclick="print()">' + ic("imprimir") + t("pt_imprimir") + '</button><a class="btn" href="#/calculadora/' + p.telar + "/" + p.id + '">' + ic("regla") + t("pt_calc") + '</a><a class="btn" href="#/entrada/nueva/' + p.id + '">' + ic("cuaderno") + t("pt_bit") + "</a>" +
+        '<p class="fila no-imprimir"><button class="btn primario" onclick="print()">' + ic("imprimir") + t("pt_imprimir") + '</button><a class="btn" href="#/tamano/' + p.id + '">' + ic("imprimir") + t("tr_boton") + '</a><a class="btn" href="#/calculadora/' + p.telar + "/" + p.id + '">' + ic("regla") + t("pt_calc") + '</a><a class="btn" href="#/entrada/nueva/' + p.id + '">' + ic("cuaderno") + t("pt_bit") + "</a>" +
         '<button class="btn" id="pdup">' + t("pt_dup") + '</button><button class="btn peligro" id="pbor">' + ic("basura") + t("pt_borrar") + "</button></p>";
 
       return {
@@ -522,7 +522,8 @@
       };
     }
 
-    return { seccionPuntos, vPuntos, vPatrones, vPatron, vCalc, vBitacora, vEntrada };
+    let IM = null; const im = () => IM || (IM = window.TALLER.imagen(ctx, { guardarPatron, patron, LETRA, contraste }));
+    return { seccionPuntos, vPuntos, vPatrones, vPatron, vCalc, vBitacora, vEntrada, vImagen: (...a) => im().vImagen(...a), vTamano: (...a) => im().vTamano(...a) };
   }
 
   window.TALLER = { TX, crear };
