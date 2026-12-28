@@ -191,6 +191,7 @@ textarea.mq-editor{min-height:55vh;font-family:var(--fuente);font-size:1rem;line
 .mq-formato{display:grid;grid-template-columns:minmax(11rem,auto) 1fr;gap:.4rem 1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--borde)}
 @media (max-width:560px){.mq-formato{grid-template-columns:1fr}}
 @media (max-width:859px){
-  .k-nav a{padding:.3rem 0}
-  .k-nav a span{white-space:normal;overflow:visible;text-overflow:clip;font-size:min(.66rem,12px);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal}
+  .k-nav{gap:.1rem}
+  .k-nav a{padding:.3rem .1rem;flex:1 1 auto}
+  .k-nav a span{white-space:normal;overflow:visible;text-overflow:clip;font-size:min(.66rem,12px);hyphens:none;-webkit-hyphens:none;overflow-wrap:normal}
 }

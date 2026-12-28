@@ -14,7 +14,7 @@
     <div class="fila" role="group" aria-label="Idioma / Language / Idioma">
       <button class="btn chico" data-l="es">ES</button><button class="btn chico" data-l="en">EN</button><button class="btn chico" data-l="pt">PT</button>
       <button class="btn chico icono" id="tema" aria-label="Modo oscuro / Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div>
-  <p id="t-intro"></p>
+  <p id="t-intro" style="margin-top:1rem"></p>
   <div id="apps"></div>
   <section class="tarjeta"><h2 id="t-priv-t"></h2><p id="t-priv"></p></section>
   <p class="peq suave" id="t-pie"></p>
@@ -23,26 +23,32 @@
 (function () {
   var TX = {
     es: { titulo: "Apps del taller", intro: "Herramientas libres para aprender oficios textiles y de encuadernación. Funcionan en celular, tablet y computador, también sin internet después de la primera visita.",
-      abrir: "Abrir", pronto: "En preparación", priv_t: "Tus datos", priv: "Cada app guarda lo que escribes solo en tu dispositivo. No hay cuentas, publicidad ni seguimiento. Dentro de cada app, en Ajustes, puedes descargar una copia de seguridad o borrar tus datos.",
+      abrir: "Abrir", priv_t: "Tus datos", priv: "Cada app guarda lo que escribes solo en tu dispositivo. No hay cuentas, publicidad ni seguimiento. Dentro de cada app, en Ajustes, puedes descargar una copia de seguridad o borrar tus datos.",
       pie: "Hecho con cariño para el taller. Libre para quien quiera usarlo. Licencia CC BY-NC-SA 4.0: puedes copiarlo y adaptarlo sin fines comerciales, citando la fuente y compartiendo igual." },
     en: { titulo: "Workshop apps", intro: "Free tools for learning textile crafts and bookbinding. They work on phones, tablets and computers, and offline after the first visit.",
-      abrir: "Open", pronto: "In progress", priv_t: "Your data", priv: "Each app saves what you write only on your device. No accounts, ads or tracking. Inside each app, under Settings, you can download a backup or delete your data.",
+      abrir: "Open", priv_t: "Your data", priv: "Each app saves what you write only on your device. No accounts, ads or tracking. Inside each app, under Settings, you can download a backup or delete your data.",
       pie: "Made with care for the workshop. Free for anyone who wants to use it. License CC BY-NC-SA 4.0: you may copy and adapt it non-commercially, with credit, sharing alike." },
     pt: { titulo: "Apps da oficina", intro: "Ferramentas livres para aprender ofícios têxteis e encadernação. Funcionam no celular, tablet e computador, também sem internet depois da primeira visita.",
-      abrir: "Abrir", pronto: "Em preparação", priv_t: "Seus dados", priv: "Cada app salva o que você escreve só no seu aparelho. Sem contas, anúncios nem rastreamento. Dentro de cada app, em Ajustes, você pode baixar uma cópia de segurança ou apagar seus dados.",
+      abrir: "Abrir", priv_t: "Seus dados", priv: "Cada app salva o que você escreve só no seu aparelho. Sem contas, anúncios nem rastreamento. Dentro de cada app, em Ajustes, você pode baixar uma cópia de segurança ou apagar seus dados.",
       pie: "Feito com carinho para a oficina. Livre para quem quiser usar. Licença CC BY-NC-SA 4.0: pode copiar e adaptar sem fins comerciais, citando a fonte e compartilhando igual." }
   };
-  var APPS = [
-    { url: "telares/", n: { es: "Guía de Telares y Tejidos", en: "Looms & Weaving Guide", pt: "Guia de Teares e Tecelagem" }, d: { es: "Fabrica telares y teje proyectos por nivel.", en: "Build looms and weave projects by level.", pt: "Construa teares e teça projetos por nível." } },
-    { url: "https://encuaderna.github.io/ovillo/", n: { es: "Ovillo · Crochet", en: "Ovillo · Crochet", pt: "Ovillo · Crochê" }, d: { es: "Calculadoras, patrones y contador de vueltas.", en: "Calculators, patterns and row counter.", pt: "Calculadoras, padrões e contador de carreiras." } },
-    { url: "https://encuaderna.github.io/imposimple/", n: { es: "ImpoSimple", en: "ImpoSimple", pt: "ImpoSimple" }, d: { es: "Organiza tu libro en cuadernillos para imprimir y coser.", en: "Arrange your book into signatures to print and sew.", pt: "Organize seu livro em cadernos para imprimir e costurar." } },
+  var GRUPOS = [
+  { t: { es: "Libro y encuadernación", en: "Books & bookbinding", pt: "Livro e encadernação" }, apps: [
     { url: "encuadernacion/", n: { es: "Encuadernación Artesanal", en: "Handmade Bookbinding", pt: "Encadernação Artesanal" }, d: { es: "Medidas exactas, pasos guiados, costos y reparaciones.", en: "Exact measurements, guided steps, costs and repairs.", pt: "Medidas exatas, passos guiados, custos e consertos." } },
     { url: "maqueteo/", n: { es: "Maqueteo Pro", en: "Maqueteo Pro", pt: "Maqueteo Pro" }, d: { es: "Convierte un texto pegado en un libro listo para imprimir: PDF y Word.", en: "Turn pasted text into a print-ready book: PDF and Word.", pt: "Transforme um texto colado em um livro pronto para imprimir: PDF e Word." } },
+    { url: "https://encuaderna.github.io/imposimple/", n: { es: "ImpoSimple", en: "ImpoSimple", pt: "ImpoSimple" }, d: { es: "Organiza tu libro en cuadernillos para imprimir y coser.", en: "Arrange your book into signatures to print and sew.", pt: "Organize seu livro em cadernos para imprimir e costurar." } },
     { url: "cajalibro/", n: { es: "CajaLibro Fácil", en: "CajaLibro: Easy Book Boxes", pt: "CajaLibro: Caixas de Livro Fáceis" }, d: { es: "Calcula las piezas de una caja a medida para tu libro: estuche, tapa, almeja y más, con plantilla 1:1.", en: "Work out the pieces of a box made to fit your book: slipcase, lid, clamshell and more, with a 1:1 template.", pt: "Calcule as peças de uma caixa sob medida para o seu livro: estojo, tampa, clamshell e mais, com molde 1:1." } },
-    { n: { es: "Bitácora de encuadernación", en: "Bookbinding log", pt: "Diário de encadernação" } },
-    { n: { es: "Tejido a Palillos", en: "Knitting", pt: "Tricô" } },
+    { url: "https://encuaderna.github.io/encuataller/", n: { es: "EncuaTaller", en: "EncuaTaller", pt: "EncuaTaller" }, d: { es: "25 guías para construir tus herramientas de encuadernación. En español.", en: "25 guides for building your own bookbinding tools. In Spanish.", pt: "25 guias para construir suas ferramentas de encadernação. Em espanhol." } },
+    { url: "https://encuaderna.github.io/encuaderna/", n: { es: "Bitácora de encuadernación", en: "Bookbinding log", pt: "Diário de encadernação" }, d: { es: "Registra tus libros, materiales, técnicas y costos. En español.", en: "Keep a record of your books, materials, techniques and costs. In Spanish.", pt: "Registre seus livros, materiais, técnicas e custos. Em espanhol." } }
+  ] },
+  { t: { es: "Hilo y tejido", en: "Yarn & textiles", pt: "Fio e tecido" }, apps: [
+    { url: "telares/", n: { es: "Guía de Telares y Tejidos", en: "Looms & Weaving Guide", pt: "Guia de Teares e Tecelagem" }, d: { es: "Fabrica telares y teje proyectos por nivel.", en: "Build looms and weave projects by level.", pt: "Construa teares e teça projetos por nível." } },
+    { url: "https://encuaderna.github.io/ovillo/", n: { es: "Ovillo · Crochet", en: "Ovillo · Crochet", pt: "Ovillo · Crochê" }, d: { es: "Calculadoras, patrones y contador de vueltas.", en: "Calculators, patterns and row counter.", pt: "Calculadoras, padrões e contador de carreiras." } },
+    { url: "https://encuaderna.github.io/Crochet/crochet-geometria/", n: { es: "Crochet y Geometría", en: "Crochet & Geometry", pt: "Crochê e Geometria" }, d: { es: "Cómo cambia la forma de un tejido al aumentar o disminuir puntos.", en: "How a fabric changes shape as you increase or decrease stitches.", pt: "Como a forma de um tecido muda ao aumentar ou diminuir pontos." } },
+    { url: "https://encuaderna.github.io/tejido-a-palillos/", n: { es: "Tejido a Palillos", en: "Knitting", pt: "Tricô" }, d: { es: "Puntos paso a paso, proyectos y avance. En español.", en: "Stitches step by step, projects and progress. In Spanish.", pt: "Pontos passo a passo, projetos e progresso. Em espanhol." } },
     { url: "puntocruz/", n: { es: "Punto Cruz Studio", en: "Punto Cruz Studio (cross stitch)", pt: "Punto Cruz Studio (ponto cruz)" }, d: { es: "Convierte una imagen en patrón de punto cruz con hilos DMC, edítalo, imprímelo y marca tu avance.", en: "Turn a picture into a cross-stitch chart with DMC threads, edit it, print it and mark your progress.", pt: "Transforme uma imagem em gráfico de ponto cruz com linhas DMC, edite, imprima e marque seu progresso." } },
-    { n: { es: "Remiendos Fáciles", en: "Easy Mending", pt: "Remendos Fáceis" } }
+    { url: "https://encuaderna.github.io/remiendos-f-ciles/", n: { es: "Remiendos Fáciles", en: "Easy Mending", pt: "Remendos Fáceis" }, d: { es: "Arregla y recicla tu ropa, paso a paso. En español.", en: "Mend and reuse your clothes, step by step. In Spanish.", pt: "Conserte e reaproveite suas roupas, passo a passo. Em espanhol." } }
+  ] }
   ];
   var prefs = {}; try { prefs = JSON.parse(localStorage.getItem("taller-apps:prefs") || "{}"); } catch (e) {}
   var n = (navigator.language || "es").toLowerCase();
@@ -54,9 +60,10 @@
     h.style.setProperty("--escala", prefs.escala || 1); h.lang = { es: "es-419", en: "en", pt: "pt-BR" }[lang];
     var T = TX[lang]; document.title = T.titulo;
     ["titulo", "intro", "priv_t", "priv", "pie"].forEach(function (k) { document.getElementById("t-" + k.replace("_", "-")).textContent = T[k]; });
-    document.getElementById("apps").innerHTML = APPS.map(function (a) {
-      return '<div class="tarjeta entre"><div><b>' + a.n[lang] + "</b>" + (a.d ? '<br><span class="peq suave">' + a.d[lang] + "</span>" : "") + "</div>" +
-        (a.url ? '<a class="btn primario" href="' + a.url + '">' + T.abrir + "</a>" : '<span class="chip">' + T.pronto + "</span>") + "</div>";
+    document.getElementById("apps").innerHTML = GRUPOS.map(function (g, i) {
+      return '<section aria-labelledby="g' + i + '"><h2 id="g' + i + '">' + g.t[lang] + "</h2>" + g.apps.map(function (a) {
+        return '<div class="tarjeta entre"><div style="flex:1 1 14rem"><b>' + a.n[lang] + '</b><br><span class="peq suave">' + a.d[lang] + '</span></div><a class="btn primario" href="' + a.url + '" aria-label="' + T.abrir + " " + a.n[lang] + '">' + T.abrir + "</a></div>";
+      }).join("") + "</section>";
     }).join("");
     document.querySelectorAll("[data-l]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === lang); });
   }

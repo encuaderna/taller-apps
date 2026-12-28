@@ -99,9 +99,9 @@ html:not([data-enfoque="si"]) .k-aviso-enfoque{display:none!important}
 .btn.peligro{border-color:var(--peligro);color:var(--peligro)}
 .btn.peligro.lleno{background:var(--peligro);color:#fff}
 html[data-tema="oscuro"] .btn.peligro.lleno{color:#1b1a18}
-.btn.chico{min-height:40px;padding:.25rem .7rem;font-size:.92rem}
+.btn.chico{min-height:48px;padding:.25rem .7rem;font-size:.92rem}
 .btn.icono{padding:.4rem;width:48px}
-.btn[aria-pressed="true"]{background:var(--acento-claro);border-color:var(--acento);font-weight:700}
+.btn[aria-pressed="true"],.btn[role="radio"][aria-checked="true"]{background:var(--acento-claro);border-color:var(--acento);font-weight:700}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 label,.etiqueta{display:block;font-weight:700;margin:.8rem 0 .25rem}
 .ayuda{display:block;font-weight:400;color:var(--suave);font-size:.88rem}

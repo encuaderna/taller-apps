@@ -339,7 +339,7 @@
   /* ---------- Ajustes ---------- */
   function opciones(nombre, valores, actual) {
     return '<div class="k-opciones" role="radiogroup">' + valores.map(([v, txt]) =>
-      '<button class="btn chico" role="radio" aria-checked="' + (String(actual) === String(v)) + '" aria-pressed="' + (String(actual) === String(v)) + '" data-pref="' + nombre + '" data-v="' + v + '">' + esc(txt) + "</button>").join("") + "</div>";
+      '<button class="btn chico" role="radio" aria-checked="' + (String(actual) === String(v)) + '" data-pref="' + nombre + '" data-v="' + v + '">' + esc(txt) + "</button>").join("") + "</div>";
   }
   function alternarModo(m) {
     const activos = (prefs.modos || []).slice(), on = !activos.includes(m);
@@ -381,7 +381,7 @@
         if (b) {
           const k = b.dataset.pref; let v = b.dataset.v; if (k === "escala") v = parseFloat(v);
           cambiarPref(k, v, k === "lang");
-          d.querySelectorAll('[data-pref="' + k + '"]').forEach(x => { const on = x === b; x.setAttribute("aria-pressed", on); x.setAttribute("aria-checked", on); });
+          d.querySelectorAll('[data-pref="' + k + '"]').forEach(x => { x.setAttribute("aria-checked", x === b); });
           if (k === "lang") { d.close(); abrirAjustes(); }
           return;
         }
