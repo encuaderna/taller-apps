@@ -1,0 +1,17 @@
+/* Ruta Textil: estilos propios */
+.rt-chip{display:inline-block;font-size:.8rem;font-weight:700;padding:.05rem .5rem;border-radius:6px;background:var(--c);color:#2A2825;border:1px solid rgba(0,0,0,.18);vertical-align:2px}
+.rt-ses,.rt-paso,.rt-mod{border-left:8px solid var(--c)}
+.rt-ses-t{font-size:1.1rem;margin:0 0 .4rem}
+.rt-check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:.7rem 0;cursor:pointer}
+.rt-check input{margin-top:.15rem}
+.rt-check input:checked+span{color:var(--suave)}
+.rt-check input:checked+span b::after{content:" ✓";color:var(--ok)}
+.rt-barra{height:12px;border-radius:999px;background:var(--papel2);border:1px solid var(--borde);overflow:hidden}
+.rt-barra span{display:block;height:100%;background:var(--acento)}
+.rt-vas{font-size:1.1rem}
+.rt-camino{list-style:none;padding:0;margin:0}
+.rt-num{display:inline-flex;width:1.8rem;height:1.8rem;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--borde-fuerte);font-weight:700;margin-right:.2rem}
+.rt-ej{border-top:1px solid var(--borde);padding:.6rem 0}
+.rt-rec,.rt-ratos{margin:.3rem 0 0;padding-left:1.2rem}
+.rt-paso .nota{margin:.5rem 0}
+@media (prefers-reduced-motion:no-preference){.rt-barra span{transition:width .2s}}
