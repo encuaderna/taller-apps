@@ -1,5 +1,5 @@
-/* Generado por herramientas/armar_sw.py. Versión 02315e8930 */
-const CACHE = "taller-apps-02315e8930";
+/* Generado por herramientas/armar_sw.py. Versión eb19027554 */
+const CACHE = "taller-apps-eb19027554";
 const ARCHIVOS = ["./",
   "./cajalibro/app.js",
   "./cajalibro/cajalibro.css",
