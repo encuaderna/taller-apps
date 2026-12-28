@@ -248,6 +248,11 @@
   /* Dibujos de referencia (de las láminas de Andrea, 28-dic-2026). Los que faltan se agregarán cuando estén corregidos. */
   const CON_IMG = ["posavasos", "tapiz", "posacircular", "parche", "monedero", "texturascarton", "mandala", "cinturonpeine", "bufanda", "cinta", "tapizrelieve", "cojinbastidor", "encontrados",
     "aroabierto", "individuales", "caminomesa", "tote", "panococina", "almohada", "asabolso", "ribete", "huck", "challeno", "cartera", "mixta", "piecama", "cinturondiag", "cojinhuck", "parcalcetines",
-    "gorro", "cuello", "fundataza", "alfombra", "manta", "bolsomecha", "tapizgrueso", "fajarayas", "toallamanos", "bufandahuck", "tapizgeo"];
+    "gorro", "cuello", "fundataza", "alfombra", "manta", "bolsomecha", "tapizgrueso", "fajarayas", "toallamanos", "bufandahuck", "tapizgeo", "bolsoredondo", "rombo"];
+  const NOTA_IMG = {
+    bolsoredondo: T("El dibujo muestra un borde rígido y un costado tejido; en este proyecto los dos círculos se unen directamente por el borde.", "The drawing shows a stiff rim and a woven side panel; in this project the two circles are joined directly at the edge.", "O desenho mostra uma borda rígida e uma lateral tecida; neste projeto os dois círculos se unem diretamente pela borda."),
+    rombo: T("El dibujo es simplificado: el grupo de hilos rojos debe ser tan ancho como la parte más ancha del rombo.", "The drawing is simplified: the group of red warp threads should be as wide as the widest part of the diamond.", "O desenho é simplificado: o grupo de fios vermelhos deve ser tão largo quanto a parte mais larga do losango.")
+  };
+  D.PROYECTOS.forEach(p => { if (NOTA_IMG[p.id]) p.imgNota = NOTA_IMG[p.id]; });
   D.PROYECTOS.forEach(p => { if (CON_IMG.includes(p.id)) p.img = "img/proy/" + p.id + ".jpg"; });
 })();
